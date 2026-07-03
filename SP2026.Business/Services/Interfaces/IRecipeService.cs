@@ -1,4 +1,4 @@
-﻿using SP2026.Business.Models;
+﻿using SP2026.Business.Models.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace SP2026.Business.Models
+namespace SP2026.Business.Models.Auth
 {
     internal class LoginRequest
     {
