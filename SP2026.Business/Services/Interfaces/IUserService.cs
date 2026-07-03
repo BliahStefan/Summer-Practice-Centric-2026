@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace SP2026.Business.Models.Models
+namespace SP2026.Business.Services.Interfaces
 {
-    public class GetIngredientsRequest
+    internal interface IUserService
     {
     }
 }

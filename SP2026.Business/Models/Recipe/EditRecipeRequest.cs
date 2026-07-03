@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,5 +7,14 @@ namespace SP2026.Business.Models.Models
 {
     public class EditRecipeRequest
     {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+        public int Difficulty { get; set; }
+        public string Description { get; set; }
+        public int Servings { get; set; }
+        public int CookTime { get; set; }
+        public List<IFormFile> ExtraPhotos { get; set; }
+        public List<Guid> DeletedPhotos { get; set; } 
+
     }
 }

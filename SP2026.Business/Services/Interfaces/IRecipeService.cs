@@ -1,18 +1,18 @@
-﻿using SP2026.Business.Models.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+
+using SP2026.Business.Models.Models;
+using SP2026.Business.Models.Recipe;
 
 namespace SP2026.Business.Services.Interfaces
 {
     public interface IRecipeService
     {
         //get methods
-        Task<List<GetRecipeRequest>> GetAllRecipesAsync();
-        Task<List<GetRecipeRequest>> GetRecipeByUserIdAsync(Guid userId);
-        Task<List<GetRecipeRequest>> GetRecipeByCategoryAsync(Guid categoryId);
-        Task<List<GetRecipeRequest>> GetRecipeByDifficultyAsync(int difficultyId);
-        Task<List<GetRecipeRequest>> GetRecipeByCookTimeAsync(int cookTime);
+        Task<List<Recipe>> GetAllRecipesAsync();
+        Task<List<Recipe>> GetRecipeByUserIdAsync(Guid userId);
+        Task<List<Recipe>> GetRecipeByCategoryAsync(Guid categoryId);
+        Task<List<Recipe>> GetRecipeByDifficultyAsync(int difficultyId);
+        Task<List<Recipe>> GetRecipeByCookTimeAsync(int cookTime);
 
         //upload method
         Task<bool> UploadRecipeAsync(CreateRecipeRequest createRecipe); 
