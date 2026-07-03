@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace SP2026.Business.Models
+namespace SP2026.Business.Models.Models
 {
-    internal class RegisterRequest
+    internal class GetRecipeRequest
     {
     }
 }
