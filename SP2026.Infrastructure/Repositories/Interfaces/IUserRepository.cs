@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SP2026.Infrastructure.Repositories.Interfaces
 {
-    internal interface IUserRepository
+    public interface IUserRepository
     {
         Task<bool> CreateUserAsync(UserEntity user);
         Task<UserEntity?> GetByIdAsync(Guid id);

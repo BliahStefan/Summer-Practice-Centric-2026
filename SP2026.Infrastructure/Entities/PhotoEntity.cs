@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SP2026.Infrastructure.Entities
 {
-    internal class PhotoEntity
+    public class PhotoEntity
     {
     }
 }

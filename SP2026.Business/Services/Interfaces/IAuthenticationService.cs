@@ -3,9 +3,10 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
+
 namespace SP2026.Business.Services.Interfaces
 {
-    internal interface IAuthenticationService
+    public interface IAuthenticationService
     {
         public Task<AuthResponse?> RegisterAsync(RegisterRequest request);
         public Task<AuthResponse?> LoginAsync(LoginRequest request);

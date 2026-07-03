@@ -4,7 +4,9 @@ using System.Text;
 
 namespace SP2026.Business.Models.Auth
 {
-    internal class LoginRequest
+    public class LoginRequest
     {
+        public string Username { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
     }
 }

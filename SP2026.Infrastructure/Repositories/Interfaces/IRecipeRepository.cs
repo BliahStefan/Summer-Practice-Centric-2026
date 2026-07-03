@@ -6,7 +6,7 @@ using System.Text;
 
 namespace SP2026.Infrastructure.Repositories.Interfaces
 {
-    internal interface IRecipeRepository
+    public interface IRecipeRepository
     {
         //get methods
         Task<List<RecipeEntity>> GetAllRecipesAsync();

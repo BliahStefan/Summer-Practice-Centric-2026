@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SP2026.Business.Services.Interfaces
 {
-    internal interface IRecipeService
+    public interface IRecipeService
     {
         //get methods
         Task<List<GetRecipeRequest>> GetAllRecipesAsync();

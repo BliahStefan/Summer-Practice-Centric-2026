@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SP2026.Infrastructure.Entities
 {
-    internal class RecipeEntity
+    public class RecipeEntity
     {
         
     }

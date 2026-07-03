@@ -4,7 +4,8 @@ using System.Text;
 
 namespace SP2026.Business.Models.Auth
 {
-    internal class RefreshRequest
+    public class RefreshRequest
     {
+        public string RefreshToken { get; set; } = string.Empty;
     }
 }

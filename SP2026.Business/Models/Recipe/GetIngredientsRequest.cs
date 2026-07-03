@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SP2026.Business.Models.Models
 {
-    internal class GetIngredientsRequest
+    public class GetIngredientsRequest
     {
     }
 }
