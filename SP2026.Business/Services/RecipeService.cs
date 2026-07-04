@@ -69,20 +69,15 @@ namespace SP2026.Business.Services
             return await _recipeRepository.UploadRecipeAsync(recipeEntity);
         }
 
-        public async Task<bool> DeleteRecipeAsync(Guid id)
-        {
-            return await _recipeRepository.DeleteRecipeAsync(id);
-        }
-
         public async Task<bool> EditRecipeAsync(EditRecipeRequest editRecipe)
         {
 
             var recipeEntity = await _recipeRepository.GetRecipeByIdAsync(editRecipe.Id);
-            if(recipeEntity == null) return false;
+            if (recipeEntity == null) return false;
 
             var recipeModel = recipeEntity.Adapt<Recipe>();
 
-            foreach(var photoId in editRecipe.DeletedPhotos)
+            foreach (var photoId in editRecipe.DeletedPhotos)
             {
                 await _filesService.DeletePhotoAsync(photoId);
             }
@@ -93,6 +88,11 @@ namespace SP2026.Business.Services
             recipeEntity = recipeModel.Adapt<RecipeEntity>();
 
             return await _recipeRepository.EditRecipeAsync(recipeEntity);
+        }
+
+        public async Task<bool> DeleteRecipeAsync(Guid id)
+        {
+            return await _recipeRepository.DeleteRecipeAsync(id);
         }
 
         private async Task<List<RecipePhoto>> UploadRecipePhotosAsync(List<IFormFile> files)

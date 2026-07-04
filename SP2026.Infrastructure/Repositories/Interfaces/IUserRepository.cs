@@ -10,6 +10,7 @@ namespace SP2026.Infrastructure.Repositories.Interfaces
         Task<bool> CreateUserAsync(UserEntity user);
         Task<UserEntity?> GetByIdAsync(Guid id);
         Task<UserEntity?> GetByUsernameAsync(string username);
+        Task<UserEntity?> GetByEmailAsync(string email);
         Task<bool> DeleteUserAsync(Guid id);
         Task<List<UserEntity>> GetAllAsync();
     }
