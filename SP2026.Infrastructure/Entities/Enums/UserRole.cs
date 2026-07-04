@@ -4,7 +4,9 @@ using System.Text;
 
 namespace SP2026.Infrastructure.Entities
 {
-    public class IngredientEntity
+    public enum UserRole
     {
+        User,
+        Admin
     }
 }

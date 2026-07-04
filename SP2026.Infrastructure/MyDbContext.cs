@@ -9,11 +9,40 @@ public class MyDbContext : DbContext
     {
     }
 
-    public DbSet<TestEntity> TestModels { get; set; }
+    public DbSet<RecipeEntity> Recipes { get; set; } = null!;
+    public DbSet<IngredientEntity> Ingredients { get; set; } = null!;
+    public DbSet<RecipeIngredientEntity> RecipeIngredients { get; set; } = null!;
+    public DbSet<RecipePhotoEntity> RecipePhotos { get; set; } = null!;
+    public DbSet<UserEntity> Users { get; set; } = null!;
+
+
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.Entity<RecipeIngredientEntity>()
+            .HasKey(ri => new { ri.RecipeId, ri.IngredientId });
+
+        builder.Entity<RecipeIngredientEntity>()
+            .HasOne(ri => ri.Recipe)
+            .WithMany(r => r.RecipeIngredients)
+            .HasForeignKey(ri => ri.RecipeId);
+
+        builder.Entity<RecipeIngredientEntity>()
+            .HasOne(ri => ri.Ingredient)
+            .WithMany(i => i.RecipeIngredients)
+            .HasForeignKey(ri => ri.IngredientId);
+
+        builder.Entity<RecipePhotoEntity>()
+            .HasOne(rp => rp.Recipe)
+            .WithMany(r => r.Photos)
+            .HasForeignKey(rp => rp.RecipeId);
+
+        builder.Entity<RecipeEntity>()
+            .HasOne(r => r.User)
+            .WithMany(u => u.Recipes)
+            .HasForeignKey(r => r.UserId);
     }
 
 }
