@@ -15,6 +15,8 @@ public class MyDbContext : DbContext
     public DbSet<RecipePhotoEntity> RecipePhotos { get; set; } = null!;
     public DbSet<UserEntity> Users { get; set; } = null!;
 
+    public DbSet<RefreshTokenEntity> RefreshTokens { get; set; } = null!;
+
 
 
     protected override void OnModelCreating(ModelBuilder builder)
@@ -43,6 +45,11 @@ public class MyDbContext : DbContext
             .HasOne(r => r.User)
             .WithMany(u => u.Recipes)
             .HasForeignKey(r => r.UserId);
+
+        builder.Entity<RefreshTokenEntity>()
+            .HasOne(rt => rt.User)
+            .WithMany(u => u.RefreshTokens)
+            .HasForeignKey(rt => rt.UserId);
     }
 
 }
