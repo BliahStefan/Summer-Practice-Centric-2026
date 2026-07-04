@@ -28,10 +28,9 @@ namespace SP2026.Business.Services
             Directory.CreateDirectory(_uploadsPath);
         }
 
-        public FileDownloadResult? GetFile(string fileName)
+        public FileDownloadResult? GetFile(string filePath)
         {
-            var filePath = Path.Combine(_uploadsPath, fileName);
-
+            var fileName = Path.GetFileName(filePath);
             if (!File.Exists(filePath))
                 return null;
 
@@ -51,19 +50,17 @@ namespace SP2026.Business.Services
 
             var recipePhoto = new RecipePhoto{
                 Id = fileId,
-                FileName = fileName,
+                ImgPath = filePath,
             };
 
-            var photoEntity = recipePhoto.Adapt<PhotoEntity>();
-            photoEntity = await _photoRepository.UploadPhotoAsync(photoEntity);
-            if (photoEntity == null) throw new Exception("Unable to upload photo data");
+            
             return recipePhoto;
         }
 
         
         public async Task<bool> DeletePhotoAsync(Guid photoId)
         {
-            return await _photoRepository.DeletePhotoAsync(photoId);
+            return await _photoRepository.DeleteAsync(photoId);
         }
     }
 }

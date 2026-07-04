@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using SP2026.Business.Mappings;
 using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure;
@@ -9,7 +10,10 @@ public class Program
 {
     private static void Main(string[] args)
     {
+
         var builder = WebApplication.CreateBuilder(args);
+
+        MapsterConfig.RegisterMapping();
 
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();

@@ -13,17 +13,19 @@ namespace SP2026.Business.Services
     public class RecipeService : IRecipeService
     {
         private readonly IRecipeRepository _recipeRepository;
+        private readonly IIngredientRepository _ingredientRepository;
         private readonly IFilesService _filesService;
 
-        public RecipeService(IRecipeRepository recipeRepository,IFilesService filesService)
+        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IFilesService filesService)
         {
             _recipeRepository = recipeRepository;
+            _ingredientRepository = ingredientRepository;
             _filesService = filesService;
         }
 
         public async Task<List<Recipe>> GetAllRecipesAsync()
         {
-            var recipeEntities = await _recipeRepository.GetAllRecipesAsync();
+            var recipeEntities = await _recipeRepository.GetAllAsync();
             var recipies = recipeEntities.Adapt<List<Recipe>>();
             return recipies;
         }
@@ -56,24 +58,29 @@ namespace SP2026.Business.Services
             return recipies;
         }
 
-        public async Task<bool> UploadRecipeAsync(CreateRecipeRequest createRecipe)
+        public async Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe)
         {
-            var recipeModel = createRecipe.Adapt<Recipe>();
-            if (recipeModel == null) return false;
+            var recipeEntity = createRecipe.Adapt<RecipeEntity>();
+            recipeEntity.CreatedAt = DateTime.Now;
 
-            recipeModel.CreatedAt = DateTime.Now;
-            recipeModel.Photos = await UploadRecipePhotosAsync(createRecipe.Photos);
+            recipeEntity =  await _recipeRepository.AddAsync(recipeEntity);
+            if (recipeEntity == null) throw new Exception("Could not save recipe");
 
-            var recipeEntity = recipeModel.Adapt<RecipeEntity>();
+            var recipeModel = recipeEntity.Adapt<Recipe>();
+            foreach(var ingredient in recipeModel.RecipeIngredients)
+            {
+                var ingredientEntity = await _ingredientRepository.GetByIdAsync(ingredient.IngredientId);
 
-            return await _recipeRepository.UploadRecipeAsync(recipeEntity);
+            }
+
+            return recipeModel;
         }
 
-        public async Task<bool> EditRecipeAsync(EditRecipeRequest editRecipe)
+        public async Task<Recipe> EditRecipeAsync(EditRecipeRequest editRecipe)
         {
 
-            var recipeEntity = await _recipeRepository.GetRecipeByIdAsync(editRecipe.Id);
-            if (recipeEntity == null) return false;
+            var recipeEntity = await _recipeRepository.GetByIdAsync(editRecipe.Id);
+            if (recipeEntity == null) throw new Exception("Could not find recipe");
 
             var recipeModel = recipeEntity.Adapt<Recipe>();
 
@@ -87,12 +94,15 @@ namespace SP2026.Business.Services
             recipeModel.Photos.AddRange(extraPhotos);
             recipeEntity = recipeModel.Adapt<RecipeEntity>();
 
-            return await _recipeRepository.EditRecipeAsync(recipeEntity);
+            recipeEntity =  await _recipeRepository.UpdateAsync(recipeEntity);
+            if (recipeEntity is null) throw new Exception("Could not save edited recipe");
+            recipeModel = recipeEntity.Adapt<Recipe>();
+            return recipeModel;
         }
 
         public async Task<bool> DeleteRecipeAsync(Guid id)
         {
-            return await _recipeRepository.DeleteRecipeAsync(id);
+            return await _recipeRepository.DeleteAsync(id);
         }
 
         private async Task<List<RecipePhoto>> UploadRecipePhotosAsync(List<IFormFile> files)

@@ -19,10 +19,14 @@ namespace SP2026.Business.Services
         public async Task<User> CreateUserAsync(User user,string passwordHash)
         {
             var userEntity = user.Adapt<UserEntity>();
-            //add password hash to userEntity
-            var res = await _userRepository.CreateUserAsync(userEntity);
-            if (!res) throw new Exception("Could not create user");
-            return user;
+            userEntity.PasswordHash = passwordHash;
+
+            userEntity = await _userRepository.AddAsync(userEntity);
+
+            if (userEntity is null) throw new Exception("Could not create user");
+
+            var createdUser = userEntity.Adapt<User>();
+            return createdUser;
         }
 
         public async Task<List<User>> GetUsersAsync()
@@ -34,17 +38,14 @@ namespace SP2026.Business.Services
 
         public async Task<bool> DeleteUserAsync(Guid userId)
         {
-            return await _userRepository.DeleteUserAsync(userId);
+            return await _userRepository.DeleteAsync(userId);
         }
 
         public async Task<User> GetUserByEmailAsync(string email)
         {
             var userEntity = await _userRepository.GetByEmailAsync(email);
 
-            if (userEntity is null)
-            {
-                throw new Exception($"User with email '{email}' was not found.");
-            }
+            if (userEntity is null) throw new Exception($"User with email '{email}' was not found.");
 
             return userEntity.Adapt<User>();
         }
@@ -53,10 +54,7 @@ namespace SP2026.Business.Services
         {
             var userEntity = await _userRepository.GetByIdAsync(id);
 
-            if (userEntity is null)
-            {
-                throw new Exception($"User with id '{id}' was not found.");
-            }
+            if (userEntity is null) throw new Exception($"User with id '{id}' was not found.");
 
             return userEntity.Adapt<User>();
 
@@ -66,10 +64,7 @@ namespace SP2026.Business.Services
         {
             var userEntity = await _userRepository.GetByUsernameAsync(name);
 
-            if (userEntity is null)
-            {
-                throw new Exception($"User with name '{name}' was not found.");
-            }
+            if (userEntity is null) throw new Exception($"User with name '{name}' was not found.");
 
             return userEntity.Adapt<User>();
         }

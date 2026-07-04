@@ -15,10 +15,10 @@ namespace SP2026.Business.Services.Interfaces
         Task<List<Recipe>> GetRecipeByCookTimeAsync(int cookTime);
 
         //upload method
-        Task<bool> UploadRecipeAsync(CreateRecipeRequest createRecipe); 
+        Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe); 
 
         //edit method
-        Task<bool> EditRecipeAsync(EditRecipeRequest editRecipe);
+        Task<Recipe> EditRecipeAsync(EditRecipeRequest editRecipe);
 
         //delete method
         Task<bool> DeleteRecipeAsync(Guid id);
