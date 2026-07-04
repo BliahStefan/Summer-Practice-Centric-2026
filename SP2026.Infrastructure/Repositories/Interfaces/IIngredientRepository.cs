@@ -1,12 +1,12 @@
 ﻿using SP2026.Infrastructure.Entities;
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Threading.Tasks;
 
 namespace SP2026.Infrastructure.Repositories.Interfaces
 {
-    public interface IIngredientRepository
+    public interface IIngredientRepository : IRepositoryBase<IngredientEntity>
     {
-        Task<List<IngredientEntity>> GetAllAsync();
+        Task<IngredientEntity?> GetByNameAsync(string name);
     }
 }

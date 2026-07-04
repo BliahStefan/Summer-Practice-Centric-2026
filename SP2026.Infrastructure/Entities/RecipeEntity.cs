@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
+using SP2026.Infrastructure.Enums;
 
 namespace SP2026.Infrastructure.Entities
 {
@@ -9,8 +9,10 @@ namespace SP2026.Infrastructure.Entities
         public Guid Id { get; set; }
         public Guid UserId { get; set; }
         public string RecipeName { get; set; } = string.Empty;
+
+        public Category Category { get; set; }
         public int PrepTime { get; set; }
-        public string Difficulty { get; set; } = string.Empty;
+        public Difficulty Difficulty { get; set; }
         public string Instructions { get; set; } = string.Empty;
         public int Servings { get; set; }
         public int CookTime { get; set; }
