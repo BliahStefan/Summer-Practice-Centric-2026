@@ -1,4 +1,6 @@
 ﻿using Mapster;
+using Microsoft.AspNetCore.Http;
+using SP2026.Business.Models.Files;
 using SP2026.Business.Models.Models;
 using SP2026.Business.Models.Recipe;
 using SP2026.Business.Services.Interfaces;
@@ -11,10 +13,12 @@ namespace SP2026.Business.Services
     public class RecipeService : IRecipeService
     {
         private readonly IRecipeRepository _recipeRepository;
+        private readonly IFilesService _filesService;
 
-        public RecipeService(IRecipeRepository recipeRepository)
+        public RecipeService(IRecipeRepository recipeRepository,IFilesService filesService)
         {
             _recipeRepository = recipeRepository;
+            _filesService = filesService;
         }
 
         public async Task<List<Recipe>> GetAllRecipesAsync()
@@ -54,8 +58,14 @@ namespace SP2026.Business.Services
 
         public async Task<bool> UploadRecipeAsync(CreateRecipeRequest createRecipe)
         {
-            var recipeEntity = createRecipe.Adapt<RecipeEntity>();
-            //add date of upload or let db do it?
+            var recipeModel = createRecipe.Adapt<Recipe>();
+            if (recipeModel == null) return false;
+
+            recipeModel.CreatedAt = DateTime.Now;
+            recipeModel.Photos = await UploadRecipePhotosAsync(createRecipe.Photos);
+
+            var recipeEntity = recipeModel.Adapt<RecipeEntity>();
+
             return await _recipeRepository.UploadRecipeAsync(recipeEntity);
         }
 
@@ -66,8 +76,20 @@ namespace SP2026.Business.Services
 
         public async Task<bool> EditRecipeAsync(EditRecipeRequest editRecipe)
         {
+
             var recipeEntity = editRecipe.Adapt<RecipeEntity>();
             return await _recipeRepository.EditRecipeAsync(recipeEntity);
+        }
+
+        private async Task<List<RecipePhoto>> UploadRecipePhotosAsync(List<IFormFile> files)
+        {
+            List<RecipePhoto> recipePhotos = new List<RecipePhoto>();
+            foreach(var file in files)
+            {
+                var photo = await _filesService.UploadAsync(file);
+                recipePhotos.Add(photo);
+            }
+            return recipePhotos;
         }
     }
 }
