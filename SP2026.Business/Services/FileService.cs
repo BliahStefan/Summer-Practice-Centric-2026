@@ -56,7 +56,7 @@ namespace SP2026.Business.Services
 
             var photoEntity = recipePhoto.Adapt<PhotoEntity>();
             photoEntity = await _photoRepository.UploadPhotoAsync(photoEntity);
-            if (photoEntity == null) throw new InvalidDataException("Unable to upload phot data");
+            if (photoEntity == null) throw new Exception("Unable to upload photo data");
             return recipePhoto;
         }
 
