@@ -10,7 +10,7 @@ namespace SP2026.Business.Services.Interfaces
         //get methods
         Task<List<Recipe>> GetAllRecipesAsync();
         Task<List<Recipe>> GetRecipeByUserIdAsync(Guid userId);
-        Task<List<Recipe>> GetRecipeByCategoryAsync(Guid categoryId);
+        Task<List<Recipe>> GetRecipeByCategoryAsync(int categoryId);
         Task<List<Recipe>> GetRecipeByDifficultyAsync(int difficultyId);
         Task<List<Recipe>> GetRecipeByCookTimeAsync(int cookTime);
 

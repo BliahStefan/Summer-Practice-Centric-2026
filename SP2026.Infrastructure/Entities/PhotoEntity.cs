@@ -6,5 +6,6 @@ namespace SP2026.Infrastructure.Entities
 {
     public class PhotoEntity
     {
+        
     }
 }

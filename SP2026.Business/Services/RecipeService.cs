@@ -28,9 +28,9 @@ namespace SP2026.Business.Services
             return recipies;
         }
 
-        public async Task<List<Recipe>> GetRecipeByCategoryAsync(Guid categoryId)
+        public async Task<List<Recipe>> GetRecipeByCategoryAsync(int categoryId)
         {
-            var recipeEntities = await _recipeRepository.GetByCategoryAsync((int)categoryId);
+            var recipeEntities = await _recipeRepository.GetByCategoryAsync(categoryId);
             var recipies = recipeEntities.Adapt<List<Recipe>>();
             return recipies;
         }
@@ -77,7 +77,21 @@ namespace SP2026.Business.Services
         public async Task<bool> EditRecipeAsync(EditRecipeRequest editRecipe)
         {
 
-            var recipeEntity = editRecipe.Adapt<RecipeEntity>();
+            var recipeEntity = await _recipeRepository.GetRecipeByIdAsync(editRecipe.Id);
+            if(recipeEntity == null) return false;
+
+            var recipeModel = recipeEntity.Adapt<Recipe>();
+
+            foreach(var photoId in editRecipe.DeletedPhotos)
+            {
+                await _filesService.DeletePhotoAsync(photoId);
+            }
+
+            var extraPhotos = await UploadRecipePhotosAsync(editRecipe.ExtraPhotos);
+
+            recipeModel.Photos.AddRange(extraPhotos);
+            recipeEntity = recipeModel.Adapt<RecipeEntity>();
+
             return await _recipeRepository.EditRecipeAsync(recipeEntity);
         }
 

@@ -2,6 +2,10 @@
 using SP2026.Business.Models.Files;
 using SP2026.Business.Services.Interfaces;
 using Microsoft.AspNetCore.Hosting;
+using SP2026.Infrastructure.Repositories.Interfaces;
+using Mapster;
+using SP2026.Infrastructure.Entities;
+using System.Data.Common;
 
 namespace SP2026.Business.Services
 {
@@ -15,11 +19,25 @@ namespace SP2026.Business.Services
             { ".png", "image/png" },
             { ".pdf", "application/pdf" }
         };
+        private readonly IPhotoRepository _photoRepository;
 
-        public FilesService(IWebHostEnvironment env)
+        public FilesService(IWebHostEnvironment env,IPhotoRepository photoRepository)
         {
+            _photoRepository = photoRepository;
             _uploadsPath = Path.Combine(env.ContentRootPath, "uploads");
             Directory.CreateDirectory(_uploadsPath);
+        }
+
+        public FileDownloadResult? GetFile(string fileName)
+        {
+            var filePath = Path.Combine(_uploadsPath, fileName);
+
+            if (!File.Exists(filePath))
+                return null;
+
+            var contentType = contentTypesByExtension.TryGetValue(Path.GetExtension(fileName).ToLowerInvariant(), out var value) ? value : "application/octet-stream";
+
+            return new FileDownloadResult(filePath, contentType, fileName);
         }
 
         public async Task<RecipePhoto> UploadAsync(IFormFile file)
@@ -36,19 +54,16 @@ namespace SP2026.Business.Services
                 FileName = fileName,
             };
 
+            var photoEntity = recipePhoto.Adapt<PhotoEntity>();
+            photoEntity = await _photoRepository.UploadPhotoAsync(photoEntity);
+            if (photoEntity == null) throw new InvalidDataException("Unable to upload phot data");
             return recipePhoto;
         }
 
-        public FileDownloadResult? GetFile(string fileName)
+        
+        public async Task<bool> DeletePhotoAsync(Guid photoId)
         {
-            var filePath = Path.Combine(_uploadsPath, fileName);
-
-            if (!File.Exists(filePath))
-                return null;
-
-            var contentType = contentTypesByExtension.TryGetValue(Path.GetExtension(fileName).ToLowerInvariant(), out var value) ? value : "application/octet-stream";
-
-            return new FileDownloadResult(filePath, contentType, fileName);
+            return await _photoRepository.DeletePhotoAsync(photoId);
         }
     }
 }

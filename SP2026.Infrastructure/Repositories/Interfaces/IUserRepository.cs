@@ -11,5 +11,6 @@ namespace SP2026.Infrastructure.Repositories.Interfaces
         Task<UserEntity?> GetByIdAsync(Guid id);
         Task<UserEntity?> GetByUsernameAsync(string username);
         Task<bool> DeleteUserAsync(Guid id);
+        Task<List<UserEntity>> GetAllAsync();
     }
 }
