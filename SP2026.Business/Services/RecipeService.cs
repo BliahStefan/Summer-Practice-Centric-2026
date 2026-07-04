@@ -61,16 +61,24 @@ namespace SP2026.Business.Services
         public async Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe)
         {
             var recipeEntity = createRecipe.Adapt<RecipeEntity>();
-            recipeEntity.CreatedAt = DateTime.Now;
+            recipeEntity.CreatedAt = DateTime.UtcNow;
 
             recipeEntity =  await _recipeRepository.AddAsync(recipeEntity);
             if (recipeEntity == null) throw new Exception("Could not save recipe");
 
-            var recipeModel = recipeEntity.Adapt<Recipe>();
-            foreach(var ingredient in recipeModel.RecipeIngredients)
-            {
-                var ingredientEntity = await _ingredientRepository.GetByIdAsync(ingredient.IngredientId);
+            var ingredientLookup = await GetIngredientLookupTableAsync();
 
+            foreach(var ingredient in recipeEntity.RecipeIngredients)
+            {
+                string ingredientName;
+                if(ingredientLookup.TryGetValue(ingredient.IngredientId, out ingredientName))
+            }
+
+            var recipeModel = recipeEntity.Adapt<Recipe>();
+
+            foreach (var ingredient in recipeModel.RecipeIngredients)
+            {
+                ingredient.Name = ingredientsLookUp.FirstOrDefault(x => x.Id == ingredient.IngredientId)?.Name;
             }
 
             return recipeModel;
@@ -82,21 +90,27 @@ namespace SP2026.Business.Services
             var recipeEntity = await _recipeRepository.GetByIdAsync(editRecipe.Id);
             if (recipeEntity == null) throw new Exception("Could not find recipe");
 
-            var recipeModel = recipeEntity.Adapt<Recipe>();
+            editRecipe.Adapt(recipeEntity);
 
             foreach (var photoId in editRecipe.DeletedPhotos)
             {
                 await _filesService.DeletePhotoAsync(photoId);
+                var photoToDelete = recipeEntity.Photos.FirstOrDefault(p => p.Id == photoId);
+                if (photoToDelete == null) continue;
+                recipeEntity.Photos.Remove(photoToDelete);
             }
 
             var extraPhotos = await UploadRecipePhotosAsync(editRecipe.ExtraPhotos);
-
-            recipeModel.Photos.AddRange(extraPhotos);
-            recipeEntity = recipeModel.Adapt<RecipeEntity>();
+            
+            foreach(var photo in extraPhotos)
+            {
+                var photoEntity = photo.Adapt<RecipePhotoEntity>();
+                recipeEntity.Photos.Add(photoEntity);
+            }
 
             recipeEntity =  await _recipeRepository.UpdateAsync(recipeEntity);
             if (recipeEntity is null) throw new Exception("Could not save edited recipe");
-            recipeModel = recipeEntity.Adapt<Recipe>();
+            var recipeModel = recipeEntity.Adapt<Recipe>();
             return recipeModel;
         }
 
@@ -114,6 +128,17 @@ namespace SP2026.Business.Services
                 recipePhotos.Add(photo);
             }
             return recipePhotos;
+        }
+
+        private async Task<Dictionary<Guid,string>> GetIngredientLookupTableAsync()
+        {
+            var ingredients = await _ingredientRepository.GetAllAsync();
+            Dictionary<Guid, string> nameLookup = new();
+            foreach(var ingredient in ingredients)
+            {
+                nameLookup[ingredient.Id] = ingredient.Name;
+            }
+            return nameLookup;
         }
     }
 }

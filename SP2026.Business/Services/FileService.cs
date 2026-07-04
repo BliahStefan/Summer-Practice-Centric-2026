@@ -58,9 +58,16 @@ namespace SP2026.Business.Services
         }
 
         
-        public async Task<bool> DeletePhotoAsync(Guid photoId)
+        public async Task DeletePhotoAsync(Guid photoId)
         {
-            return await _photoRepository.DeleteAsync(photoId);
+            var recipePhotoEntity = await _photoRepository.GetByIdAsync(photoId);
+
+            if(recipePhotoEntity == null) return;
+
+            var photoPath = recipePhotoEntity.ImgPath;
+
+            if(!File.Exists(photoPath)) return;
+            File.Delete(photoPath);
         }
     }
 }

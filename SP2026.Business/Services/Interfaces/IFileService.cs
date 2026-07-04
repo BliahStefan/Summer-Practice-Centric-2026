@@ -10,7 +10,7 @@ namespace SP2026.Business.Services.Interfaces
     {
         Task<RecipePhoto> UploadAsync(IFormFile file);
         FileDownloadResult? GetFile(string fileName);
-        Task<bool> DeletePhotoAsync(Guid photoId);
+        Task DeletePhotoAsync(Guid photoId);
 
     }
 }
