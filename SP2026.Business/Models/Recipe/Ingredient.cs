@@ -8,6 +8,6 @@ namespace SP2026.Business.Models.Recipe
     {
         public Guid IngredientId { get; set; }
         public string Name { get; set; } = string.Empty;
-        public string Quantity { get; set; }
+        public string Quantity { get; set; } = string.Empty;
     }
 }

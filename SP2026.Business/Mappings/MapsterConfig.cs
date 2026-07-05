@@ -11,10 +11,7 @@ namespace SP2026.Business.Mappings
     {
         public static void RegisterMapping()
         {
-            TypeAdapterConfig<Recipe, RecipeEntity>
-                .NewConfig()
-                .Ignore(dest => dest.RecipeIngredients)
-                .Ignore(dest => dest.Photos);
+            
         }
         
     }

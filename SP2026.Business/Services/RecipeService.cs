@@ -66,20 +66,9 @@ namespace SP2026.Business.Services
             recipeEntity =  await _recipeRepository.AddAsync(recipeEntity);
             if (recipeEntity == null) throw new Exception("Could not save recipe");
 
-            var ingredientLookup = await GetIngredientLookupTableAsync();
-
-            foreach(var ingredient in recipeEntity.RecipeIngredients)
-            {
-                string ingredientName;
-                if(ingredientLookup.TryGetValue(ingredient.IngredientId, out ingredientName))
-            }
-
             var recipeModel = recipeEntity.Adapt<Recipe>();
 
-            foreach (var ingredient in recipeModel.RecipeIngredients)
-            {
-                ingredient.Name = ingredientsLookUp.FirstOrDefault(x => x.Id == ingredient.IngredientId)?.Name;
-            }
+            await NameRecipeIngredients(recipeModel);
 
             return recipeModel;
         }
@@ -110,7 +99,9 @@ namespace SP2026.Business.Services
 
             recipeEntity =  await _recipeRepository.UpdateAsync(recipeEntity);
             if (recipeEntity is null) throw new Exception("Could not save edited recipe");
+
             var recipeModel = recipeEntity.Adapt<Recipe>();
+            await NameRecipeIngredients(recipeModel);
             return recipeModel;
         }
 
@@ -139,6 +130,24 @@ namespace SP2026.Business.Services
                 nameLookup[ingredient.Id] = ingredient.Name;
             }
             return nameLookup;
+        }
+
+        private async Task NameRecipeIngredients(Recipe recipeModel)
+        {
+            var ingredientLookup = await GetIngredientLookupTableAsync();
+
+            foreach (var ingredient in recipeModel.RecipeIngredients)
+            {
+                string ingredientName = string.Empty;
+                if (ingredientLookup.TryGetValue(ingredient.IngredientId, out ingredientName))
+                {
+                    ingredient.Name = ingredientName;
+                }
+                else
+                {
+                    throw new Exception("Invalid ingredient id during lookup");
+                }
+            }
         }
     }
 }

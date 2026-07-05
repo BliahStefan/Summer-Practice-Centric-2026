@@ -9,9 +9,9 @@ namespace SP2026.Business.Models.Models
     public class CreateRecipeRequest
     {
         public Guid UserId { get; set; }
-        public string RecipeName { get; set; }
+        public string RecipeName { get; set; } = string.Empty;
         public int Difficulty { get; set; }
-        public string Description { get; set; }
+        public string Description { get; set; } = string.Empty;
         public int Servings { get; set; }
         public int CookTime { get; set; }
         public List<IFormFile> Photos { get; set; } = new();

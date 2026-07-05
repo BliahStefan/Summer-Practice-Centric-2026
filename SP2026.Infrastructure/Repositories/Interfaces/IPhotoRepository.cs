@@ -1,5 +1,4 @@
 ﻿using SP2026.Infrastructure.Entities;
-<<<<<<< HEAD
 using System;
 using System.Collections.Generic;
 using System.Text;

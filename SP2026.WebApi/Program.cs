@@ -19,8 +19,9 @@ public class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
-        builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
-        builder.Services.AddScoped<ITestService, TestService>();
+        //replce with our stuff
+        //builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+        //builder.Services.AddScoped<ITestService, TestService>();
 
         builder.Services.AddDbContext<MyDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
