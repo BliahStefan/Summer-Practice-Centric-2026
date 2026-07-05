@@ -13,7 +13,6 @@ namespace SP2026.WebApi.Controllers
         {
             _filesService = filesService;
         }
-        //Task<RecipePhoto> UploadAsync(IFormFile file);
         [HttpPost("upload")]
         public async Task<ActionResult<RecipePhoto>> UploadAsync(IFormFile file)
         {
@@ -24,7 +23,6 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(result);
         }
-        //FileDownloadResult? GetFile(string fileName);
         [HttpGet]
         public ActionResult<FileDownloadResult> GetFile(string fileName)
         {
@@ -35,7 +33,6 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(result);
         }
-        //Task DeletePhotoAsync(Guid photoId);
         [HttpDelete("{photoId}")]
         public async Task<IActionResult> DeletePhotoAsync(Guid photoId)
         {
