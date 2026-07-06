@@ -11,10 +11,11 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Http;
+using Mapster;
 
 namespace SP2026.Business.Services
 {
-    internal class AuthenticationService : IAuthenticationService
+    public class AuthenticationService : IAuthenticationService
     {
         private const string RefreshTokenCookieName = "refreshToken";
 
@@ -39,32 +40,32 @@ namespace SP2026.Business.Services
 
         public async Task<AuthResponse?> RegisterAsync(RegisterRequest request)
         {
-            var user = await _userRepository.GetByUsernameAsync(request.Username);
-            if (user != null)
-                //user already exists
-                return null;
-            user = new UserEntity
+            var userEntity = await _userRepository.GetByUsernameAsync(request.Username);
+            if (userEntity != null)
+                throw new Exception("user already exists");
+            userEntity = new UserEntity
             {
+                Id = Guid.NewGuid(),
                 Username = request.Username,
+                Email = request.Email,
                 PasswordHash = GetHash(request.Password),
-                Role = "User",
-                Email = request.Email
+                Role = UserRole.User
             };
 
-            _userRepository.CreateUserAsync(user);
-            return GenerateResponse(user);
+            await _userRepository.AddAsync(userEntity);
+            return await GenerateResponseAsync(userEntity.Adapt<User>());
         }
         public async Task<AuthResponse?> LoginAsync(LoginRequest request)
         {
             var user = await _userRepository.GetByEmailAsync(request.Email);
             if(user == null)
-                return null;
-            
+                throw new Exception("user not found");
+
             var hash = GetHash(request.Password);
-            if(user.PasswordHash != hash)
-                return null;
+            if (user.PasswordHash != hash)
+                throw new Exception("invalid password");
             
-            return GenerateResponse(user);
+            return await GenerateResponseAsync(user.Adapt<User>());
         }
 
         private void DeleteRefreshTokenCookie()
@@ -78,7 +79,7 @@ namespace SP2026.Business.Services
             if (user == null)
                 return false;
 
-            this._refreshTokenRepository.DeleteByUserId(user.Id);
+            await this._refreshTokenRepository.DeleteByUserIdAsync(user.Id);
             DeleteRefreshTokenCookie();
             return true;
         }
@@ -87,18 +88,18 @@ namespace SP2026.Business.Services
         {
             var refreshTokenValue = _httpContextAccessor.HttpContext?.Request.Cookies[RefreshTokenCookieName];
             if(string.IsNullOrEmpty(refreshTokenValue))
-                return null;
+                throw new Exception("refresh token not found in Cookie");
 
             var refreshTokenHash = GetHash(refreshTokenValue);
             var refreshToken = await _refreshTokenRepository.GetByHashAsync(refreshTokenHash);
             if (refreshToken == null || refreshToken.TokenExpiry < DateTime.UtcNow)
-                return null;
+                throw new Exception("invalid or expired refresh token");
 
-            var user = _userRepository.GetByIdAsync(refreshToken.UserId);
+            var user = await _userRepository.GetByIdAsync(refreshToken.UserId);
             if (user == null)
-                return null;
+                throw new Exception("user not found");
 
-            return GenerateResponse(user);
+            return await GenerateResponseAsync(user.Adapt<User>());
 
         }
 
@@ -115,7 +116,7 @@ namespace SP2026.Business.Services
             _httpContextAccessor.HttpContext?.Response.Cookies.Append(RefreshTokenCookieName, value, cookieOptions);
         }
 
-        private AuthResponse GenerateResponse(UserEntity user)
+        private async Task<AuthResponse> GenerateResponseAsync(User user)
         {
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
             var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -123,7 +124,7 @@ namespace SP2026.Business.Services
             var claims = new[]
             {
                 new Claim(ClaimTypes.Name, user.Username),
-                new Claim(ClaimTypes.Role, user.Role),
+                new Claim(ClaimTypes.Role, user.Role.ToString()),
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Email, user.Email)
             };
@@ -140,20 +141,20 @@ namespace SP2026.Business.Services
             var refreshTokenValue = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
             var refreshTokenExpirationDays = int.Parse(_configuration["Jwt:RefreshTokenExpirationDays"]);
             var refreshTokenExpiry = DateTime.UtcNow.AddDays(refreshTokenExpirationDays);
-            var refreshToken = new RefreshToken
+            var refreshToken = new RefreshTokenEntity
             {
                 Hash = GetHash(refreshTokenValue),
                 TokenExpiry = refreshTokenExpiry,
                 UserId = user.Id
             };
-            _refreshTokenRepository.DeleteByUserId(user.Id);
-            _refreshTokenRepository.Create(refreshToken);
+            await _refreshTokenRepository.DeleteByUserIdAsync(user.Id);
+            await _refreshTokenRepository.AddAsync(refreshToken);
 
             SetRefreshTokenCookie(refreshTokenValue, refreshTokenExpiry);
 
             return new AuthResponse
             {
-                AccessToken = new JwtSecurityTokenHandler().WriteToken(token),
+                AccessToken = new JwtSecurityTokenHandler().WriteToken(token)
             };
         }
 
