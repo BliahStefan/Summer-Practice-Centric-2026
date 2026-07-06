@@ -1,35 +1,162 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Services.Interfaces;
+using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
+using Microsoft.AspNetCore.Http;
+using Mapster;
 
 namespace SP2026.Business.Services
 {
     public class AuthenticationService : IAuthenticationService
     {
+        private const string RefreshTokenCookieName = "refreshToken";
+
         private readonly IConfiguration _configuration;
         private readonly IUserRepository _userRepository;
+        private readonly IRefreshTokenRepository _refreshTokenRepository;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+
+        public AuthenticationService(IConfiguration configuration, IUserRepository userRepo, IRefreshTokenRepository refreshTokenRepository, IHttpContextAccessor httpContextAccessor)
+        {
+            _configuration = configuration;
+            _userRepository = userRepo;
+            _httpContextAccessor = httpContextAccessor;
+            _refreshTokenRepository = refreshTokenRepository;
+        }
+
+        private static string GetHash(string password)
+        {
+            var hash = SHA256.HashData(Encoding.UTF8.GetBytes(password));
+            return Convert.ToBase64String(hash);
+        }
 
         public async Task<AuthResponse?> RegisterAsync(RegisterRequest request)
         {
-            throw new NotImplementedException();
+            var userEntity = await _userRepository.GetByUsernameAsync(request.Username);
+            if (userEntity != null)
+                throw new Exception("user already exists");
+            userEntity = new UserEntity
+            {
+                Id = Guid.NewGuid(),
+                Username = request.Username,
+                Email = request.Email,
+                PasswordHash = GetHash(request.Password),
+                Role = UserRole.User
+            };
+
+            await _userRepository.AddAsync(userEntity);
+            return await GenerateResponseAsync(userEntity.Adapt<User>());
         }
         public async Task<AuthResponse?> LoginAsync(LoginRequest request)
         {
-            throw new NotImplementedException();
+            var user = await _userRepository.GetByEmailAsync(request.Email);
+            if(user == null)
+                throw new Exception("user not found");
+
+            var hash = GetHash(request.Password);
+            if (user.PasswordHash != hash)
+                throw new Exception("invalid password");
+            
+            return await GenerateResponseAsync(user.Adapt<User>());
+        }
+
+        private void DeleteRefreshTokenCookie()
+        {
+            _httpContextAccessor.HttpContext?.Response.Cookies.Delete(RefreshTokenCookieName);
         }
 
         public async Task<bool> LogoutAsync(string username)
         {
-            throw new NotImplementedException();
+            var user = await _userRepository.GetByUsernameAsync(username);
+            if (user == null)
+                return false;
+
+            await this._refreshTokenRepository.DeleteByUserIdAsync(user.Id);
+            DeleteRefreshTokenCookie();
+            return true;
         }
 
         public async Task<AuthResponse?> RefreshAsync(RefreshRequest request)
         {
-            throw new NotImplementedException();
+            var refreshTokenValue = _httpContextAccessor.HttpContext?.Request.Cookies[RefreshTokenCookieName];
+            if(string.IsNullOrEmpty(refreshTokenValue))
+                throw new Exception("refresh token not found in Cookie");
+
+            var refreshTokenHash = GetHash(refreshTokenValue);
+            var refreshToken = await _refreshTokenRepository.GetByHashAsync(refreshTokenHash);
+            if (refreshToken == null || refreshToken.TokenExpiry < DateTime.UtcNow)
+                throw new Exception("invalid or expired refresh token");
+
+            var user = await _userRepository.GetByIdAsync(refreshToken.UserId);
+            if (user == null)
+                throw new Exception("user not found");
+
+            return await GenerateResponseAsync(user.Adapt<User>());
+
         }
+
+        private void SetRefreshTokenCookie(string value, DateTime expiry)
+        {
+            var cookieOptions = new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict,
+                Expires = expiry
+            };
+
+            _httpContextAccessor.HttpContext?.Response.Cookies.Append(RefreshTokenCookieName, value, cookieOptions);
+        }
+
+        private async Task<AuthResponse> GenerateResponseAsync(User user)
+        {
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
+            var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+            var claims = new[]
+            {
+                new Claim(ClaimTypes.Name, user.Username),
+                new Claim(ClaimTypes.Role, user.Role.ToString()),
+                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                new Claim(ClaimTypes.Email, user.Email)
+            };
+
+            var expirationMinutes = int.Parse(_configuration["Jwt:AccessTokenExpirationMinutes"]);
+            
+            var token = new JwtSecurityToken(
+                issuer: _configuration["Jwt:Issuer"],
+                audience: _configuration["Jwt:Audience"],
+                claims: claims,
+                expires: DateTime.UtcNow.AddMinutes(expirationMinutes),
+                signingCredentials: credentials);
+
+            var refreshTokenValue = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+            var refreshTokenExpirationDays = int.Parse(_configuration["Jwt:RefreshTokenExpirationDays"]);
+            var refreshTokenExpiry = DateTime.UtcNow.AddDays(refreshTokenExpirationDays);
+            var refreshToken = new RefreshTokenEntity
+            {
+                Hash = GetHash(refreshTokenValue),
+                TokenExpiry = refreshTokenExpiry,
+                UserId = user.Id
+            };
+            await _refreshTokenRepository.DeleteByUserIdAsync(user.Id);
+            await _refreshTokenRepository.AddAsync(refreshToken);
+
+            SetRefreshTokenCookie(refreshTokenValue, refreshTokenExpiry);
+
+            return new AuthResponse
+            {
+                AccessToken = new JwtSecurityTokenHandler().WriteToken(token)
+            };
+        }
+
     }
 }
