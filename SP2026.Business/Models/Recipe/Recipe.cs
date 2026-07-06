@@ -11,11 +11,11 @@ namespace SP2026.Business.Models.Recipe
         public Guid UserId { get; set; }
         public string RecipeName { get; set; } = string.Empty;
         public string Difficulty { get; set; } = string.Empty;
-        public string Description { get; set; } = string.Empty;
+        public string Instructions { get; set; } = string.Empty;
         public int Servings { get; set; }
         public int CookTime { get; set; }
         public DateTime CreatedAt { get; set; }
-        public List<RecipePhoto> Photos { get; set; } = new();
+        public List<Guid> PhotoIds { get; set; } = new();
         public List<Ingredient> RecipeIngredients { get; set; } = new();
     }
 }

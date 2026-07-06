@@ -11,12 +11,13 @@ namespace SP2026.Business.Models.Models
         public Guid Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public int Difficulty { get; set; }
-        public string Description { get; set; } = string.Empty;
+        public string Instructions { get; set; } = string.Empty;
         public int Servings { get; set; }
         public int CookTime { get; set; }
-        public List<Ingredient> RecipeIngredients { get; set; }= new();
+        public string AddedIngredientsJSON { get; set; } = string.Empty;
+        public string RemovedIngredientsJSON { get; set; } = string.Empty;
         public List<IFormFile> ExtraPhotos { get; set; }=new List<IFormFile>();
-        public List<Guid> DeletedPhotos { get; set; } = new List<Guid>();
+        public string DeletedPhotosJSON { get; set; } = string.Empty;
 
     }
 }

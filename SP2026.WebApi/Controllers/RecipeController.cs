@@ -22,7 +22,7 @@ namespace SP2026.WebApi.Controllers
             return Ok(recipes);
         }
 
-        [HttpGet]
+        [HttpGet("{id}")]
         public async Task<ActionResult<Recipe>> GetById(Guid id)
         {
             var recipe = await _recipeService.GetRecipeByIdAsync(id);
