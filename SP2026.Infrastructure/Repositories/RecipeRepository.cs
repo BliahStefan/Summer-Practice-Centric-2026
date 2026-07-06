@@ -15,6 +15,7 @@ namespace SP2026.Infrastructure.Repositories
         {
             return await _context.Recipes
                 .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
                 .Include(r => r.Photos) 
                 .ToListAsync();
         }
@@ -23,6 +24,7 @@ namespace SP2026.Infrastructure.Repositories
         {
             return await _context.Recipes.Where(cat => cat.Category == (Category)categoryId)
                 .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
                 .Include(r => r.Photos)
                 .ToListAsync();
         }
@@ -31,6 +33,7 @@ namespace SP2026.Infrastructure.Repositories
         {
             return await _context.Recipes.Where(cokT => cokT.CookTime == cookTime)
                 .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
                 .Include(r => r.Photos)
                 .ToListAsync();
         }
@@ -39,6 +42,7 @@ namespace SP2026.Infrastructure.Repositories
         {
             return await _context.Recipes.Where(dff => dff.Difficulty == (Difficulty)difficultyId)
                 .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
                 .Include(r => r.Photos)
                 .ToListAsync();
         }
@@ -47,6 +51,7 @@ namespace SP2026.Infrastructure.Repositories
         {
             return await _context.Recipes.Where(u => u.UserId == userId)
                 .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
                 .Include(r => r.Photos)
                 .ToListAsync();
         }

@@ -18,7 +18,8 @@ namespace SP2026.Business.Mappings
             TypeAdapterConfig<RecipeIngredientEntity, Ingredient>
                     .NewConfig()
                     .Map(dest => dest.IngredientId, src => src.IngredientId)
-                    .Map(dest => dest.Quantity, src => src.Quantity);
+                    .Map(dest => dest.Quantity, src => src.Quantity)
+                    .Map(dest => dest.Name, src => src.Ingredient.Name);
         }
         
     }
