@@ -9,7 +9,7 @@ using System.Data.Common;
 
 namespace SP2026.Business.Services
 {
-    internal sealed class FilesService : IFilesService
+    public sealed class FilesService : IFilesService
     {
         private readonly string _uploadsPath;
         private static readonly IDictionary<string, string> contentTypesByExtension = new Dictionary<string, string>()

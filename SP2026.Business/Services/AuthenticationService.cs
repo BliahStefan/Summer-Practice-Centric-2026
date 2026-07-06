@@ -8,7 +8,7 @@ using SP2026.Infrastructure.Repositories.Interfaces;
 
 namespace SP2026.Business.Services
 {
-    internal class AuthenticationService : IAuthenticationService
+    public class AuthenticationService : IAuthenticationService
     {
         private readonly IConfiguration _configuration;
         private readonly IUserRepository _userRepository;
