@@ -21,6 +21,15 @@ namespace SP2026.WebApi.Controllers
             var recipes = await _recipeService.GetAllRecipesAsync();
             return Ok(recipes);
         }
+
+        [HttpGet]
+        public async Task<ActionResult<Recipe>> GetById(Guid id)
+        {
+            var recipe = await _recipeService.GetRecipeByIdAsync(id);
+            if (recipe == null) return NotFound();
+            return Ok(recipe);
+        }
+
         [HttpGet("user/{userId}")]
         public async Task<ActionResult<List<Recipe>>> GetByUserIdAsync(Guid userId)
         {
@@ -62,7 +71,7 @@ namespace SP2026.WebApi.Controllers
             return Ok(recipes);
         }
         [HttpPost("upload")]
-        public async Task<ActionResult<bool>> UploadAsync([FromBody] CreateRecipeRequest createRecipe)
+        public async Task<ActionResult<bool>> UploadAsync([FromForm] CreateRecipeRequest createRecipe)
         {
             var result = await _recipeService.UploadRecipeAsync(createRecipe);
             if (result is null)
@@ -72,7 +81,7 @@ namespace SP2026.WebApi.Controllers
             return Ok(result);
         }
         [HttpPut("edit")]
-        public async Task<ActionResult<bool>> EditAsync([FromBody] EditRecipeRequest editRecipe)
+        public async Task<ActionResult<bool>> EditAsync([FromForm] EditRecipeRequest editRecipe)
         {
             var result = await _recipeService.EditRecipeAsync(editRecipe);
             if (result is null)

@@ -14,7 +14,7 @@ namespace SP2026.Business.Models.Models
         public string Description { get; set; } = string.Empty;
         public int Servings { get; set; }
         public int CookTime { get; set; }
-        public List<Ingredient> RecipeIngredients { get; set; }= new List<Ingredient>();
+        public List<Ingredient> RecipeIngredients { get; set; }= new();
         public List<IFormFile> ExtraPhotos { get; set; }=new List<IFormFile>();
         public List<Guid> DeletedPhotos { get; set; } = new List<Guid>();
 

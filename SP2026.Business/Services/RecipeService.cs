@@ -30,6 +30,14 @@ namespace SP2026.Business.Services
             return recipies;
         }
 
+        public async Task<Recipe?> GetRecipeByIdAsync(Guid id)
+        {
+            var recipeEntity = await _recipeRepository.GetByIdAsync(id);
+            if (recipeEntity == null) return null;
+            return recipeEntity.Adapt<Recipe>();
+
+        }
+
         public async Task<List<Recipe>> GetRecipeByCategoryAsync(int categoryId)
         {
             var recipeEntities = await _recipeRepository.GetByCategoryAsync(categoryId);
@@ -68,8 +76,6 @@ namespace SP2026.Business.Services
 
             var recipeModel = recipeEntity.Adapt<Recipe>();
 
-            await NameRecipeIngredients(recipeModel);
-
             return recipeModel;
         }
 
@@ -101,7 +107,6 @@ namespace SP2026.Business.Services
             if (recipeEntity is null) throw new Exception("Could not save edited recipe");
 
             var recipeModel = recipeEntity.Adapt<Recipe>();
-            await NameRecipeIngredients(recipeModel);
             return recipeModel;
         }
 
@@ -121,33 +126,10 @@ namespace SP2026.Business.Services
             return recipePhotos;
         }
 
-        private async Task<Dictionary<Guid,string>> GetIngredientLookupTableAsync()
-        {
-            var ingredients = await _ingredientRepository.GetAllAsync();
-            Dictionary<Guid, string> nameLookup = new();
-            foreach(var ingredient in ingredients)
-            {
-                nameLookup[ingredient.Id] = ingredient.Name;
-            }
-            return nameLookup;
-        }
+        
 
-        private async Task NameRecipeIngredients(Recipe recipeModel)
-        {
-            var ingredientLookup = await GetIngredientLookupTableAsync();
 
-            foreach (var ingredient in recipeModel.RecipeIngredients)
-            {
-                string ingredientName = string.Empty;
-                if (ingredientLookup.TryGetValue(ingredient.IngredientId, out ingredientName))
-                {
-                    ingredient.Name = ingredientName;
-                }
-                else
-                {
-                    throw new Exception("Invalid ingredient id during lookup");
-                }
-            }
-        }
+
+        
     }
 }
