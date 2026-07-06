@@ -13,16 +13,7 @@ namespace SP2026.WebApi.Controllers
         {
             _userService = userService;
         }
-        [HttpPost("create")]
-        public async Task<ActionResult<User>> CreateUserAsync(User user, string passwordHash)
-        {
-            var result = await _userService.CreateUserAsync(user, passwordHash);
-            if (result is null)
-            {
-                return Conflict("User already exists.");
-            }
-            return Ok(result);
-        }
+       
         [HttpGet]
         public async Task<ActionResult<List<User>>> GetAllAsync()
         {
