@@ -6,6 +6,7 @@ using SP2026.Business.Models.Recipe;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
+using System.Text.Json;
 
 
 namespace SP2026.Business.Services
@@ -71,7 +72,23 @@ namespace SP2026.Business.Services
             var recipeEntity = createRecipe.Adapt<RecipeEntity>();
             recipeEntity.CreatedAt = DateTime.UtcNow;
 
-            recipeEntity =  await _recipeRepository.AddAsync(recipeEntity);
+            var ingredients = ExtractIngredients(createRecipe.RecipeIngredientsJSON);
+            await ValidateIngredientList(ingredients);
+
+            var recipePhotos = await UploadRecipePhotosAsync(createRecipe.Photos);
+
+            var photoEntities = recipePhotos.Adapt<List<RecipePhotoEntity>>();
+
+            recipeEntity.Photos = photoEntities;
+
+            recipeEntity.RecipeIngredients = ingredients.Select(i => new RecipeIngredientEntity
+            {
+                IngredientId = i.IngredientId,
+                Quantity = i.Quantity
+            }).ToList();
+
+            recipeEntity = await _recipeRepository.AddAsync(recipeEntity);
+
             if (recipeEntity == null) throw new Exception("Could not save recipe");
 
             var recipeModel = recipeEntity.Adapt<Recipe>();
@@ -87,7 +104,39 @@ namespace SP2026.Business.Services
 
             editRecipe.Adapt(recipeEntity);
 
-            foreach (var photoId in editRecipe.DeletedPhotos)
+            var addedIngredients = ExtractIngredients(editRecipe.AddedIngredientsJSON);
+            await ValidateIngredientList(addedIngredients);
+
+            var removedIngredients = ExtractGUID(editRecipe.RemovedIngredientsJSON);
+
+            foreach(var toAdd in addedIngredients)
+            {
+                var existingIngredient = recipeEntity.RecipeIngredients.FirstOrDefault(i => i.IngredientId == toAdd.IngredientId);
+
+                if (existingIngredient is not null)
+                {
+                    existingIngredient.Quantity = toAdd.Quantity;
+                }
+                else
+                {
+                    var recipeIngredientEntity = new RecipeIngredientEntity
+                    {
+                        IngredientId = toAdd.IngredientId,
+                        Quantity = toAdd.Quantity
+                    };
+                    recipeEntity.RecipeIngredients.Add(recipeIngredientEntity);
+                }
+            }
+
+            foreach(var toDelete in removedIngredients)
+            {
+                var existingIngredient = recipeEntity.RecipeIngredients.FirstOrDefault(i => i.IngredientId == toDelete);
+                if (existingIngredient is not null) recipeEntity.RecipeIngredients.Remove(existingIngredient);
+            }
+
+            var deletedPhotos = ExtractGUID(editRecipe.DeletedPhotosJSON);
+
+            foreach (var photoId in deletedPhotos)
             {
                 await _filesService.DeletePhotoAsync(photoId);
                 var photoToDelete = recipeEntity.Photos.FirstOrDefault(p => p.Id == photoId);
@@ -126,10 +175,48 @@ namespace SP2026.Business.Services
             return recipePhotos;
         }
 
-        
+        private List<Ingredient> ExtractIngredients(string recipeIngredients)
+        {
+            //for some reason it doesnt place the []
+            if(!recipeIngredients.StartsWith("[") || !recipeIngredients.EndsWith("]")) recipeIngredients = $"[{recipeIngredients}]";
+
+            var ingredients = JsonSerializer.Deserialize<List<Ingredient>>(
+               recipeIngredients,
+               new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
+           ) ?? new List<Ingredient>();
+
+            return ingredients;
+            
+        }
+
+        private async Task ValidateIngredientList(List<Ingredient> ingredients)
+        {
+            var ingredientList = await _ingredientRepository.GetAllAsync();
+
+            if (ingredientList is null) throw new Exception("Could not fetch ingredient list");
+
+            var validIngredientIds = ingredientList.Select(i => i.Id).ToHashSet();
+            foreach (var ingredient in ingredients)
+            {
+                if (!validIngredientIds.Contains(ingredient.IngredientId))
+                    throw new Exception("Invalid ingredient id");
+            }
+        }
+
+        private List<Guid> ExtractGUID(string guidString)
+        {
+            if(guidString == string.Empty || guidString.Length == 0) return new List<Guid>();
+            var guids = JsonSerializer.Deserialize<List<Guid>>(
+              guidString,
+              new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
+          ) ?? new List<Guid>();
+            return guids;
+        }
+
+      
 
 
 
-        
+
     }
 }

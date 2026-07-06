@@ -11,24 +11,49 @@ namespace SP2026.Infrastructure.Repositories
         {
         }
 
+        public new async Task<List<RecipeEntity>> GetAllAsync()
+        {
+            return await _context.Recipes
+                .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+                .Include(r => r.Photos) 
+                .ToListAsync();
+        }
+
         public async Task<List<RecipeEntity>> GetByCategoryAsync(int categoryId)
         {
-            return await _context.Recipes.Where(cat => cat.Category == (Category)categoryId).ToListAsync();
+            return await _context.Recipes.Where(cat => cat.Category == (Category)categoryId)
+                .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+                .Include(r => r.Photos)
+                .ToListAsync();
         }
 
         public async Task<List<RecipeEntity>> GetByCookTimeAsync(int cookTime)
         {
-            return await _context.Recipes.Where(cokT => cokT.CookTime == cookTime).ToListAsync();
+            return await _context.Recipes.Where(cokT => cokT.CookTime == cookTime)
+                .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+                .Include(r => r.Photos)
+                .ToListAsync();
         }
 
         public async Task<List<RecipeEntity>> GetByDifficultyAsync(int difficultyId)
         {
-            return await _context.Recipes.Where(dff => dff.Difficulty == (Difficulty)difficultyId).ToListAsync();
+            return await _context.Recipes.Where(dff => dff.Difficulty == (Difficulty)difficultyId)
+                .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+                .Include(r => r.Photos)
+                .ToListAsync();
         }
 
         public async Task<List<RecipeEntity>> GetByUserIdAsync(Guid userId)
         {
-            return await _context.Recipes.Where(u => u.UserId == userId).ToListAsync();
+            return await _context.Recipes.Where(u => u.UserId == userId)
+                .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+                .Include(r => r.Photos)
+                .ToListAsync();
         }
     }
 }

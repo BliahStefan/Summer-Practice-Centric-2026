@@ -43,8 +43,8 @@ namespace SP2026.Business.Services
         {
             var fileId = Guid.NewGuid();
             var fileName = $"{fileId}{Path.GetExtension(file.FileName)}";
-            var filePath = Path.Combine(_uploadsPath, fileName);
-
+            var filePath = Path.Combine("uploads", fileName);
+            Console.WriteLine($"File path {filePath}");
             using var stream = new FileStream(filePath, FileMode.Create);
             await file.CopyToAsync(stream);
 
@@ -53,7 +53,6 @@ namespace SP2026.Business.Services
                 ImgPath = filePath,
             };
 
-            
             return recipePhoto;
         }
 
