@@ -1,0 +1,18 @@
+﻿using FluentValidation;
+using SP2026.Business.Models.Auth;
+namespace SP2026.WebApi.Validations
+{
+    public class LoginValidator : AbstractValidator<LoginRequest>
+    {
+        public LoginValidator()
+        {
+            RuleFor(x => x.Email)
+                .Cascade(CascadeMode.Stop)
+                .NotEmpty().WithMessage("Email address is required.")
+                .EmailAddress().WithMessage("Invalid email format.");
+
+            RuleFor(x => x.Password)
+                .NotEmpty().WithMessage("Password is required.");
+        }
+    }
+}
