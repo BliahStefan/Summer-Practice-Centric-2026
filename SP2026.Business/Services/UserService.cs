@@ -1,19 +1,23 @@
 ﻿using Mapster;
+using Microsoft.AspNetCore.Http;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
+using System.Security.Claims;
 
 
 namespace SP2026.Business.Services
 {
-    public class UserService : IUserService
+    public class UserService : IUserService,IUserInfoService
     {
         private readonly IUserRepository _userRepository;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public UserService(IUserRepository userRepository)
+        public UserService(IUserRepository userRepository,IHttpContextAccessor httpContextAccessor)
         {
             _userRepository = userRepository;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public async Task<User> CreateUserAsync(User user,string passwordHash)
@@ -69,6 +73,18 @@ namespace SP2026.Business.Services
             return userEntity.Adapt<User>();
         }
 
-        
+        public Guid GetCurrentUserId()
+        {
+            var user = _httpContextAccessor.HttpContext?.User;
+            var userId = user?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                throw new UnauthorizedAccessException("Invalid user id");
+            }
+
+            return Guid.Parse(userId);
+
+        }
     }
 }

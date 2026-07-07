@@ -3,12 +3,14 @@ using SP2026.Business.Models.Models;
 using SP2026.Business.Models.Recipe;
 using SP2026.Business.Services.Interfaces;
 using System.Text;
-using FluentValidation; 
+using FluentValidation;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SP2026.WebApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class RecipeController : ControllerBase
     {
         private readonly IRecipeService _recipeService;
@@ -20,6 +22,7 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<List<Recipe>>> GetAllAsync()
         {
             var recipes = await _recipeService.GetAllRecipesAsync();
@@ -27,6 +30,7 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Recipe>> GetById(Guid id)
         {
             var recipe = await _recipeService.GetRecipeByIdAsync(id);

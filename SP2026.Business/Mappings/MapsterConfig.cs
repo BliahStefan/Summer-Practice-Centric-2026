@@ -11,9 +11,8 @@ namespace SP2026.Business.Mappings
     {
         public static void RegisterMapping()
         {
-            TypeAdapterConfig<RecipeEntity,Recipe>
-                .NewConfig()
-                .Map(dest => dest.PhotoIds, src => src.Photos.Select(p => p.Id));
+            TypeAdapterConfig<RecipeEntity, Recipe>
+                .NewConfig();
 
             TypeAdapterConfig<RecipeIngredientEntity, Ingredient>
                     .NewConfig()

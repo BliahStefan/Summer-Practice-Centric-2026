@@ -1,5 +1,6 @@
 ﻿using Mapster;
 using Microsoft.AspNetCore.Http;
+using SP2026.Business.Models.Auth;
 using SP2026.Business.Models.Files;
 using SP2026.Business.Models.Models;
 using SP2026.Business.Models.Recipe;
@@ -16,12 +17,15 @@ namespace SP2026.Business.Services
         private readonly IRecipeRepository _recipeRepository;
         private readonly IIngredientRepository _ingredientRepository;
         private readonly IFilesService _filesService;
+        private readonly IUserInfoService _userInfoService;
 
-        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IFilesService filesService)
+        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IFilesService filesService,IUserInfoService userInfoService)
         {
             _recipeRepository = recipeRepository;
             _ingredientRepository = ingredientRepository;
             _filesService = filesService;
+            _userInfoService = userInfoService;
+
         }
 
         public async Task<List<Recipe>> GetAllRecipesAsync()
@@ -69,7 +73,10 @@ namespace SP2026.Business.Services
 
         public async Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe)
         {
+            var userId = _userInfoService.GetCurrentUserId();
+
             var recipeEntity = createRecipe.Adapt<RecipeEntity>();
+            recipeEntity.UserId = userId;
             recipeEntity.CreatedAt = DateTime.UtcNow;
 
             var ingredients = ExtractIngredients(createRecipe.RecipeIngredientsJSON);
@@ -103,6 +110,9 @@ namespace SP2026.Business.Services
             if (recipeEntity == null) throw new Exception("Could not find recipe");
 
             editRecipe.Adapt(recipeEntity);
+
+            var userId = _userInfoService.GetCurrentUserId();
+            if (recipeEntity.UserId != userId) throw new UnauthorizedAccessException("You can not edit the recipes of other users");
 
             var addedIngredients = ExtractIngredients(editRecipe.AddedIngredientsJSON);
             await ValidateIngredientList(addedIngredients);
@@ -161,6 +171,11 @@ namespace SP2026.Business.Services
 
         public async Task<bool> DeleteRecipeAsync(Guid id)
         {
+            var recipeEntity = await _recipeRepository.GetByIdAsync(id);
+
+            if (recipeEntity is null) throw new Exception("Recipe does not exist");
+            if (recipeEntity.UserId != _userInfoService.GetCurrentUserId()) throw new UnauthorizedAccessException("Can not delete recipes you dont own");
+
             return await _recipeRepository.DeleteAsync(id);
         }
 
@@ -205,17 +220,13 @@ namespace SP2026.Business.Services
 
         private List<Guid> ExtractGUID(string guidString)
         {
-            if(guidString == string.Empty || guidString.Length == 0) return new List<Guid>();
+            if (guidString == string.Empty || guidString.Length == 0) return new List<Guid>();
             var guids = JsonSerializer.Deserialize<List<Guid>>(
               guidString,
               new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
           ) ?? new List<Guid>();
             return guids;
         }
-
-      
-
-
 
 
     }
