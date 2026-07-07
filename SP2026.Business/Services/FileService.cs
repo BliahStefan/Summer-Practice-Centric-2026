@@ -20,11 +20,12 @@ namespace SP2026.Business.Services
             { ".pdf", "application/pdf" }
         };
         private readonly IPhotoRepository _photoRepository;
+        private readonly string _uploadsFolder = "wwwroot/uploads";
 
         public FilesService(IWebHostEnvironment env,IPhotoRepository photoRepository)
         {
             _photoRepository = photoRepository;
-            _uploadsPath = Path.Combine(env.ContentRootPath, "uploads");
+            _uploadsPath = Path.Combine(env.ContentRootPath, _uploadsFolder);
             Directory.CreateDirectory(_uploadsPath);
         }
 
@@ -43,14 +44,14 @@ namespace SP2026.Business.Services
         {
             var fileId = Guid.NewGuid();
             var fileName = $"{fileId}{Path.GetExtension(file.FileName)}";
-            var filePath = Path.Combine("uploads", fileName);
+            var filePath = $"{_uploadsPath}/{fileName}";
             Console.WriteLine($"File path {filePath}");
             using var stream = new FileStream(filePath, FileMode.Create);
             await file.CopyToAsync(stream);
 
             var recipePhoto = new RecipePhoto{
                 Id = fileId,
-                ImgPath = filePath,
+                ImgPath = $"uploads/{fileName}",
             };
 
             return recipePhoto;

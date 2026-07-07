@@ -42,6 +42,7 @@ namespace SP2026.Business.Services
 
         public async Task<bool> DeleteUserAsync(Guid userId)
         {
+            if (userId != GetCurrentUserId()) throw new Exception("You can't delete users other than your own");
             return await _userRepository.DeleteAsync(userId);
         }
 

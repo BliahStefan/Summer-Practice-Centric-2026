@@ -158,7 +158,7 @@ namespace SP2026.Business.Services
             
             foreach(var photo in extraPhotos)
             {
-                var photoEntity = photo.Adapt<RecipePhotoEntity>();
+                var photoEntity = new RecipePhotoEntity { ImgPath = photo.ImgPath, RecipeId = recipeEntity.Id };
                 recipeEntity.Photos.Add(photoEntity);
             }
 
@@ -174,7 +174,7 @@ namespace SP2026.Business.Services
             var recipeEntity = await _recipeRepository.GetByIdAsync(id);
 
             if (recipeEntity is null) throw new Exception("Recipe does not exist");
-            if (recipeEntity.UserId != _userInfoService.GetCurrentUserId()) throw new UnauthorizedAccessException("Can not delete recipes you dont own");
+            if (recipeEntity.UserId != _userInfoService.GetCurrentUserId()) throw new UnauthorizedAccessException("Can not delete recipes you don't own");
 
             return await _recipeRepository.DeleteAsync(id);
         }
@@ -192,9 +192,7 @@ namespace SP2026.Business.Services
 
         private List<Ingredient> ExtractIngredients(string recipeIngredients)
         {
-            //for some reason it doesnt place the []
-            if(!recipeIngredients.StartsWith("[") || !recipeIngredients.EndsWith("]")) recipeIngredients = $"[{recipeIngredients}]";
-
+        
             var ingredients = JsonSerializer.Deserialize<List<Ingredient>>(
                recipeIngredients,
                new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
