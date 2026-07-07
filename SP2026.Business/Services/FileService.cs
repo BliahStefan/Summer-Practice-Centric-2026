@@ -45,7 +45,6 @@ namespace SP2026.Business.Services
             var fileId = Guid.NewGuid();
             var fileName = $"{fileId}{Path.GetExtension(file.FileName)}";
             var filePath = $"{_uploadsPath}/{fileName}";
-            Console.WriteLine($"File path {filePath}");
             using var stream = new FileStream(filePath, FileMode.Create);
             await file.CopyToAsync(stream);
 
@@ -64,7 +63,8 @@ namespace SP2026.Business.Services
 
             if(recipePhotoEntity == null) return;
 
-            var photoPath = recipePhotoEntity.ImgPath;
+            var fileName = Path.GetFileName(recipePhotoEntity.ImgPath);
+            var photoPath = Path.Join(_uploadsPath,fileName);
 
             if(!File.Exists(photoPath)) return;
             File.Delete(photoPath);

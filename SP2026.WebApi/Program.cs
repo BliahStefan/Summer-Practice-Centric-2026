@@ -93,8 +93,8 @@ public class Program
             app.UseSwaggerUI();
         }
 
-                app.UseMiddleware<ErrorHandlingMiddleware>();
-
+        app.UseMiddleware<ErrorHandlingMiddleware>();
+        app.UseStaticFiles();
 
         app.UseHttpsRedirection();
 

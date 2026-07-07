@@ -20,6 +20,14 @@ namespace SP2026.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+        public new async Task<RecipeEntity?> GetByIdAsync(Guid id)
+        {
+            return await _context.Recipes.Include(r => r.RecipeIngredients)
+                                        .Include(r => r.Photos)
+                                        .FirstOrDefaultAsync(r => r.Id == id);
+
+        }
+
         public async Task<List<RecipeEntity>> GetByCategoryAsync(int categoryId)
         {
             return await _context.Recipes.Where(cat => cat.Category == (Category)categoryId)
