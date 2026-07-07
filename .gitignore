@@ -79,4 +79,4 @@ Desktop.ini
 # Publish output
 publish/
 wwwroot/lib/
-wwwroot/uploads/
+SP2026.WebApi/wwwroot/uploads/
