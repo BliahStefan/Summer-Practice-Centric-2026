@@ -8,6 +8,8 @@ using SP2026.Infrastructure.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using FluentValidation;
+using SP2026.WebApi.Middleware;
 
 public class Program
 {
@@ -23,6 +25,7 @@ public class Program
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
+        builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
         //replce with our stuff
         builder.Services.AddScoped(typeof(IRecipeRepository), typeof(RecipeRepository));
@@ -61,6 +64,7 @@ public class Program
         });
 
         var app = builder.Build();
+        app.UseMiddleware<ErrorHandlingMiddleware>();
 
         if (app.Environment.IsDevelopment())
         {
