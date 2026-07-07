@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using SP2026.Business.Models.Recipe;
 
 
 namespace SP2026.Business.Models.Models
@@ -13,8 +14,8 @@ namespace SP2026.Business.Models.Models
         public int PrepTime { get; set; }
         public int Servings { get; set; }
         public int CookTime { get; set; }
-        public List<IFormFile> Photos { get; set; } = new();
-        public string RecipeIngredientsJSON { get; set; } = string.Empty;
+        //public List<IFormFile> Photos { get; set; } = new();
+        public List<IngredientDTO> RecipeIngredients { get; set; } = new();
 
     }
 }

@@ -79,14 +79,8 @@ namespace SP2026.Business.Services
             recipeEntity.UserId = userId;
             recipeEntity.CreatedAt = DateTime.UtcNow;
 
-            var ingredients = ExtractIngredients(createRecipe.RecipeIngredientsJSON);
+            var ingredients = createRecipe.RecipeIngredients;
             await ValidateIngredientList(ingredients);
-
-            var recipePhotos = await UploadRecipePhotosAsync(createRecipe.Photos);
-
-            var photoEntities = recipePhotos.Adapt<List<RecipePhotoEntity>>();
-
-            recipeEntity.Photos = photoEntities;
 
             recipeEntity.RecipeIngredients = ingredients.Select(i => new RecipeIngredientEntity
             {
@@ -114,10 +108,10 @@ namespace SP2026.Business.Services
             var userId = _userInfoService.GetCurrentUserId();
             if (recipeEntity.UserId != userId) throw new UnauthorizedAccessException("You can not edit the recipes of other users");
 
-            var addedIngredients = ExtractIngredients(editRecipe.AddedIngredientsJSON);
+            var addedIngredients = editRecipe.AddedIngredients;
             await ValidateIngredientList(addedIngredients);
 
-            var removedIngredients = ExtractGUID(editRecipe.RemovedIngredientsJSON);
+            var removedIngredients = editRecipe.RemovedIngredients;
 
             foreach(var toAdd in addedIngredients)
             {
@@ -144,24 +138,6 @@ namespace SP2026.Business.Services
                 if (existingIngredient is not null) recipeEntity.RecipeIngredients.Remove(existingIngredient);
             }
 
-            var deletedPhotos = ExtractGUID(editRecipe.DeletedPhotosJSON);
-
-            foreach (var photoId in deletedPhotos)
-            {
-                await _filesService.DeletePhotoAsync(photoId);
-                var photoToDelete = recipeEntity.Photos.FirstOrDefault(p => p.Id == photoId);
-                if (photoToDelete == null) continue;
-                recipeEntity.Photos.Remove(photoToDelete);
-            }
-
-            var extraPhotos = await UploadRecipePhotosAsync(editRecipe.ExtraPhotos);
-            
-            foreach(var photo in extraPhotos)
-            {
-                var photoEntity = new RecipePhotoEntity { ImgPath = photo.ImgPath, RecipeId = recipeEntity.Id };
-                recipeEntity.Photos.Add(photoEntity);
-            }
-
             recipeEntity =  await _recipeRepository.UpdateAsync(recipeEntity);
             if (recipeEntity is null) throw new Exception("Could not save edited recipe");
 
@@ -179,30 +155,8 @@ namespace SP2026.Business.Services
             return await _recipeRepository.DeleteAsync(id);
         }
 
-        private async Task<List<RecipePhoto>> UploadRecipePhotosAsync(List<IFormFile> files)
-        {
-            List<RecipePhoto> recipePhotos = new List<RecipePhoto>();
-            foreach(var file in files)
-            {
-                var photo = await _filesService.UploadAsync(file);
-                recipePhotos.Add(photo);
-            }
-            return recipePhotos;
-        }
 
-        private List<Ingredient> ExtractIngredients(string recipeIngredients)
-        {
-        
-            var ingredients = JsonSerializer.Deserialize<List<Ingredient>>(
-               recipeIngredients,
-               new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-           ) ?? new List<Ingredient>();
-
-            return ingredients;
-            
-        }
-
-        private async Task ValidateIngredientList(List<Ingredient> ingredients)
+        private async Task ValidateIngredientList(List<IngredientDTO> ingredients)
         {
             var ingredientList = await _ingredientRepository.GetAllAsync();
 
@@ -216,15 +170,7 @@ namespace SP2026.Business.Services
             }
         }
 
-        private List<Guid> ExtractGUID(string guidString)
-        {
-            if (guidString == string.Empty || guidString.Length == 0) return new List<Guid>();
-            var guids = JsonSerializer.Deserialize<List<Guid>>(
-              guidString,
-              new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-          ) ?? new List<Guid>();
-            return guids;
-        }
+        
 
 
     }

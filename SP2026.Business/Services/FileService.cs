@@ -11,7 +11,6 @@ namespace SP2026.Business.Services
 {
     public sealed class FilesService : IFilesService
     {
-        private readonly string _uploadsPath;
         private static readonly IDictionary<string, string> contentTypesByExtension = new Dictionary<string, string>()
         {
             { ".jpg", "image/jpeg" },
@@ -19,14 +18,20 @@ namespace SP2026.Business.Services
             { ".png", "image/png" },
             { ".pdf", "application/pdf" }
         };
-        private readonly IPhotoRepository _photoRepository;
-        private readonly string _uploadsFolder = "wwwroot/uploads";
 
-        public FilesService(IWebHostEnvironment env,IPhotoRepository photoRepository)
+        private readonly IRecipeRepository _recipeRepository;
+        private readonly IUserInfoService _userInfoService;
+        private readonly IPhotoRepository _photoRepository;
+        private readonly string _uploadsBasePath;
+
+        public FilesService(IWebHostEnvironment env,IRecipeRepository recipeRepository,IUserInfoService userInfoService,IPhotoRepository photoRepository)
         {
+            _recipeRepository = recipeRepository;
+            _userInfoService = userInfoService;
             _photoRepository = photoRepository;
-            _uploadsPath = Path.Combine(env.ContentRootPath, _uploadsFolder);
-            Directory.CreateDirectory(_uploadsPath);
+
+            _uploadsBasePath = Path.Combine(env.ContentRootPath, "wwwroot");
+            Directory.CreateDirectory(Path.Join(_uploadsBasePath,"uploads"));
         }
 
         public FileDownloadResult? GetFile(string filePath)
@@ -40,20 +45,35 @@ namespace SP2026.Business.Services
             return new FileDownloadResult(filePath, contentType, fileName);
         }
 
-        public async Task<RecipePhoto> UploadAsync(IFormFile file)
+        public async Task<RecipePhoto> UploadAsync(PhotoUploadRequest uploadRequest)
         {
+
+            var userId =  _userInfoService.GetCurrentUserId();
+            var recipeEntity = await _recipeRepository.GetByIdAsync(uploadRequest.RecipeId);
+
+            if (recipeEntity is null) throw new Exception($"Recipe with id {uploadRequest.RecipeId} does not exist");
+
+            var file = uploadRequest.Photo;
+
             var fileId = Guid.NewGuid();
             var fileName = $"{fileId}{Path.GetExtension(file.FileName)}";
-            var filePath = $"{_uploadsPath}/{fileName}";
-            using var stream = new FileStream(filePath, FileMode.Create);
+
+            var fullFilePath = $"{_uploadsBasePath}/uploads/{fileName}";
+
+            using var stream = new FileStream(fullFilePath, FileMode.Create);
             await file.CopyToAsync(stream);
 
-            var recipePhoto = new RecipePhoto{
-                Id = fileId,
+
+            var photoEntity = new RecipePhotoEntity
+            {
+                UserId = userId,
+                RecipeId = recipeEntity.Id,
                 ImgPath = $"uploads/{fileName}",
             };
+            recipeEntity.Photos.Add(photoEntity);
+            await _recipeRepository.UpdateAsync(recipeEntity);
 
-            return recipePhoto;
+            return photoEntity.Adapt<RecipePhoto>();
         }
 
         
@@ -61,10 +81,14 @@ namespace SP2026.Business.Services
         {
             var recipePhotoEntity = await _photoRepository.GetByIdAsync(photoId);
 
-            if(recipePhotoEntity == null) return;
+            if(recipePhotoEntity == null) throw new Exception($"Could not find photo with id {photoId}");
 
-            var fileName = Path.GetFileName(recipePhotoEntity.ImgPath);
-            var photoPath = Path.Join(_uploadsPath,fileName);
+            var photoPath = Path.Join(_uploadsBasePath,recipePhotoEntity.ImgPath);
+
+            var userId = _userInfoService.GetCurrentUserId();
+            if (recipePhotoEntity.UserId != userId) throw new Exception("Can not delete photos you don't own");
+
+            await _photoRepository.DeleteAsync(photoId);
 
             if(!File.Exists(photoPath)) return;
             File.Delete(photoPath);

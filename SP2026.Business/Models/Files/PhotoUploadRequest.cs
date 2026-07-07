@@ -7,6 +7,7 @@ namespace SP2026.Business.Models.Files
 {
     public class PhotoUploadRequest
     {
-        public IFormFile? Photo { get; set; }
+        public IFormFile Photo { get; set; }
+        public Guid RecipeId { get; set; }
     }
 }

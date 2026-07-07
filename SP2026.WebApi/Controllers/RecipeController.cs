@@ -83,7 +83,7 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpPost("upload")]
-        public async Task<ActionResult<bool>> UploadAsync([FromForm] CreateRecipeRequest createRecipe)
+        public async Task<ActionResult<bool>> UploadAsync([FromBody] CreateRecipeRequest createRecipe)
         {
             var validationResult = await _createRecipeValidator.ValidateAsync(createRecipe);
             if (!validationResult.IsValid)
@@ -100,10 +100,8 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpPut("edit")]
-        public async Task<ActionResult<bool>> EditAsync([FromForm] EditRecipeRequest editRecipe)
+        public async Task<ActionResult<bool>> EditAsync([FromBody] EditRecipeRequest editRecipe)
         {
-           
-
             var result = await _recipeService.EditRecipeAsync(editRecipe);
             if (result is null)
             {
