@@ -1,11 +1,13 @@
 ﻿using Mapster;
 using Microsoft.AspNetCore.Http;
+using SP2026.Business.Models.Auth;
 using SP2026.Business.Models.Files;
 using SP2026.Business.Models.Models;
 using SP2026.Business.Models.Recipe;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
+using System.Text.Json;
 
 
 namespace SP2026.Business.Services
@@ -15,12 +17,15 @@ namespace SP2026.Business.Services
         private readonly IRecipeRepository _recipeRepository;
         private readonly IIngredientRepository _ingredientRepository;
         private readonly IFilesService _filesService;
+        private readonly IUserInfoService _userInfoService;
 
-        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IFilesService filesService)
+        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IFilesService filesService,IUserInfoService userInfoService)
         {
             _recipeRepository = recipeRepository;
             _ingredientRepository = ingredientRepository;
             _filesService = filesService;
+            _userInfoService = userInfoService;
+
         }
 
         public async Task<List<Recipe>> GetAllRecipesAsync()
@@ -68,10 +73,23 @@ namespace SP2026.Business.Services
 
         public async Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe)
         {
+            var userId = _userInfoService.GetCurrentUserId();
+
             var recipeEntity = createRecipe.Adapt<RecipeEntity>();
+            recipeEntity.UserId = userId;
             recipeEntity.CreatedAt = DateTime.UtcNow;
 
-            recipeEntity =  await _recipeRepository.AddAsync(recipeEntity);
+            var ingredients = createRecipe.RecipeIngredients;
+            await ValidateIngredientList(ingredients);
+
+            recipeEntity.RecipeIngredients = ingredients.Select(i => new RecipeIngredientEntity
+            {
+                IngredientId = i.IngredientId,
+                Quantity = i.Quantity
+            }).ToList();
+
+            recipeEntity = await _recipeRepository.AddAsync(recipeEntity);
+
             if (recipeEntity == null) throw new Exception("Could not save recipe");
 
             var recipeModel = recipeEntity.Adapt<Recipe>();
@@ -87,20 +105,38 @@ namespace SP2026.Business.Services
 
             editRecipe.Adapt(recipeEntity);
 
-            foreach (var photoId in editRecipe.DeletedPhotos)
+            var userId = _userInfoService.GetCurrentUserId();
+            var isAdmin = _userInfoService.IsAdmin();
+            if (recipeEntity.UserId != userId && !isAdmin) throw new UnauthorizedAccessException("You can not edit the recipes of other users");
+
+            var addedIngredients = editRecipe.AddedIngredients;
+            await ValidateIngredientList(addedIngredients);
+
+            var removedIngredients = editRecipe.RemovedIngredients;
+
+            foreach(var toAdd in addedIngredients)
             {
-                await _filesService.DeletePhotoAsync(photoId);
-                var photoToDelete = recipeEntity.Photos.FirstOrDefault(p => p.Id == photoId);
-                if (photoToDelete == null) continue;
-                recipeEntity.Photos.Remove(photoToDelete);
+                var existingIngredient = recipeEntity.RecipeIngredients.FirstOrDefault(i => i.IngredientId == toAdd.IngredientId);
+
+                if (existingIngredient is not null)
+                {
+                    existingIngredient.Quantity = toAdd.Quantity;
+                }
+                else
+                {
+                    var recipeIngredientEntity = new RecipeIngredientEntity
+                    {
+                        IngredientId = toAdd.IngredientId,
+                        Quantity = toAdd.Quantity
+                    };
+                    recipeEntity.RecipeIngredients.Add(recipeIngredientEntity);
+                }
             }
 
-            var extraPhotos = await UploadRecipePhotosAsync(editRecipe.ExtraPhotos);
-            
-            foreach(var photo in extraPhotos)
+            foreach(var toDelete in removedIngredients)
             {
-                var photoEntity = photo.Adapt<RecipePhotoEntity>();
-                recipeEntity.Photos.Add(photoEntity);
+                var existingIngredient = recipeEntity.RecipeIngredients.FirstOrDefault(i => i.IngredientId == toDelete);
+                if (existingIngredient is not null) recipeEntity.RecipeIngredients.Remove(existingIngredient);
             }
 
             recipeEntity =  await _recipeRepository.UpdateAsync(recipeEntity);
@@ -112,24 +148,32 @@ namespace SP2026.Business.Services
 
         public async Task<bool> DeleteRecipeAsync(Guid id)
         {
+            var recipeEntity = await _recipeRepository.GetByIdAsync(id);
+
+            if (recipeEntity is null) throw new Exception("Recipe does not exist");
+            var isAdmin = _userInfoService.IsAdmin();
+            if (recipeEntity.UserId != _userInfoService.GetCurrentUserId() && !isAdmin) throw new UnauthorizedAccessException("Can not delete recipes you don't own");
+
             return await _recipeRepository.DeleteAsync(id);
         }
 
-        private async Task<List<RecipePhoto>> UploadRecipePhotosAsync(List<IFormFile> files)
+
+        private async Task ValidateIngredientList(List<IngredientDTO> ingredients)
         {
-            List<RecipePhoto> recipePhotos = new List<RecipePhoto>();
-            foreach(var file in files)
+            var ingredientList = await _ingredientRepository.GetAllAsync();
+
+            if (ingredientList is null) throw new Exception("Could not fetch ingredient list");
+
+            var validIngredientIds = ingredientList.Select(i => i.Id).ToHashSet();
+            foreach (var ingredient in ingredients)
             {
-                var photo = await _filesService.UploadAsync(file);
-                recipePhotos.Add(photo);
+                if (!validIngredientIds.Contains(ingredient.IngredientId))
+                    throw new Exception("Invalid ingredient id");
             }
-            return recipePhotos;
         }
 
         
 
 
-
-        
     }
 }

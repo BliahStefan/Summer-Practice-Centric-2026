@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models.Files;
 using SP2026.Business.Services.Interfaces;
+using FluentValidation;
 
 namespace SP2026.WebApi.Controllers
 {
@@ -9,14 +10,23 @@ namespace SP2026.WebApi.Controllers
     public class FileController : Controller
     {
         private readonly IFilesService _filesService;
-        public FileController(IFilesService filesService)
+        private readonly IValidator<PhotoUploadRequest> _photoValidator;
+        public FileController(IFilesService filesService, IValidator<PhotoUploadRequest> photoValidator)
         {
             _filesService = filesService;
+            _photoValidator = photoValidator;
         }
         [HttpPost("upload")]
-        public async Task<ActionResult<RecipePhoto>> UploadAsync(IFormFile file)
+        public async Task<ActionResult<RecipePhoto>> UploadAsync([FromForm] PhotoUploadRequest request)
         {
-            var result = await _filesService.UploadAsync(file);
+            var validationResult = await _photoValidator.ValidateAsync(request);
+            if (!validationResult.IsValid)
+            {
+             
+                return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
+            }
+
+            var result = await _filesService.UploadAsync(request);
             if (result is null)
             {
                 return BadRequest("File upload failed.");

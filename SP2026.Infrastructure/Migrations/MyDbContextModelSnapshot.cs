@@ -111,9 +111,14 @@ namespace SP2026.Infrastructure.Migrations
                     b.Property<Guid>("RecipeId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("RecipeId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("RecipePhotos");
                 });
@@ -205,7 +210,15 @@ namespace SP2026.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
+                        .WithMany("RecipePhotos")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Recipe");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.RefreshTokenEntity", b =>
@@ -233,6 +246,8 @@ namespace SP2026.Infrastructure.Migrations
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
                 {
+                    b.Navigation("RecipePhotos");
+
                     b.Navigation("Recipes");
 
                     b.Navigation("RefreshTokens");

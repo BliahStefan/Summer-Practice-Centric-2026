@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Services.Interfaces;
 namespace SP2026.WebApi.Controllers
@@ -8,13 +9,23 @@ namespace SP2026.WebApi.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthenticationService _authenticationService;
-        public AuthController(IAuthenticationService authenticationService)
+        private readonly IValidator<LoginRequest> _loginValidator;
+        private readonly IValidator<RegisterRequest> _registerValidator;
+        public AuthController(IAuthenticationService authenticationService, IValidator<LoginRequest> loginValidator, IValidator<RegisterRequest> registerValidator)
         {
             _authenticationService = authenticationService;
+            _loginValidator = loginValidator;
+            _registerValidator = registerValidator;
         }
         [HttpPost("register")]
         public async Task<ActionResult<AuthResponse>> RegisterAsync(RegisterRequest request)
         {
+            var validationResult = await _registerValidator.ValidateAsync(request);
+            if (!validationResult.IsValid)
+            {
+                return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
+            }
+
             var result = await _authenticationService.RegisterAsync(request);
             if(result is null)
             {
@@ -25,6 +36,13 @@ namespace SP2026.WebApi.Controllers
         [HttpPost("login")]
         public async Task<ActionResult<AuthResponse>> LoginAsync(LoginRequest request)
         {
+    
+            var validationResult = await _loginValidator.ValidateAsync(request);
+            if (!validationResult.IsValid)
+            {
+               
+                return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
+            }
             var result = await _authenticationService.LoginAsync(request);
             if(result is null)
             {

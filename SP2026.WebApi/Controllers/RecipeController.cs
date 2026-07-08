@@ -2,20 +2,27 @@
 using SP2026.Business.Models.Models;
 using SP2026.Business.Models.Recipe;
 using SP2026.Business.Services.Interfaces;
+using System.Text;
+using FluentValidation;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SP2026.WebApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class RecipeController : ControllerBase
     {
         private readonly IRecipeService _recipeService;
-        public RecipeController(IRecipeService recipeService)
+        private readonly IValidator<CreateRecipeRequest> _createRecipeValidator; 
+        public RecipeController(IRecipeService recipeService, IValidator<CreateRecipeRequest> createRecipeValidator)
         {
             _recipeService = recipeService;
+            _createRecipeValidator = createRecipeValidator;
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<List<Recipe>>> GetAllAsync()
         {
             var recipes = await _recipeService.GetAllRecipesAsync();
@@ -23,6 +30,7 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Recipe>> GetById(Guid id)
         {
             var recipe = await _recipeService.GetRecipeByIdAsync(id);
@@ -40,6 +48,7 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(recipes);
         }
+
         [HttpGet("category/{categoryId}")]
         public async Task<ActionResult<List<Recipe>>> GetByCategoryAsync(int categoryId)
         {
@@ -50,6 +59,7 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(recipes);
         }
+
         [HttpGet("difficulty/{difficultyId}")]
         public async Task<ActionResult<List<Recipe>>> GetByDifficultyAsync(int difficultyId)
         {
@@ -60,6 +70,7 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(recipes);
         }
+
         [HttpGet("cooktime/{cookTime}")]
         public async Task<ActionResult<List<Recipe>>> GetByCookTimeAsync(int cookTime)
         {
@@ -70,9 +81,16 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(recipes);
         }
+
         [HttpPost("upload")]
-        public async Task<ActionResult<bool>> UploadAsync([FromForm] CreateRecipeRequest createRecipe)
+        public async Task<ActionResult<bool>> UploadAsync([FromBody] CreateRecipeRequest createRecipe)
         {
+            var validationResult = await _createRecipeValidator.ValidateAsync(createRecipe);
+            if (!validationResult.IsValid)
+            {
+                return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
+            }
+
             var result = await _recipeService.UploadRecipeAsync(createRecipe);
             if (result is null)
             {
@@ -80,8 +98,9 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(result);
         }
+
         [HttpPut("edit")]
-        public async Task<ActionResult<bool>> EditAsync([FromForm] EditRecipeRequest editRecipe)
+        public async Task<ActionResult<bool>> EditAsync([FromBody] EditRecipeRequest editRecipe)
         {
             var result = await _recipeService.EditRecipeAsync(editRecipe);
             if (result is null)
@@ -90,6 +109,7 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(result);
         }
+
         [HttpDelete("delete/{id}")]
         public async Task<ActionResult<bool>> DeleteAsync(Guid id)
         {
