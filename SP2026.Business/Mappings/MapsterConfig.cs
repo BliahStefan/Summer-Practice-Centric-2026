@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using SP2026.Business.Models.Recipe;
 using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -12,7 +13,9 @@ namespace SP2026.Business.Mappings
         public static void RegisterMapping()
         {
             TypeAdapterConfig<RecipeEntity, Recipe>
-                .NewConfig();
+                .NewConfig()
+                .Map(dest => dest.Category, src => ((Category)src.Category).ToString())
+                .Map(dest => dest.Difficulty, src => ((Difficulty)src.Difficulty).ToString());
 
             TypeAdapterConfig<RecipeIngredientEntity, Ingredient>
                     .NewConfig()

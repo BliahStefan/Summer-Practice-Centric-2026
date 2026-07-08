@@ -63,15 +63,20 @@ namespace SP2026.Business.Services
             using var stream = new FileStream(fullFilePath, FileMode.Create);
             await file.CopyToAsync(stream);
 
+            var imgPath = $"uploads/{fileName}";
 
             var photoEntity = new RecipePhotoEntity
             {
                 UserId = userId,
                 RecipeId = recipeEntity.Id,
-                ImgPath = $"uploads/{fileName}",
+                ImgPath = imgPath,
             };
             recipeEntity.Photos.Add(photoEntity);
-            await _recipeRepository.UpdateAsync(recipeEntity);
+            recipeEntity = await _recipeRepository.UpdateAsync(recipeEntity);
+            if (recipeEntity == null) throw new Exception("Could not update recipe photo");
+
+            photoEntity = recipeEntity.Photos.FirstOrDefault(pe => pe.ImgPath == imgPath);
+            if (photoEntity is null) throw new Exception("Error saving photo");
 
             return photoEntity.Adapt<RecipePhoto>();
         }
