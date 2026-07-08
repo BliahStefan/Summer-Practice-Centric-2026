@@ -33,9 +33,9 @@ namespace SP2026.WebApi.Controllers
             return Ok(result);
         }
         [HttpPost("refreshToken")]
-        public async Task<ActionResult<AuthResponse>> ResfreshAsync(RefreshRequest request)
+        public async Task<ActionResult<AuthResponse>> ResfreshAsync()
         {
-            var result = await _authenticationService.RefreshAsync(request);
+            var result = await _authenticationService.RefreshAsync();
             if (result is null)
             {
                 return Conflict("Invalid refresh token.");

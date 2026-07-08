@@ -84,7 +84,7 @@ namespace SP2026.Business.Services
             return true;
         }
 
-        public async Task<AuthResponse?> RefreshAsync(RefreshRequest request)
+        public async Task<AuthResponse?> RefreshAsync()
         {
             var refreshTokenValue = _httpContextAccessor.HttpContext?.Request.Cookies[RefreshTokenCookieName];
             if(string.IsNullOrEmpty(refreshTokenValue))
