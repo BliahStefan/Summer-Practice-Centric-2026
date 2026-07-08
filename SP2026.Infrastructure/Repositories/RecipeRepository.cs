@@ -23,6 +23,7 @@ namespace SP2026.Infrastructure.Repositories
         public new async Task<RecipeEntity?> GetByIdAsync(Guid id)
         {
             return await _context.Recipes.Include(r => r.RecipeIngredients)
+                                            .ThenInclude(ri => ri.Ingredient)
                                         .Include(r => r.Photos)
                                         .FirstOrDefaultAsync(r => r.Id == id);
 

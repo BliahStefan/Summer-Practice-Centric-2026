@@ -11,7 +11,7 @@ namespace SP2026.Infrastructure.Entities
         //public string RefreshToken { get; set; } = string.Empty;
         public string PasswordHash { get; set; } = string.Empty;
         public UserRole Role { get; set; }
-
+        public ICollection<RecipePhotoEntity> RecipePhotos { get; set; } = new List<RecipePhotoEntity>();
         public ICollection<RecipeEntity> Recipes { get; set; } = new List<RecipeEntity>();
 
         public ICollection<RefreshTokenEntity> RefreshTokens { get; set; } = new List<RefreshTokenEntity>();

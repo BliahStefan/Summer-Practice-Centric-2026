@@ -10,5 +10,6 @@ namespace SP2026.Infrastructure.Entities
         public string ImgPath { get; set; } = string.Empty;
 
         public RecipeEntity Recipe { get; set; } = null!;
+        public UserEntity User { get; set; } = null!;
     }
 }
