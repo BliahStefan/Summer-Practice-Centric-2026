@@ -10,7 +10,7 @@ namespace SP2026.Business.Services.Interfaces
     {
         public Task<AuthResponse?> RegisterAsync(RegisterRequest request);
         public Task<AuthResponse?> LoginAsync(LoginRequest request);
-        public Task<AuthResponse?> RefreshAsync(RefreshRequest request);
+        public Task<AuthResponse?> RefreshAsync();
         public Task<bool> LogoutAsync(string username);
     }
 }
