@@ -106,7 +106,8 @@ namespace SP2026.Business.Services
             editRecipe.Adapt(recipeEntity);
 
             var userId = _userInfoService.GetCurrentUserId();
-            if (recipeEntity.UserId != userId) throw new UnauthorizedAccessException("You can not edit the recipes of other users");
+            var isAdmin = _userInfoService.IsAdmin();
+            if (recipeEntity.UserId != userId && !isAdmin) throw new UnauthorizedAccessException("You can not edit the recipes of other users");
 
             var addedIngredients = editRecipe.AddedIngredients;
             await ValidateIngredientList(addedIngredients);
@@ -150,7 +151,8 @@ namespace SP2026.Business.Services
             var recipeEntity = await _recipeRepository.GetByIdAsync(id);
 
             if (recipeEntity is null) throw new Exception("Recipe does not exist");
-            if (recipeEntity.UserId != _userInfoService.GetCurrentUserId()) throw new UnauthorizedAccessException("Can not delete recipes you don't own");
+            var isAdmin = _userInfoService.IsAdmin();
+            if (recipeEntity.UserId != _userInfoService.GetCurrentUserId() && !isAdmin) throw new UnauthorizedAccessException("Can not delete recipes you don't own");
 
             return await _recipeRepository.DeleteAsync(id);
         }

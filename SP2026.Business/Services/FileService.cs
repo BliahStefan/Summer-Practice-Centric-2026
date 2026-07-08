@@ -91,7 +91,7 @@ namespace SP2026.Business.Services
             var photoPath = Path.Join(_uploadsBasePath,recipePhotoEntity.ImgPath);
 
             var userId = _userInfoService.GetCurrentUserId();
-            if (recipePhotoEntity.UserId != userId) throw new Exception("Can not delete photos you don't own");
+            if (recipePhotoEntity.UserId != userId && !_userInfoService.IsAdmin()) throw new Exception("Can not delete photos you don't own");
 
             await _photoRepository.DeleteAsync(photoId);
 

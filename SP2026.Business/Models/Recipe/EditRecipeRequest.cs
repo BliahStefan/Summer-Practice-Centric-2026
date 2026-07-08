@@ -10,7 +10,7 @@ namespace SP2026.Business.Models.Models
     public class EditRecipeRequest
     {
         public Guid Id { get; set; }
-        public string Name { get; set; } = string.Empty;
+        public string RecipeName { get; set; } = string.Empty;
         public int Difficulty { get; set; }
         public string Instructions { get; set; } = string.Empty;
         public int Category { get; set; }

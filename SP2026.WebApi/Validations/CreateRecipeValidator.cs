@@ -34,7 +34,9 @@ namespace SP2026.WebApi.Validations
 
             RuleFor(x => x.PrepTime)
                 .GreaterThan(0).WithMessage("Cook time must be greater than 0 minutes");
-          
+            
+            RuleFor(x => x.RecipeIngredients.Count)
+                .GreaterThan(0).WithMessage("You must add at least one ingredient to your recipe")
 
            ;
         }

@@ -42,7 +42,7 @@ namespace SP2026.Business.Services
 
         public async Task<bool> DeleteUserAsync(Guid userId)
         {
-            if (userId != GetCurrentUserId()) throw new Exception("You can't delete users other than your own");
+            if (userId != GetCurrentUserId() && !IsAdmin()) throw new Exception("You can't delete users other than your own");
             return await _userRepository.DeleteAsync(userId);
         }
 
@@ -86,6 +86,24 @@ namespace SP2026.Business.Services
 
             return Guid.Parse(userId);
 
+        }
+
+        private string GetCurrentUserRole()
+        {
+            var user = _httpContextAccessor?.HttpContext?.User;
+            var userRole = user?.FindFirst(ClaimTypes.Role)?.Value;
+            Console.WriteLine($"Current user role {userRole}");
+
+            if (string.IsNullOrEmpty(userRole)) 
+            {
+                throw new UnauthorizedAccessException("Invalid user role");
+            }
+            return userRole;
+        }
+
+        public bool IsAdmin()
+        {
+            return GetCurrentUserRole() == "Admin";
         }
     }
 }

@@ -81,6 +81,23 @@ namespace SP2026.Infrastructure.Repositories
                     .ThenInclude(p => p.User)
                 .AsSplitQuery()
                 .ToListAsync();
+        }        
+
+        public new async Task<RecipeEntity?> AddAsync(RecipeEntity entity)
+        {
+            await _context.Recipes.AddAsync(entity);
+            var affectedRows = await _context.SaveChangesAsync();
+            if (affectedRows == 0) return null;
+
+            return await _context.Recipes
+                        .Include(r => r.User)
+                    .Include(r => r.RecipeIngredients)
+                        .ThenInclude(ri => ri.Ingredient)
+                    .Include(r => r.Photos)
+                        .ThenInclude(p => p.User)
+                    .AsSplitQuery()
+                    .FirstOrDefaultAsync(r => r.Id == entity.Id);
+
         }
     }
 }
