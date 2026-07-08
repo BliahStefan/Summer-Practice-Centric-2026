@@ -28,7 +28,7 @@
 
                 var errorResponse = new
                 {
-                    error = "An unexpected error occurred on the server. Please try again later."
+                    error = $"Error occured : {ex.Message}"
                 };
 
                 await context.Response.WriteAsJsonAsync(errorResponse);

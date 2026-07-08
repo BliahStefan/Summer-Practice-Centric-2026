@@ -26,7 +26,7 @@ namespace SP2026.WebApi.Controllers
                 return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
             }
 
-            var result = await _filesService.UploadAsync(request.Photo!);
+            var result = await _filesService.UploadAsync(request);
             if (result is null)
             {
                 return BadRequest("File upload failed.");

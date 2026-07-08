@@ -1,5 +1,6 @@
 ﻿using Mapster;
 using Microsoft.AspNetCore.Http;
+using SP2026.Business.Models.Auth;
 using SP2026.Business.Models.Files;
 using SP2026.Business.Models.Models;
 using SP2026.Business.Models.Recipe;
@@ -16,12 +17,15 @@ namespace SP2026.Business.Services
         private readonly IRecipeRepository _recipeRepository;
         private readonly IIngredientRepository _ingredientRepository;
         private readonly IFilesService _filesService;
+        private readonly IUserInfoService _userInfoService;
 
-        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IFilesService filesService)
+        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IFilesService filesService,IUserInfoService userInfoService)
         {
             _recipeRepository = recipeRepository;
             _ingredientRepository = ingredientRepository;
             _filesService = filesService;
+            _userInfoService = userInfoService;
+
         }
 
         public async Task<List<Recipe>> GetAllRecipesAsync()
@@ -69,17 +73,14 @@ namespace SP2026.Business.Services
 
         public async Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe)
         {
+            var userId = _userInfoService.GetCurrentUserId();
+
             var recipeEntity = createRecipe.Adapt<RecipeEntity>();
+            recipeEntity.UserId = userId;
             recipeEntity.CreatedAt = DateTime.UtcNow;
 
-            var ingredients = ExtractIngredients(createRecipe.RecipeIngredientsJSON);
+            var ingredients = createRecipe.RecipeIngredients;
             await ValidateIngredientList(ingredients);
-
-            var recipePhotos = await UploadRecipePhotosAsync(createRecipe.Photos);
-
-            var photoEntities = recipePhotos.Adapt<List<RecipePhotoEntity>>();
-
-            recipeEntity.Photos = photoEntities;
 
             recipeEntity.RecipeIngredients = ingredients.Select(i => new RecipeIngredientEntity
             {
@@ -104,10 +105,14 @@ namespace SP2026.Business.Services
 
             editRecipe.Adapt(recipeEntity);
 
-            var addedIngredients = ExtractIngredients(editRecipe.AddedIngredientsJSON);
+            var userId = _userInfoService.GetCurrentUserId();
+            var isAdmin = _userInfoService.IsAdmin();
+            if (recipeEntity.UserId != userId && !isAdmin) throw new UnauthorizedAccessException("You can not edit the recipes of other users");
+
+            var addedIngredients = editRecipe.AddedIngredients;
             await ValidateIngredientList(addedIngredients);
 
-            var removedIngredients = ExtractGUID(editRecipe.RemovedIngredientsJSON);
+            var removedIngredients = editRecipe.RemovedIngredients;
 
             foreach(var toAdd in addedIngredients)
             {
@@ -134,24 +139,6 @@ namespace SP2026.Business.Services
                 if (existingIngredient is not null) recipeEntity.RecipeIngredients.Remove(existingIngredient);
             }
 
-            var deletedPhotos = ExtractGUID(editRecipe.DeletedPhotosJSON);
-
-            foreach (var photoId in deletedPhotos)
-            {
-                await _filesService.DeletePhotoAsync(photoId);
-                var photoToDelete = recipeEntity.Photos.FirstOrDefault(p => p.Id == photoId);
-                if (photoToDelete == null) continue;
-                recipeEntity.Photos.Remove(photoToDelete);
-            }
-
-            var extraPhotos = await UploadRecipePhotosAsync(editRecipe.ExtraPhotos);
-            
-            foreach(var photo in extraPhotos)
-            {
-                var photoEntity = photo.Adapt<RecipePhotoEntity>();
-                recipeEntity.Photos.Add(photoEntity);
-            }
-
             recipeEntity =  await _recipeRepository.UpdateAsync(recipeEntity);
             if (recipeEntity is null) throw new Exception("Could not save edited recipe");
 
@@ -161,35 +148,17 @@ namespace SP2026.Business.Services
 
         public async Task<bool> DeleteRecipeAsync(Guid id)
         {
+            var recipeEntity = await _recipeRepository.GetByIdAsync(id);
+
+            if (recipeEntity is null) throw new Exception("Recipe does not exist");
+            var isAdmin = _userInfoService.IsAdmin();
+            if (recipeEntity.UserId != _userInfoService.GetCurrentUserId() && !isAdmin) throw new UnauthorizedAccessException("Can not delete recipes you don't own");
+
             return await _recipeRepository.DeleteAsync(id);
         }
 
-        private async Task<List<RecipePhoto>> UploadRecipePhotosAsync(List<IFormFile> files)
-        {
-            List<RecipePhoto> recipePhotos = new List<RecipePhoto>();
-            foreach(var file in files)
-            {
-                var photo = await _filesService.UploadAsync(file);
-                recipePhotos.Add(photo);
-            }
-            return recipePhotos;
-        }
 
-        private List<Ingredient> ExtractIngredients(string recipeIngredients)
-        {
-            //for some reason it doesnt place the []
-            if(!recipeIngredients.StartsWith("[") || !recipeIngredients.EndsWith("]")) recipeIngredients = $"[{recipeIngredients}]";
-
-            var ingredients = JsonSerializer.Deserialize<List<Ingredient>>(
-               recipeIngredients,
-               new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-           ) ?? new List<Ingredient>();
-
-            return ingredients;
-            
-        }
-
-        private async Task ValidateIngredientList(List<Ingredient> ingredients)
+        private async Task ValidateIngredientList(List<IngredientDTO> ingredients)
         {
             var ingredientList = await _ingredientRepository.GetAllAsync();
 
@@ -203,19 +172,7 @@ namespace SP2026.Business.Services
             }
         }
 
-        private List<Guid> ExtractGUID(string guidString)
-        {
-            if(guidString == string.Empty || guidString.Length == 0) return new List<Guid>();
-            var guids = JsonSerializer.Deserialize<List<Guid>>(
-              guidString,
-              new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-          ) ?? new List<Guid>();
-            return guids;
-        }
-
-      
-
-
+        
 
 
     }

@@ -1,15 +1,16 @@
+using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using SP2026.Business.Mappings;
 using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure;
 using SP2026.Infrastructure.Repositories;
 using SP2026.Infrastructure.Repositories.Interfaces;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
-using FluentValidation;
 using SP2026.WebApi.Middleware;
+using System.Text;
 
 public class Program
 {
@@ -33,12 +34,13 @@ public class Program
         builder.Services.AddScoped(typeof(IPhotoRepository), typeof(PhotoRepository));
         builder.Services.AddScoped(typeof(IIngredientRepository), typeof(IngredientRepository));
         builder.Services.AddScoped(typeof(IRefreshTokenRepository), typeof(RefreshTokenRepository));
+        builder.Services.AddHttpContextAccessor();
 
         builder.Services.AddScoped<IRecipeService, RecipeService>();
         builder.Services.AddScoped<IFilesService, FilesService>();
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
         builder.Services.AddScoped<IUserService, UserService>();
-
+        builder.Services.AddScoped<IUserInfoService, UserService>();
 
         builder.Services.AddDbContext<MyDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -63,14 +65,36 @@ public class Program
             };
         });
 
+
+        builder.Services.AddEndpointsApiExplorer();
+
+        builder.Services.AddSwaggerGen(options =>
+        {
+            options.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "JWT Authorization header using the Bearer scheme."
+            });
+
+            options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference("bearer", document)] = []
+            });
+        });
+
+
         var app = builder.Build();
-        app.UseMiddleware<ErrorHandlingMiddleware>();
 
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();
             app.UseSwaggerUI();
         }
+
+        app.UseMiddleware<ErrorHandlingMiddleware>();
+        app.UseStaticFiles();
 
         app.UseHttpsRedirection();
 

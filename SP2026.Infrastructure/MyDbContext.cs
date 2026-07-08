@@ -41,6 +41,12 @@ public class MyDbContext : DbContext
             .WithMany(r => r.Photos)
             .HasForeignKey(rp => rp.RecipeId);
 
+        builder.Entity<RecipePhotoEntity>()
+            .HasOne(rp => rp.User)
+            .WithMany(u => u.RecipePhotos)
+            .HasForeignKey(rp => rp.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         builder.Entity<RecipeEntity>()
             .HasOne(r => r.User)
             .WithMany(u => u.Recipes)
