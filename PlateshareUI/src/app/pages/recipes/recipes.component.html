@@ -1,0 +1,30 @@
+<mat-card class="example-card">
+  <mat-card-header>
+    <div mat-card-avatar>
+      <mat-icon>restaurant_menu</mat-icon>
+    </div>
+    <mat-card-title>Recipes</mat-card-title>
+    <mat-card-subtitle>Select a recipe to see more details</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    @if (recipes$ | async; as recipes) {
+      <mat-nav-list>
+        @for (recipe of recipes; track recipe.id) {
+            <a mat-list-item [routerLink]="['/recipes', recipe.id]">
+              <span matListItemTitle>{{ recipe.recipeName }}</span>
+              <br>
+              <span matListItemLine>{{ recipe.category }}</span>
+              <br>
+            </a>
+        }
+      </mat-nav-list>
+    } @else {
+      <p class="empty-state">Loading recipes...</p>
+    }
+  </mat-card-content>
+</mat-card>
+
+<div class="details-outlet">
+  <router-outlet />
+</div>

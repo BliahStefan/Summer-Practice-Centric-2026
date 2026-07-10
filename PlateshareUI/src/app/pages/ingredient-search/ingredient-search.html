@@ -1,0 +1,16 @@
+<h2>Add Ingredients</h2>
+<p>Quantity</p>
+<input type="text" placeholder="quantity" [(ngModel)]="quantity">
+<br>
+<p>Name</p> 
+<input type="text" placeholder="search" (keyup)="getResults($event)"/>
+@for (item of searchResults; track item.id) {
+  <div>
+    <p>{{ item.name }}</p>
+    <button (click)="selectIngredient(item)">Add</button>
+  </div>
+  <hr />
+}
+@if (!searchResults.length) {
+  <p>No results found</p>
+}

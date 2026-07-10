@@ -34,9 +34,10 @@ public class Program
         builder.Services.AddScoped(typeof(IPhotoRepository), typeof(PhotoRepository));
         builder.Services.AddScoped(typeof(IIngredientRepository), typeof(IngredientRepository));
         builder.Services.AddScoped(typeof(IRefreshTokenRepository), typeof(RefreshTokenRepository));
-        builder.Services.AddHttpContextAccessor();
+        builder.Services.AddScoped(typeof(IIngredientRepository), typeof(IngredientRepository));
 
         builder.Services.AddScoped<IRecipeService, RecipeService>();
+        builder.Services.AddScoped<IIngredientService, IngredientService>();
         builder.Services.AddScoped<IFilesService, FilesService>();
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
         builder.Services.AddScoped<IUserService, UserService>();
@@ -65,8 +66,18 @@ public class Program
             };
         });
 
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("AllowFrontend",
+                policy =>
+                {
+                    policy.WithOrigins("http://localhost:4200")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod()
+                          .AllowCredentials();
+                });
+        });
 
-        builder.Services.AddEndpointsApiExplorer();
 
         builder.Services.AddSwaggerGen(options =>
         {
@@ -93,10 +104,14 @@ public class Program
             app.UseSwaggerUI();
         }
 
+
         app.UseMiddleware<ErrorHandlingMiddleware>();
         app.UseStaticFiles();
 
         app.UseHttpsRedirection();
+
+        app.UseCors("AllowFrontend");
+
 
         app.UseAuthentication();
         app.UseAuthorization();

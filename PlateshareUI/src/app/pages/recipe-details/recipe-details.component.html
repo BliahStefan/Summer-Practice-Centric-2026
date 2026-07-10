@@ -1,0 +1,75 @@
+<mat-card class="example-card">
+  <mat-card-header>
+    <div mat-card-avatar>
+      <mat-icon>restaurant_menu</mat-icon>
+    </div>
+    <mat-card-title>Recipe detail</mat-card-title>
+    <mat-card-subtitle>Selected recipe information</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    @if (recipe$ | async; as recipe) {
+      <div class="recipe-detail">
+        <div class="recipe-title-row">
+          <div>
+            <h2>{{ recipe.recipeName | uppercase }} </h2>
+            <br>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <p>
+            <mat-icon>category</mat-icon>
+            <span>Category</span>
+            <strong>{{ recipe.category | uppercase }}</strong>
+          </p>
+          <p>
+            <mat-icon>dinner_dining</mat-icon>
+            <span>Servings</span>
+            <strong>{{ recipe.servings }}</strong>
+          </p>
+          <p>
+            <mat-icon>timer</mat-icon>
+            <span>PrepTime</span>
+            <strong>{{ recipe.prepTime }}</strong>
+          </p>
+          
+        </div>
+        <br>
+        <div class="detail-grid instructions">
+          <p>
+            <mat-icon>description</mat-icon>
+            <span>Instructions</span>
+            <strong>{{ recipe.instructions }}</strong>
+          </p>
+        </div>
+        
+        
+        <div class="actions">
+          <button mat-flat-button type="button" (click)="backToRecipes()">
+            <mat-icon>arrow_back</mat-icon>
+            <span>Back to Recipes</span>
+          </button>
+
+          @if(this.currentUserId() !== undefined){
+          <button mat-flat-button type="button" (click)="addPhoto()">
+            <mat-icon>add_a_photo</mat-icon>
+            <span>Add photo</span>
+          </button>
+          }
+
+          @if(recipe.user.id === this.currentUserId() || isAdmin()) {
+          <button mat-flat-button type="button" (click)="goToEditRecipe(recipe.id)">
+            <mat-icon>edit</mat-icon>
+            <span>Edit</span>
+          </button>
+          }
+        </div>
+      
+      </div>
+    } @else {
+      <!-- This appears while the HTTP request is still loading. -->
+      <p class="empty-state">Loading recipe details...</p>
+    }
+  </mat-card-content>
+</mat-card>
