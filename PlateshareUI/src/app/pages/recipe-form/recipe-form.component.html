@@ -1,0 +1,56 @@
+<form [formGroup]="recipeForm" (ngSubmit)="onSubmit()">
+  
+  <div class="margin-bottom">
+    <label for="category">Category <span class="required">*</span></label>
+    <select id="category" formControlName="category">
+      <option value="">Select category</option>
+      @for (category of category; track category) {
+        <option [value]="category">{{ category }}</option>
+      }
+    </select>
+  </div>
+
+
+  <div class="margin-bottom">
+    <label for="recipeName">Name<span class="required">*</span></label>
+    <input id="recipeName" type="text" formControlName="recipeName" />
+  </div>
+
+
+   <div class="margin-bottom">
+    <label for="category">Difficulty <span class="required">*</span></label>
+    <select id="difficulty" formControlName="difficulty">
+      <option value="">Select difficulty</option>
+      @for (difficulty of diffSel; track difficulty) {
+        <option [value]="category">{{ difficulty }}</option>
+      }
+    </select>
+  </div>
+
+
+  <div class="margin-bottom">
+    <label for="servings">Servings <span class="required">*</span></label>
+    <input id="servings" type="number" formControlName="servings" />
+  </div>
+
+
+  <div class="margin-bottom">
+    <label for="cookTime">CookTime <span class="required">*</span></label>
+    <input id="cookTime" type="text" formControlName="cookTime" />
+  </div>
+
+  <div class="margin-bottom">
+    <label for="prepTime">CookTime <span class="required">*</span></label>
+    <input id="prepTime" type="text" formControlName="prepTime" />
+  </div>
+
+  <div class="margin-bottom">
+    <label for="instructions">Instructions <span class="required">*</span></label>
+    <textarea id="instructions" formControlName="instructions" rows=10></textarea>
+  </div>
+
+  <app-ingredient-search (onIngredientSelected)="handleSelection($event)"></app-ingredient-search>
+
+  <!-- The button stays disabled until all validators pass. -->
+  <button type="submit" [disabled]="recipeForm.invalid">Create recipe</button>
+</form>

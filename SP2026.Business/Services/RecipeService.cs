@@ -16,16 +16,13 @@ namespace SP2026.Business.Services
     {
         private readonly IRecipeRepository _recipeRepository;
         private readonly IIngredientRepository _ingredientRepository;
-        private readonly IFilesService _filesService;
         private readonly IUserInfoService _userInfoService;
 
-        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IFilesService filesService,IUserInfoService userInfoService)
+        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IUserInfoService userInfoService)
         {
             _recipeRepository = recipeRepository;
             _ingredientRepository = ingredientRepository;
-            _filesService = filesService;
             _userInfoService = userInfoService;
-
         }
 
         public async Task<List<Recipe>> GetAllRecipesAsync()
