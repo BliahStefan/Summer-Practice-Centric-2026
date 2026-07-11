@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss' 
 })
 export class App {
   // Expose authService to the template so the navbar can read username and isLoggedIn.
