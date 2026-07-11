@@ -2,6 +2,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, ViewChild, ElementRef, AfterViewInit
 import { RecipeService } from '../../services/recipe.service';
 import { AsyncPipe } from '@angular/common';
 import { Subscription } from 'rxjs';
+import { Route, Router } from '@angular/router';
 
 @Component({
   selector: 'app-carousel',
@@ -12,16 +13,20 @@ import { Subscription } from 'rxjs';
 })
 export class Carousel implements AfterViewInit, OnDestroy {
   protected readonly recipes$;
-  private dataSubscription?: Subscription;
+  private recipesSubscription?: Subscription;
+  protected readonly noRecipes = 5;
 
   @ViewChild('swiperRef') swiperRef!: ElementRef;
 
-  constructor(private readonly recipeService: RecipeService) {
+  constructor(
+    private readonly recipeService: RecipeService,
+    private readonly router:Router
+  ) {
     this.recipes$ = this.recipeService.getAllRecipes();
   }
 
   ngAfterViewInit() {
-    this.dataSubscription = this.recipes$.subscribe((recipes) => {
+    this.recipesSubscription = this.recipes$.subscribe((recipes) => {
       if (recipes && recipes.length > 0) {
         setTimeout(() => {
           this.initSwiper();
@@ -51,8 +56,12 @@ export class Carousel implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    if (this.dataSubscription) {
-      this.dataSubscription.unsubscribe();
+    if (this.recipesSubscription) {
+      this.recipesSubscription.unsubscribe();
     }
+  }
+
+  goToRecipe(id:string){
+    this.router.navigate(['/recipes',id])
   }
 }

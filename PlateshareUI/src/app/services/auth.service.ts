@@ -3,13 +3,14 @@ import { Injectable, computed, signal } from '@angular/core';
 import { tap } from 'rxjs';
 import { AuthResponse } from '../models/auth.interface';
 import { User } from '../models/user.interface';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   // Base URL for the .NET AuthController endpoints.
-  private readonly apiUrl = 'https://localhost:7294/api/Auth';
+  private readonly apiUrl = `${environment.apiUrl}/Auth`;
 
   // Key used to persist the JWT access token in localStorage.
   private readonly tokenKey = 'access_token';

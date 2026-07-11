@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Ingredient } from '../models/ingredient.interface';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 export class IngredientService {
-    private readonly apiUrl = 'https://localhost:7294/api/Ingredient'
+    private readonly apiUrl = `${environment.apiUrl}/Ingredient`;
 
     constructor(private readonly http: HttpClient) {}
 

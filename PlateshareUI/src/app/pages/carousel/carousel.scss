@@ -13,6 +13,33 @@ swiper-slide {
 }
 
 img{
-  width: 90%;
-  height: 250px;
+  width: 100%;
+  height: 200px;
 }
+
+figure {
+  display: flex;
+  flex-direction: column;
+  width: 270px;
+  margin: 10px;
+}
+
+figcaption {
+  background-color: #222222;
+  color: white;
+  font: italic smaller sans-serif;
+  padding: 3px;
+  text-align: center;
+  visibility: hidden;
+}
+
+figure:hover{
+  transform: scale(1.025);
+}
+
+figure:hover
+figcaption{
+  visibility: visible;
+}
+
+

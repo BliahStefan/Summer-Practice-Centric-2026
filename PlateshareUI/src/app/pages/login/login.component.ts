@@ -42,7 +42,7 @@ export class LoginComponent {
 
     // Call the API, then navigate to /cars on success.
     this.authService.login(email, password).subscribe({
-      next: () => this.router.navigate(['/recipes']),
+      next: () => this.router.navigate(['/dashboard']),
       error: () => (this.errorMessage = 'Invalid email or password. Please try again.')
     });
   }
