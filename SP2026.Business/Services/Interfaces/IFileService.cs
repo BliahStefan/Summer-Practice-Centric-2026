@@ -8,6 +8,7 @@ namespace SP2026.Business.Services.Interfaces
 {
     public interface IFilesService
     {
+        Task<List<RecipePhoto>> GetAllPhotosAsync();
         Task<RecipePhoto> UploadAsync(PhotoUploadRequest uploadRequest);
         FileDownloadResult? GetFile(string fileName);
         Task DeletePhotoAsync(Guid photoId);

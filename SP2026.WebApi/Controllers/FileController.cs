@@ -33,7 +33,19 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(result);
         }
+
         [HttpGet]
+        public async Task<ActionResult<List<RecipePhoto>>> GetAllPhotosAsync()
+        {
+            var photos = await _filesService.GetAllPhotosAsync();
+            if(photos == null)
+            {
+                return BadRequest("Photo fetching failed");
+            }
+            return Ok(photos);
+        }
+
+        [HttpGet("{fileName}")]
         public ActionResult<FileDownloadResult> GetFile(string fileName)
         {
             var result = _filesService.GetFile(fileName);
