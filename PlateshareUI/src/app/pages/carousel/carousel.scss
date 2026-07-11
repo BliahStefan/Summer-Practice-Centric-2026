@@ -1,0 +1,18 @@
+swiper-container {
+  display: block; 
+  width: 100%;
+  height: auto;
+}
+
+swiper-slide {
+  width: 100%; 
+}
+
+#mySwiper {
+  --swiper-wrapper-transition-timing-function: linear !important;
+}
+
+img{
+  width: 90%;
+  height: 250px;
+}

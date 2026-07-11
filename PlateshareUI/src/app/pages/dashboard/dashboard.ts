@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
-import { RecipeService } from '../../services/recipe.service';
 import { MatCardModule } from '@angular/material/card';
 import { Router } from '@angular/router';
-
+import { Carousel } from '../carousel/carousel';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [MatCardModule],
+  imports: [MatCardModule,Carousel],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
@@ -15,10 +14,8 @@ export class Dashboard {
 
   constructor(
     protected readonly authService:AuthService, 
-    protected readonly recipeService:RecipeService,
     protected readonly router:Router
   ) {
-    
   }
 
   goToRecipes(){
