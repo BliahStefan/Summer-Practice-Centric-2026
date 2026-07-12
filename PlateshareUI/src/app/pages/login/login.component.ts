@@ -23,7 +23,11 @@ export class LoginComponent {
   constructor(
     private readonly authService: AuthService,
     private readonly router: Router
-  ) {}
+  ) {
+    if(this.authService.isLoggedIn()){
+      this.router.navigate(['/dashboard']);
+    }
+  }
 
   get email(): FormControl {
     return this.loginForm.get('email') as FormControl;
@@ -42,7 +46,7 @@ export class LoginComponent {
 
     // Call the API, then navigate to /cars on success.
     this.authService.login(email, password).subscribe({
-      next: () => this.router.navigate(['/recipes']),
+      next: () => this.router.navigate(['/dashboard']),
       error: () => (this.errorMessage = 'Invalid email or password. Please try again.')
     });
   }

@@ -115,3 +115,27 @@
     border-color: transparent;
   }
 }
+
+.user-menu{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  min-width: 120px;
+  max-width: 200px;
+  border-width: 0;
+  color:var(--primary);
+  background-color: var(--background);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.35rem 0.6rem;
+  transition: background-color 150ms ease-in-out, transform 150ms ease-in-out;
+  font-size: 1.2rem;
+  border-radius: 15px;
+  &:hover,
+  &:focus {
+    background-color: var(--secondary-foreground);;
+    transform: translateY(-1px);
+  }
+}
+

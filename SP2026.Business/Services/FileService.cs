@@ -34,6 +34,13 @@ namespace SP2026.Business.Services
             Directory.CreateDirectory(Path.Join(_uploadsBasePath,"uploads"));
         }
 
+        public async Task<List<RecipePhoto>> GetAllPhotosAsync()
+        {
+            var photoEntities = await _photoRepository.GetAllAsync();
+            if (photoEntities == null) throw new Exception("Could not fetch photos");
+            return photoEntities.Adapt<List<RecipePhoto>>();
+        }
+
         public FileDownloadResult? GetFile(string filePath)
         {
             var fileName = Path.GetFileName(filePath);
@@ -98,5 +105,7 @@ namespace SP2026.Business.Services
             if(!File.Exists(photoPath)) return;
             File.Delete(photoPath);
         }
+
+       
     }
 }
