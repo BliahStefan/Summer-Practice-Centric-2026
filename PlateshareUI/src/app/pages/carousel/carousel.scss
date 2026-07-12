@@ -15,13 +15,15 @@ swiper-slide {
 img{
   width: 100%;
   height: 200px;
+  box-shadow: 6px 6px var(--secondary);
 }
 
 figure {
   display: flex;
   flex-direction: column;
   width: 270px;
-  margin: 10px;
+  margin: 0px;
+  cursor: pointer;
 }
 
 figcaption {

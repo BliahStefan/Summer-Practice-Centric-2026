@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment.development';
 })
 export class RecipeService {
   // Base URL for the .NET RecipesController API.
-  private readonly apiUrl = `${environment.apiUrl}/Recipe`;
+  private readonly apiUrl = `${environment.apiUrl}/api/Recipe`;
 
   // Subject used to notify components that the Recipes list should be loaded again.
   private readonly RecipesChanged = new Subject<void>();

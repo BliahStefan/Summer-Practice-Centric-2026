@@ -2,10 +2,12 @@ import { Component } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { AuthService } from './services/auth.service';
 import { Router } from '@angular/router';
+import {MatMenuModule} from '@angular/material/menu';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink,MatMenuModule,MatIcon],
   templateUrl: './app.html',
   styleUrl: './app.scss' 
 })

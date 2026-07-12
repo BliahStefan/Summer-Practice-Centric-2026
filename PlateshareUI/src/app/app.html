@@ -36,9 +36,19 @@
 
   <!-- Right section: auth buttons -->
   <div class="navbar-right">
-    @if (authService.isLoggedIn()) {
-      <span class="welcome user">{{ authService.user()?.username }}</span>
-      <button class="btn-logout" (click)="logout()">Logout</button>
+    @if (authService.isLoggedIn()) { 
+      
+      <button class="user-menu"  matButton [matMenuTriggerFor]="menu">
+        {{ authService.user()?.username }}
+        <mat-icon>
+          keyboard_arrow_down
+        </mat-icon>
+      </button>
+      <mat-menu #menu="matMenu" panelClass="user-dropdown">
+        <button mat-menu-item>My Profile</button>
+        <button mat-menu-item (click)="logout()">Logout</button>
+      </mat-menu>
+
     } @else {
       <a routerLink="/login" class="btn-auth">Login</a>
       <a routerLink="/register" class="btn-auth btn-register">Register</a>

@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment.development';
   providedIn: 'root'
 })
 export class IngredientService {
-    private readonly apiUrl = `${environment.apiUrl}/Ingredient`;
+    private readonly apiUrl = `${environment.apiUrl}/api/Ingredient`;
 
     constructor(private readonly http: HttpClient) {}
 

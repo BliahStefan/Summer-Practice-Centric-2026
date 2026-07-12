@@ -8,7 +8,7 @@ import { environment } from '../../environments/environment.development';
   providedIn: 'root'
 })
 export class PhotoService {
-    private readonly apiUrl = `${environment.apiUrl}/File`;
+    private readonly apiUrl = `${environment.apiUrl}/api/File`;
 
     constructor(private readonly http: HttpClient) {}
 

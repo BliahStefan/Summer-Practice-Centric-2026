@@ -6,7 +6,7 @@
           @if (recipe.photos.length !== 0) {
             <img
               mat-card-image
-              [src]="`https://localhost:7294/${recipe.photos[0].imgPath}`"
+              [src]="`${apiUrl}/${recipe.photos[0].imgPath}`"
               alt="Photo of {{ recipe.recipeName }}"
             />
           } @else {

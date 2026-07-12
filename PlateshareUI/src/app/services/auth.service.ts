@@ -10,7 +10,7 @@ import { environment } from '../../environments/environment.development';
 })
 export class AuthService {
   // Base URL for the .NET AuthController endpoints.
-  private readonly apiUrl = `${environment.apiUrl}/Auth`;
+  private readonly apiUrl = `${environment.apiUrl}/api/Auth`;
 
   // Key used to persist the JWT access token in localStorage.
   private readonly tokenKey = 'access_token';

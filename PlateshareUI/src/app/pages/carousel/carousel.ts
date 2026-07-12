@@ -2,7 +2,8 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, ViewChild, ElementRef, AfterViewInit
 import { RecipeService } from '../../services/recipe.service';
 import { AsyncPipe } from '@angular/common';
 import { Subscription } from 'rxjs';
-import { Route, Router } from '@angular/router';
+import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment.development';
 
 @Component({
   selector: 'app-carousel',
@@ -15,6 +16,7 @@ export class Carousel implements AfterViewInit, OnDestroy {
   protected readonly recipes$;
   private recipesSubscription?: Subscription;
   protected readonly noRecipes = 5;
+  protected readonly apiUrl = environment.apiUrl;
 
   @ViewChild('swiperRef') swiperRef!: ElementRef;
 

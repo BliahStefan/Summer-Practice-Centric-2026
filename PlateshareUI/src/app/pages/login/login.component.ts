@@ -23,7 +23,11 @@ export class LoginComponent {
   constructor(
     private readonly authService: AuthService,
     private readonly router: Router
-  ) {}
+  ) {
+    if(this.authService.isLoggedIn()){
+      this.router.navigate(['/dashboard']);
+    }
+  }
 
   get email(): FormControl {
     return this.loginForm.get('email') as FormControl;
