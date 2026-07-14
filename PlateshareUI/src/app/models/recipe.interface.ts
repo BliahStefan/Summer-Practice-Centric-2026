@@ -9,9 +9,9 @@ export interface Recipe {
   difficulty:string;
   category:string;
   instructions:string;
-  prepTime:Number;
-  servings:Number;
-  cookTime:Number;
+  prepTime: number;    
+  cookTime: number;
+  servings: number;
   createdAt:string;
   photos:RecipePhoto[]
   recipeIngredients:RecipeIngredient[]
