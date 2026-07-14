@@ -45,7 +45,7 @@ export class RegisterComponent {
 
     const { username,email, password } = this.registerForm.getRawValue();
 
-    // Call the API, then navigate to /cars on success.
+    // Call the API, then navigate to /login on success.
     this.authService.register(username,email, password).subscribe({
       next: () => this.router.navigate(['/dashboard']),
       error: () => (this.errorMessage = 'Username already exists. Please choose a different one.')

@@ -1,50 +1,90 @@
-<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-  <div class="form-title">
-    <h2>Create account</h2>
-    <p>Register to get started</p>
+<div class="landing">
+  <!-- Left side -->
+  <div class="landing_left_content">
+
+    <!-- Logo -->
+    <div class="landing_logo">
+      <div class="logo_icon_bg">
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path>
+            <path d="M6 17h12"></path>
+        </svg>
+      </div>
+      <span class="landing_logo_text_heading">PlateShare</span>
+    </div>
+    
+    <div class="landing__headline">
+      <h1 class="landing_title">Join Our<br><em>Community.</em></h1>
+      <p class="landing_subtitle">
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create an account today and unlock full access to community features.
+      </p>
+      
+      <ul class="benefits-list">
+        <li>✓ Share your own culinary experiments</li>
+        <li>✓ Save and organize your favorite dishes</li>
+        <li>✓ Connect with passion-driven home cooks</li>
+      </ul>
+    </div>
+    
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <!-- Username field -->
+      <div class="margin-bottom">
+        <label for="username">Username</label>
+        <input id="username" type="text" formControlName="username" placeholder="johndoe"/>
+        @if (username.errors?.['required'] && username.touched) {
+          <p class="error">Username is required.</p>
+        }
+        @if (username.errors?.['minlength'] && username.touched) {
+          <p class="error">Username must be at least 3 characters.</p>
+        }
+      </div>
+
+      <!-- Email field -->
+      <div class="margin-bottom">
+        <label for="email">Email address</label>
+        <input id="email" type="text" formControlName="email" placeholder="you@example.com"/>
+        @if (email.errors?.['required'] && email.touched) {
+          <p class="error">Email is required.</p>
+        }
+      </div>
+
+      <!-- Password field -->
+      <div class="margin-bottom">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="*********"/>
+        @if (password.errors?.['required'] && password.touched) {
+          <p class="error">Password is required.</p>
+        }
+        @if (password.errors?.['minlength'] && password.touched) {
+          <p class="error">Password must be at least 6 characters.</p>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <p class="error api-error">{{ errorMessage }}</p>
+      }
+
+      <button type="submit" [disabled]="registerForm.invalid">Create account</button>
+
+      <p class="switch-link">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </p>
+    </form>
+
   </div>
 
-  <!-- Username field -->
-  <div class="margin-bottom">
-    <label for="username">Username <span class="required">*</span></label>
-    <input id="username" type="text" formControlName="username" autocomplete="username" />
-    @if (username.errors?.['required'] && username.touched) {
-      <p class="error">Username is required.</p>
-    }
-    @if (username.errors?.['minlength'] && username.touched) {
-      <p class="error">Username must be at least 3 characters.</p>
-    }
+  <!-- Right side -->
+  <div class="landing_right_content_single">
+    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop" alt="Featured Food" class="single-bg-img">
   </div>
-
-  <!--Email field-->
-  <div class="margin-bottom">
-    <label for="email">Email <span class="required">*</span></label>
-    <input id="email" type="text" formControlName="email" autocomplete="email" />
-    @if (email.errors?.['required'] && email.touched) {
-      <p class="error">Email is required.</p>
-    }
-  </div>
-
-  <!-- Password field -->
-  <div class="margin-bottom">
-    <label for="password">Password <span class="required">*</span></label>
-    <input id="password" type="password" formControlName="password" autocomplete="new-password" />
-    @if (password.errors?.['required'] && password.touched) {
-      <p class="error">Password is required.</p>
-    }
-    @if (password.errors?.['minlength'] && password.touched) {
-      <p class="error">Password must be at least 6 characters.</p>
-    }
-  </div>
-
-  <!-- API error shown when registration fails -->
-  @if (errorMessage) {
-    <p class="error api-error">{{ errorMessage }}</p>
-  }
-
-  <button type="submit" [disabled]="registerForm.invalid">Create account</button>
-
-  <p class="switch-link">
-    Already have an account? <a routerLink="/login">Sign in</a>
-  </p>
-</form>
+</div>
