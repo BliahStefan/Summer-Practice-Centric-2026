@@ -13,7 +13,7 @@ export class App {
   // Expose authService to the template so the navbar can read username and isLoggedIn.
   protected readonly authService;
 
-  constructor(authService: AuthService, private readonly router: Router) {
+  constructor(authService: AuthService, public router: Router) {
     this.authService = authService;
   }
 

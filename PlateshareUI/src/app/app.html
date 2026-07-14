@@ -1,48 +1,51 @@
-<nav class="navbar">
-  <!-- Left section: welcome message when logged in -->
-  <div class="navbar-left">
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="lucide lucide-chef-hat w-4 h-4 text-primary-foreground"
-      data-fg-d3bl93=":0:node_modules/lucide-react:577:13:21768:55:e:ChefHat::::::DqtH"
-      data-fgid-d3bl93=":r1u:"
-    >
-      <path
-        d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"
-      ></path>
-      <path d="M6 17h12"></path>
-    </svg>
-    <span class="welcome">PlateShare</span>
-  </div>
 
-  <!-- Center section: main navigation links -->
-  <div class="navbar-center">
-    <a routerLink="/dashboard">Dashboard</a>
-    <span class="separator">|</span>
-    <a routerLink="/recipes">Recipes</a>
-    <span class="separator">|</span>
-    <a routerLink="/about-us">About Us</a>
-    <span class="separator">|</span>
-    <a routerLink="/contact-us">Contact Us</a>
-  </div>
+@if (router.url !== '/login' && router.url !== '/register') { 
+  <nav class="navbar">
+    <!-- Left section: welcome message when logged in -->
+    <div class="navbar-left">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="lucide lucide-chef-hat w-4 h-4 text-primary-foreground"
+        data-fg-d3bl93=":0:node_modules/lucide-react:577:13:21768:55:e:ChefHat::::::DqtH"
+        data-fgid-d3bl93=":r1u:"
+      >
+        <path
+          d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"
+        ></path>
+        <path d="M6 17h12"></path>
+      </svg>
+      <span class="welcome">PlateShare</span>
+    </div>
 
-  <!-- Right section: auth buttons -->
-  <div class="navbar-right">
-    @if (authService.isLoggedIn()) {
-      <span class="welcome user">{{ authService.user()?.username }}</span>
-      <button class="btn-logout" (click)="logout()">Logout</button>
-    } @else {
-      <a routerLink="/login" class="btn-auth">Login</a>
-      <a routerLink="/register" class="btn-auth btn-register">Register</a>
-    }
-  </div>
-</nav>
+    <!-- Center section: main navigation links -->
+    <div class="navbar-center">
+      <a routerLink="/dashboard">Dashboard</a>
+      <span class="separator">|</span>
+      <a routerLink="/recipes">Recipes</a>
+      <span class="separator">|</span>
+      <a routerLink="/about-us">About Us</a>
+      <span class="separator">|</span>
+      <a routerLink="/contact-us">Contact Us</a>
+    </div>
+
+    <!-- Right section: auth buttons -->
+    <div class="navbar-right">
+      @if (authService.isLoggedIn()) {
+        <span class="welcome user">{{ authService.user()?.username }}</span>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" class="btn-auth">Login</a>
+        <a routerLink="/register" class="btn-auth btn-register">Register</a>
+      }
+    </div>
+  </nav>
+}
 <router-outlet />
