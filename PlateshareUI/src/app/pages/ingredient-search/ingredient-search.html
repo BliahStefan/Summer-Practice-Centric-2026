@@ -1,16 +1,42 @@
-<h2>Add Ingredients</h2>
-<p>Quantity</p>
-<input type="text" placeholder="quantity" [(ngModel)]="quantity">
-<br>
-<p>Name</p> 
-<input type="text" placeholder="search" (keyup)="getResults($event)"/>
-@for (item of searchResults; track item.id) {
-  <div>
-    <p>{{ item.name }}</p>
-    <button (click)="selectIngredient(item)">Add</button>
+<div class="ing-search">
+  <!-- Search row: input pill + quantity + add button -->
+  <div class="ing-search__row">
+    <div class="ing-search__input-wrap">
+      <svg class="ing-search__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        #searchBox
+        class="ing-search__input"
+        type="text"
+        placeholder="Search ingredient..."
+        (input)="getResults($event)"
+      />
+    </div>
+
+    <input
+      class="ing-search__qty"
+      type="text"
+      placeholder="Qty (e.g. 200g)"
+      [ngModel]="quantity()"
+      (ngModelChange)="quantity.set($event)"
+    />
   </div>
-  <hr />
-}
-@if (!searchResults.length) {
-  <p>No results found</p>
-}
+
+  <!-- Results dropdown -->
+  <div class="ing-search__results" *ngIf="searched && searchResults.length > 0">
+    <button
+      type="button"
+      class="ing-search__result"
+      *ngFor="let ingredient of searchResults"
+      (click)="selectIngredient(ingredient); searchBox.value=''">
+      <span>{{ ingredient.name }}</span>
+      <span class="ing-search__result-add">+ Add</span>
+    </button>
+  </div>
+
+  <p class="ing-search__empty" *ngIf="searched && searchResults.length === 0">
+    No ingredients found
+  </p>
+</div>

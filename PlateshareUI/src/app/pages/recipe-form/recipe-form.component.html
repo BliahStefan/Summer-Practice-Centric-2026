@@ -1,56 +1,218 @@
-<form [formGroup]="recipeForm" (ngSubmit)="onSubmit()">
-  
-  <div class="margin-bottom">
-    <label for="category">Category <span class="required">*</span></label>
-    <select id="category" formControlName="category">
-      <option value="">Select category</option>
-      @for (category of category; track category) {
-        <option [value]="category">{{ category }}</option>
-      }
-    </select>
+<div class="add-edit">
+  <!-- Page header -->
+  <div class="add-edit__header">
+    <div class="add-edit__header-inner">
+      <div class="add-edit__header-left">
+        <h1 class="add-edit__title heading">Add New Recipe</h1>
+        <p class="add-edit__subtitle">Share your culinary creation with the PlateShare community</p>
+      </div>
+    </div>
   </div>
 
+  <div class="add-edit__body">
+    <div class="add-edit__body-inner">
+      <form [formGroup]="recipeForm" class="add-edit__form" (ngSubmit)="onSubmit()">
+        <!-- Main column -->
+        <div class="add-edit__main">
 
-  <div class="margin-bottom">
-    <label for="recipeName">Name<span class="required">*</span></label>
-    <input id="recipeName" type="text" formControlName="recipeName" />
+          <!-- Image upload zone (VISUAL ONLY - photo not sent to API) -->
+          <div class="add-edit__section">
+            <h2 class="add-edit__section-title heading">Recipe Photo</h2>
+            <div
+              class="add-edit__image-zone"
+              [class.add-edit__image-zone--dragging]="isDragging"
+              [class.add-edit__image-zone--has-image]="imagePreview"
+              (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave()"
+              (drop)="onDrop($event)"
+              (click)="imgInput.click()">
+              <ng-container *ngIf="!imagePreview">
+                <div class="add-edit__image-zone-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 16 12 12 8 16"/>
+                    <line x1="12" y1="12" x2="12" y2="21"/>
+                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                  </svg>
+                </div>
+                <p class="add-edit__image-zone-text"><strong>Drag &amp; drop a photo</strong> or click to browse</p>
+                <p class="add-edit__image-zone-hint">PNG, JPG, WEBP · Max 10MB · Recommended 1200×800px</p>
+              </ng-container>
+              <ng-container *ngIf="imagePreview">
+                <img class="add-edit__image-preview" [src]="imagePreview" alt="Recipe preview" />
+                <div class="add-edit__image-overlay">
+                  <span>Click to replace photo</span>
+                </div>
+              </ng-container>
+            </div>
+            <input #imgInput type="file" accept="image/*" style="display:none;" (change)="onImageSelected($event)" />
+          </div>
+
+          <div class="add-edit__section">
+            <h2 class="add-edit__section-title heading">Basic Information</h2>
+
+            <div class="add-edit__field">
+              <label class="add-edit__label" for="recipeName">Recipe Title *</label>
+              <input
+                id="recipeName"
+                class="add-edit__input"
+                [class.add-edit__input--error]="recipeName.invalid && recipeName.touched"
+                type="text"
+                formControlName="recipeName"
+                placeholder="e.g. Creamy Tuscan Salmon"
+              />
+              <span class="add-edit__error" *ngIf="recipeName.invalid && recipeName.touched">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                Recipe title is required
+              </span>
+            </div>
+
+            <div class="add-edit__row">
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="category">Category *</label>
+                <div class="add-edit__select-wrap">
+                  <select id="category" class="add-edit__select" formControlName="category">
+                    <option value="">Select category</option>
+                    <option *ngFor="let c of categoryOptions" [value]="c">{{ c }}</option>
+                  </select>
+                  <span class="add-edit__select-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="difficulty">Difficulty *</label>
+                <div class="add-edit__select-wrap">
+                  <select id="difficulty" class="add-edit__select" formControlName="difficulty">
+                    <option value="">Select difficulty</option>
+                    <option *ngFor="let d of difficultyOptions" [value]="d">{{ d }}</option>
+                  </select>
+                  <span class="add-edit__select-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="add-edit__row add-edit__row--3">
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="prepTime">Prep Time (min) *</label>
+                <input id="prepTime" class="add-edit__input" type="number" min="1" formControlName="prepTime" placeholder="15" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="cookTime">Cook Time (min) *</label>
+                <input id="cookTime" class="add-edit__input" type="number" min="1" formControlName="cookTime" placeholder="30" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="servings">Servings *</label>
+                <input id="servings" class="add-edit__input" type="number" min="1" formControlName="servings" placeholder="4" />
+              </div>
+            </div>
+
+            <div class="add-edit__field">
+              <label class="add-edit__label" for="instructions">Instructions *</label>
+              <textarea
+                id="instructions"
+                class="add-edit__textarea"
+                [class.add-edit__input--error]="instructions.invalid && instructions.touched"
+                formControlName="instructions"
+                rows="5"
+                placeholder="Describe the steps to make your recipe...">
+              </textarea>
+              <span class="add-edit__error" *ngIf="instructions.invalid && instructions.touched">
+                Instructions are required
+              </span>
+            </div>
+          </div>
+
+          <!-- Ingredients -->
+          <div class="add-edit__section">
+            <div class="add-edit__section-header">
+              <h2 class="add-edit__section-title heading">Ingredients</h2>
+            </div>
+
+            <app-ingredient-search (onIngredientSelected)="handleSelection($event)"></app-ingredient-search>
+
+            <div class="add-edit__list" *ngIf="selectedIngredients.length > 0">
+              <div class="add-edit__list-item" *ngFor="let ing of selectedIngredients; let i = index">
+                <span class="add-edit__list-num">{{ i + 1 }}</span>
+                <span class="add-edit__input add-edit__input--flex" style="display:flex;align-items:center;gap:6px;">
+                  {{ ing.name }} — <strong>{{ ing.quantity }}</strong>
+                </span>
+                <button
+                  type="button"
+                  class="add-edit__remove-btn"
+                  (click)="removeIngredient(i)"
+                  aria-label="Remove ingredient">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <p class="add-edit__preview-ing-label" *ngIf="selectedIngredients.length === 0">
+              Search and add at least one ingredient.
+            </p>
+          </div>
+
+          <div class="add-edit__section">
+            <h2 class="add-edit__section-title heading">Nutrition <span class="add-edit__optional">(optional, per serving)</span></h2>
+            <div class="add-edit__row add-edit__row--4">
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="calories">Calories</label>
+                <input id="calories" class="add-edit__input" type="number" min="0" placeholder="450" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="protein">Protein</label>
+                <input id="protein" class="add-edit__input" type="text" placeholder="32g" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="carbs">Carbs</label>
+                <input id="carbs" class="add-edit__input" type="text" placeholder="28g" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="fat">Fat</label>
+                <input id="fat" class="add-edit__input" type="text" placeholder="18g" />
+              </div>
+            </div>
+          </div>
+
+          <div class="add-edit__form-actions">
+            <button type="button" class="btn-outline" (click)="onCancel()">Cancel</button>
+            <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+              <svg *ngIf="!isSubmitting" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span *ngIf="!isSubmitting">Publish Recipe</span>
+              <span *ngIf="isSubmitting" class="add-edit__spinner"></span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="add-edit__preview">
+          <div class="add-edit__preview-sticky">
+            <h3 class="add-edit__preview-title">Live Preview</h3>
+            <app-recipe-card [recipe]="{
+              recipeName: recipeName.value,
+              instructions: instructions.value,
+              category: category.value,
+              difficulty: difficulty.value,
+              prepTime: prepTime.value,
+              cookTime: cookTime.value,
+              servings: servings.value,
+              imageUrl: imagePreview
+            }"></app-recipe-card>
+          </div>
+        </aside>
+      </form>
+    </div>
   </div>
-
-
-   <div class="margin-bottom">
-    <label for="category">Difficulty <span class="required">*</span></label>
-    <select id="difficulty" formControlName="difficulty">
-      <option value="">Select difficulty</option>
-      @for (difficulty of diffSel; track difficulty) {
-        <option [value]="category">{{ difficulty }}</option>
-      }
-    </select>
-  </div>
-
-
-  <div class="margin-bottom">
-    <label for="servings">Servings <span class="required">*</span></label>
-    <input id="servings" type="number" formControlName="servings" />
-  </div>
-
-
-  <div class="margin-bottom">
-    <label for="cookTime">CookTime <span class="required">*</span></label>
-    <input id="cookTime" type="text" formControlName="cookTime" />
-  </div>
-
-  <div class="margin-bottom">
-    <label for="prepTime">CookTime <span class="required">*</span></label>
-    <input id="prepTime" type="text" formControlName="prepTime" />
-  </div>
-
-  <div class="margin-bottom">
-    <label for="instructions">Instructions <span class="required">*</span></label>
-    <textarea id="instructions" formControlName="instructions" rows=10></textarea>
-  </div>
-
-  <app-ingredient-search (onIngredientSelected)="handleSelection($event)"></app-ingredient-search>
-
-  <!-- The button stays disabled until all validators pass. -->
-  <button type="submit" [disabled]="recipeForm.invalid">Create recipe</button>
-</form>
+</div>

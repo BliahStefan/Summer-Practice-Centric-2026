@@ -1,0 +1,28 @@
+import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
+
+export interface RecipeCardData {
+  recipeName?: string;
+  instructions?: string;
+  category?: string;
+  difficulty?: string;
+  prepTime?: number;
+  cookTime?: number;
+  servings?: number;
+  imageUrl?: string | null;
+}
+
+@Component({
+  selector: 'app-recipe-card',
+  imports: [CommonModule, MatCardModule],
+  templateUrl: './recipe-card.html',
+  styleUrl: './recipe-card.scss',
+})
+export class RecipeCard {
+  @Input() recipe: RecipeCardData | null = null;
+
+  get totalTime(): number {
+    return (+(this.recipe?.prepTime ?? 0)) + (+(this.recipe?.cookTime ?? 0));
+  }
+}

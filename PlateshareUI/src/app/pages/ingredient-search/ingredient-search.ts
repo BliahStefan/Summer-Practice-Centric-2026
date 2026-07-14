@@ -20,8 +20,10 @@ export class IngredientSearch implements OnInit,OnDestroy{
   private ingredientSubscription!:Subscription
   searchResults:Ingredient[] = [];
 
-  onIngredientSelected = output<{id:string,quantity:string}>();
+  onIngredientSelected = output<{id:string, name:string, quantity:string}>();
   quantity = signal<string>('');
+  searched = false;
+
 
   constructor(
     private readonly ingredientService: IngredientService,
@@ -35,27 +37,30 @@ export class IngredientSearch implements OnInit,OnDestroy{
       })
   }
 
+  
   getResults(searchvalue:any){
-    var value = searchvalue.target.value;
+      var value = searchvalue.target.value;
 
-    if(value === ""){
-      this.searchResults = []
-      return;
-    }
-
-    this.searchResults = this.ingredients.filter((ingredient) => {
-      if (ingredient) {
-        return ingredient.name.toLowerCase().startsWith(value.toLowerCase())
+      if(value === ""){
+        this.searchResults = [];
+        this.searched = false;
+        return;
       }
-    return false;
-    });
 
+      this.searched = true;
+      this.searchResults = this.ingredients.filter((ingredient) => {
+        if (ingredient) {
+          return ingredient.name.toLowerCase().startsWith(value.toLowerCase())
+        }
+        return false;
+      });
   }
 
   selectIngredient(ingredient:Ingredient){
 
     this.onIngredientSelected.emit({
       id:ingredient.id,
+      name: ingredient.name,
       quantity:this.quantity()
     });
   }
