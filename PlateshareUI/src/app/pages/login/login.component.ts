@@ -34,7 +34,11 @@ export class LoginComponent implements OnInit, OnDestroy {
   constructor(
     private readonly authService: AuthService,
     private readonly router: Router
-  ) {}
+  ) {
+    if(this.authService.isLoggedIn()){
+      this.router.navigate(['/dashboard']);
+    }
+  }
 
   startCarousel() {
     this.carouselInterval = setInterval( () => {
@@ -68,7 +72,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 
     // Call the API, then navigate to /recipes on success.
     this.authService.login(email, password).subscribe({
-      next: () => this.router.navigate(['/recipes']),
+      next: () => this.router.navigate(['/dashboard']),
       error: () => (this.errorMessage = 'Invalid email or password. Please try again.')
     });
   }

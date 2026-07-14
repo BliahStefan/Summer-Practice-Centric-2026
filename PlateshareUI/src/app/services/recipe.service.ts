@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Subject, tap } from 'rxjs';
 import { Recipe } from '../models/recipe.interface';
+import { environment } from '../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root' 
 })
 export class RecipeService {
   // Base URL for the .NET RecipesController API.
-  private readonly apiUrl = 'https://localhost:7294/api/Recipe';
+  private readonly apiUrl = `${environment.apiUrl}/api/Recipe`;
 
   // Subject used to notify components that the Recipes list should be loaded again.
   private readonly RecipesChanged = new Subject<void>();
@@ -20,6 +21,7 @@ export class RecipeService {
 
   // GET /api/Recipes - returns the full list of Recipes.
   getAllRecipes() {
+    
     return this.http.get<Recipe[]>(this.apiUrl);
   }
 
