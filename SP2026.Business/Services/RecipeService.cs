@@ -31,49 +31,14 @@ namespace SP2026.Business.Services
             _editValidator = editValidator;
         }
 
-        public async Task<List<Recipe>> GetAllRecipesAsync()
+        public IQueryable<Recipe> GetAllRecipesQueryable()
         {
-            var recipeEntities = await _recipeRepository.GetAllAsync();
-            var recipies = recipeEntities.Adapt<List<Recipe>>();
-            return recipies;
+            return _recipeRepository.GetAllQueryable()
+                 .ProjectToType<Recipe>();
         }
 
-        public async Task<Recipe?> GetRecipeByIdAsync(Guid id)
-        {
-            var recipeEntity = await _recipeRepository.GetByIdAsync(id);
-            if (recipeEntity == null) return null;
-            return recipeEntity.Adapt<Recipe>();
-
-        }
-
-        public async Task<List<Recipe>> GetRecipeByCategoryAsync(int categoryId)
-        {
-            var recipeEntities = await _recipeRepository.GetByCategoryAsync(categoryId);
-            var recipies = recipeEntities.Adapt<List<Recipe>>();
-            return recipies;
-        }
-
-        public async Task<List<Recipe>> GetRecipeByCookTimeAsync(int cookTime)
-        {
-            var recipeEntities = await _recipeRepository.GetByCookTimeAsync(cookTime);
-            var recipies = recipeEntities.Adapt<List<Recipe>>();
-            return recipies;
-        }
-
-        public async Task<List<Recipe>> GetRecipeByDifficultyAsync(int difficultyId)
-        {
-            var recipeEntities = await _recipeRepository.GetByDifficultyAsync(difficultyId);
-            var recipies = recipeEntities.Adapt<List<Recipe>>();
-            return recipies;
-        }
-
-        public async Task<List<Recipe>> GetRecipeByUserIdAsync(Guid userId)
-        {
-            var recipeEntities = await _recipeRepository.GetByUserIdAsync(userId);
-            var recipies = recipeEntities.Adapt<List<Recipe>>();
-            return recipies;
-        }
-
+        
+       
         public async Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe)
         {
             _createValidator.ValidateAndThrow(createRecipe); 

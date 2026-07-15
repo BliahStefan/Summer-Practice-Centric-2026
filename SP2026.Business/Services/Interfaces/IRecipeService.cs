@@ -8,12 +8,7 @@ namespace SP2026.Business.Services.Interfaces
     public interface IRecipeService
     {
         //get methods
-        Task<List<Recipe>> GetAllRecipesAsync();
-        Task<Recipe?> GetRecipeByIdAsync(Guid id);
-        Task<List<Recipe>> GetRecipeByUserIdAsync(Guid userId);
-        Task<List<Recipe>> GetRecipeByCategoryAsync(int categoryId);
-        Task<List<Recipe>> GetRecipeByDifficultyAsync(int difficultyId);
-        Task<List<Recipe>> GetRecipeByCookTimeAsync(int cookTime);
+        IQueryable<Recipe> GetAllRecipesQueryable();
 
         //upload method
         Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe); 

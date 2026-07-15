@@ -33,45 +33,15 @@ namespace SP2026.Business.Services
             return createdUser;
         }
 
-        public async Task<List<User>> GetUsersAsync()
+        public IQueryable<User> GetUsersQueryable()
         {
-            var userEntities =  await _userRepository.GetAllAsync();
-            var users = userEntities.Adapt<List<User>>();
-            return users;
+            return _userRepository.GetAllQueryable().ProjectToType<User>();
         }
 
         public async Task<bool> DeleteUserAsync(Guid userId)
         {
             if (userId != GetCurrentUserId() && !IsAdmin()) throw new Exception("You can't delete users other than your own");
             return await _userRepository.DeleteAsync(userId);
-        }
-
-        public async Task<User> GetUserByEmailAsync(string email)
-        {
-            var userEntity = await _userRepository.GetByEmailAsync(email);
-
-            if (userEntity is null) throw new Exception($"User with email '{email}' was not found.");
-
-            return userEntity.Adapt<User>();
-        }
-
-        public async Task<User> GetUserByIdAsync(Guid id)
-        {
-            var userEntity = await _userRepository.GetByIdAsync(id);
-
-            if (userEntity is null) throw new Exception($"User with id '{id}' was not found.");
-
-            return userEntity.Adapt<User>();
-
-        }
-
-        public async Task<User> GetUserByNameAsync(string name)
-        {
-            var userEntity = await _userRepository.GetByUsernameAsync(name);
-
-            if (userEntity is null) throw new Exception($"User with name '{name}' was not found.");
-
-            return userEntity.Adapt<User>();
         }
 
         public Guid GetCurrentUserId()
@@ -105,5 +75,7 @@ namespace SP2026.Business.Services
         {
             return GetCurrentUserRole() == "Admin";
         }
+
+        
     }
 }
