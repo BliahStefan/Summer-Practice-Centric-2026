@@ -3,32 +3,49 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
 import { RecipeService } from '../../services/recipe.service';
-import { startWith, switchMap } from 'rxjs';
 import { Category } from '../../shared/enums/category.enum';
+import { RecipeCard } from '../../shared/recipe-card/recipe-card';
+import { environment } from '../../../environments/environment.development';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+
 
 @Component({
-  selector: 'app-cars',
-  imports: [CommonModule,  MatCardModule, MatIconModule, MatListModule,RouterLink,RouterOutlet],
+  selector: 'app-recipes',
+   imports: [
+    CommonModule,
+    RouterLink,
+    RouterOutlet,
+    RecipeCard,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatIconModule
+  ],
   templateUrl: './recipes.component.html',
   styleUrl: './recipes.component.scss'
 })
 export class RecipesComponent {
-  // Create the list of options used by the brand dropdown in the template.
-  protected readonly categories = Object.values(Category);
+  // Options for the category dropdown in the template.
+  protected readonly categories = Object.values(Category).filter(k => isNaN(Number(k)));
 
-  // cars$ is an Observable. The template subscribes to it with the async pipe.
+  // recipes$ is an Observable. The template subscribes to it with the async pipe.
   protected readonly recipes$;
 
-  // Keep the currently selected brand. The default is All, so every car is visible.
+  // Currently selected category filter.
   protected selectedBrand = Category.Appetizer;
 
   constructor(private readonly recipeService: RecipeService) {
-    // Load the cars when the component opens, then reload them whenever recipeService says the list changed.
-    // This is useful after deleting or creating a car, because the parent CarsComponent is not recreated.
     this.recipes$ = this.recipeService.getAllRecipes();
   }
 
-  
+    photoUrl(recipe: any): string | null {
+    const path = recipe?.photos?.[0]?.imgPath;
+    return path ? `${environment.apiUrl}/${path}` : null;
+  }
 }
