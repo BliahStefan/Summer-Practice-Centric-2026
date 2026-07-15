@@ -17,7 +17,7 @@ namespace SP2026.Business.Mappings
                 .Map(dest => dest.Category, src => ((Category)src.Category).ToString())
                 .Map(dest => dest.Difficulty, src => ((Difficulty)src.Difficulty).ToString());
 
-            TypeAdapterConfig<RecipeIngredientEntity, Ingredient>
+            TypeAdapterConfig<RecipeIngredientEntity, RecipeIngredient>
                     .NewConfig()
                     .Map(dest => dest.IngredientId, src => src.IngredientId)
                     .Map(dest => dest.Quantity, src => src.Quantity)

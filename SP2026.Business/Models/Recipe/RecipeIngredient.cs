@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SP2026.Business.Models.Recipe
 {
-    public class Ingredient
+    public class RecipeIngredient
     {
         public Guid IngredientId { get; set; }
         public string Name { get; set; } = string.Empty;

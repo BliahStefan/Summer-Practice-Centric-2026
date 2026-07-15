@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using FluentValidation;
+using Mapster;
 using Microsoft.AspNetCore.Http;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Models.Files;
@@ -15,14 +16,19 @@ namespace SP2026.Business.Services
     public class RecipeService : IRecipeService
     {
         private readonly IRecipeRepository _recipeRepository;
-        private readonly IIngredientRepository _ingredientRepository;
+        private readonly IIngredientService _ingredientService;
         private readonly IUserInfoService _userInfoService;
+        private readonly IValidator<CreateRecipeRequest> _createValidator;
+        private readonly IValidator<EditRecipeRequest> _editValidator;
 
-        public RecipeService(IRecipeRepository recipeRepository,IIngredientRepository ingredientRepository,IUserInfoService userInfoService)
+        public RecipeService(IRecipeRepository recipeRepository,IIngredientService ingredientRepository,IUserInfoService userInfoService,
+            IValidator<CreateRecipeRequest> createValidator, IValidator<EditRecipeRequest> editValidator)
         {
             _recipeRepository = recipeRepository;
-            _ingredientRepository = ingredientRepository;
+            _ingredientService = ingredientRepository;
             _userInfoService = userInfoService;
+            _createValidator = createValidator;
+            _editValidator = editValidator;
         }
 
         public async Task<List<Recipe>> GetAllRecipesAsync()
@@ -70,6 +76,9 @@ namespace SP2026.Business.Services
 
         public async Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe)
         {
+            _createValidator.ValidateAndThrow(createRecipe); 
+            
+
             var userId = _userInfoService.GetCurrentUserId();
 
             var recipeEntity = createRecipe.Adapt<RecipeEntity>();
@@ -77,7 +86,8 @@ namespace SP2026.Business.Services
             recipeEntity.CreatedAt = DateTime.UtcNow;
 
             var ingredients = createRecipe.RecipeIngredients;
-            await ValidateIngredientList(ingredients);
+            var ingredientsId = ingredients.Select(i => i.IngredientId).ToList();
+            await _ingredientService.ValidateIngredientIdsAsync(ingredientsId);
 
             recipeEntity.RecipeIngredients = ingredients.Select(i => new RecipeIngredientEntity
             {
@@ -96,6 +106,7 @@ namespace SP2026.Business.Services
 
         public async Task<Recipe> EditRecipeAsync(EditRecipeRequest editRecipe)
         {
+            _editValidator.ValidateAndThrow(editRecipe);
 
             var recipeEntity = await _recipeRepository.GetByIdAsync(editRecipe.Id);
             if (recipeEntity == null) throw new Exception("Could not find recipe");
@@ -107,7 +118,9 @@ namespace SP2026.Business.Services
             if (recipeEntity.UserId != userId && !isAdmin) throw new UnauthorizedAccessException("You can not edit the recipes of other users");
 
             var addedIngredients = editRecipe.AddedIngredients;
-            await ValidateIngredientList(addedIngredients);
+
+            var addedIngredientsId = addedIngredients.Select(id => id.IngredientId).ToList();
+            await _ingredientService.ValidateIngredientIdsAsync(addedIngredientsId);
 
             var removedIngredients = editRecipe.RemovedIngredients;
 
@@ -153,24 +166,6 @@ namespace SP2026.Business.Services
 
             return await _recipeRepository.DeleteAsync(id);
         }
-
-
-        private async Task ValidateIngredientList(List<IngredientDTO> ingredients)
-        {
-            var ingredientList = await _ingredientRepository.GetAllAsync();
-
-            if (ingredientList is null) throw new Exception("Could not fetch ingredient list");
-
-            var validIngredientIds = ingredientList.Select(i => i.Id).ToHashSet();
-            foreach (var ingredient in ingredients)
-            {
-                if (!validIngredientIds.Contains(ingredient.IngredientId))
-                    throw new Exception("Invalid ingredient id");
-            }
-        }
-
-        
-
 
     }
 }

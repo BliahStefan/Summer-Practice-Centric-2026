@@ -14,11 +14,9 @@ namespace SP2026.WebApi.Controllers
     public class RecipeController : ControllerBase
     {
         private readonly IRecipeService _recipeService;
-        private readonly IValidator<CreateRecipeRequest> _createRecipeValidator; 
-        public RecipeController(IRecipeService recipeService, IValidator<CreateRecipeRequest> createRecipeValidator)
+        public RecipeController(IRecipeService recipeService)
         {
             _recipeService = recipeService;
-            _createRecipeValidator = createRecipeValidator;
         }
 
         [HttpGet]
@@ -85,12 +83,7 @@ namespace SP2026.WebApi.Controllers
         [HttpPost("upload")]
         public async Task<ActionResult<bool>> UploadAsync([FromBody] CreateRecipeRequest createRecipe)
         {
-            // de mutat validator in bussiness
-            var validationResult = await _createRecipeValidator.ValidateAsync(createRecipe);
-            if (!validationResult.IsValid)
-            {
-                return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
-            }
+            // de mutat validator in bussines
 
             var result = await _recipeService.UploadRecipeAsync(createRecipe);
             if (result is null)

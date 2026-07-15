@@ -9,7 +9,7 @@ namespace SP2026.Business.Models.Recipe
     {
         public Guid Id { get; set; }
         public string RecipeName { get; set; } = string.Empty;
-        public string Difficulty { get; set; }
+        public string Difficulty { get; set; } = string.Empty;
         public string Instructions { get; set; } = string.Empty;
         public string Category { get; set; } = string.Empty;
         public int PrepTime { get; set; }

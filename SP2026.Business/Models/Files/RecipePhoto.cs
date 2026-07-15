@@ -8,8 +8,8 @@ namespace SP2026.Business.Models.Files
     public class RecipePhoto
     {
         public Guid Id { get; set; }
-        public UserDTO User { get; set; }
+        public UserDTO User { get; set; } = new UserDTO();
         public Guid RecipeId { get; set; }
-        public string ImgPath { get; set; }
+        public string ImgPath { get; set; } = string.Empty;
     }
 }

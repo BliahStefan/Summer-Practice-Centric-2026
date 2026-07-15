@@ -18,11 +18,30 @@ namespace SP2026.Business.Services
             _ingredientRepository = ingredientRepository;
         }
 
+        public async Task<IngredientResponse> AddIngredientAsync(string ingredientName)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<bool> DeleteIngredientAsync(Guid ingredientId)
+        {
+            throw new NotImplementedException();
+        }
+
         public async Task<List<IngredientResponse>> GetIngredientsAsync()
         {
             var ingredients = await _ingredientRepository.GetAllAsync();
             if (ingredients == null) throw new Exception("Could not fetch ingredients");
             return ingredients.Adapt<List<IngredientResponse>>();
+        }
+
+        public async Task ValidateIngredientIdsAsync(List<Guid> ingredientIds)
+        {
+            foreach(var id in ingredientIds)
+            {
+                var exists = await _ingredientRepository.GetByIdAsync(id);
+                if (exists == null) throw new Exception("Invalid ingredient id");
+            }
         }
     }
 }
