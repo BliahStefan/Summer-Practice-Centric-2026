@@ -1,1 +1,55 @@
-<p>about-us works!</p>
+<div class="about">
+  <!-- Hero -->
+  <section class="about__hero">
+    <div class="about__hero-inner">
+      <span class="about__hero-badge">About PlateShare</span>
+      <h1 class="about__hero-title heading">We believe great food<br/><em>brings people together</em></h1>
+      <p class="about__hero-text">
+        PlateShare started as a simple idea — a place where home cooks and passionate food lovers
+        could share their recipes, inspire each other, and build a community around the joy of cooking.
+        Today we're proud to host over 12,000 recipes from chefs across 60 countries.
+      </p>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="about__team">
+    <div class="about__team-inner">
+      <div class="about__section-header">
+        <span class="about__section-badge">Our Team</span>
+        <h2 class="about__section-title heading">Meet the people<br/>behind the platform</h2>
+      </div>
+      <div class="about__team-grid">
+        <div class="about__team-card" *ngFor="let member of team">
+          <div class="about__team-avatar" [ngStyle]="{ background: member.color }">
+            {{ member.initials }}
+          </div>
+          <h3 class="about__team-name heading">{{ member.name }}</h3>
+          <p class="about__team-role">{{ member.role }}</p>
+          <p class="about__team-bio">{{ member.bio }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="about__tech">
+    <div class="about__tech-inner">
+      <div class="about__tech-card">
+        <div class="about__tech-card-info">
+          <div>
+            <p class="about__tech-card-label">PlateShare</p>
+            <h3 class="about__tech-card-title heading">A modern recipe-sharing platform built for community and scale.</h3>
+            <p class="about__tech-card-text">Version 1.0.0 · Fast UI powered by Angular + TypeScript, backed by .NET 8 and SQL Server.</p>
+          </div>
+        </div>
+        <div class="about__tech-card-grid">
+          <div class="about__tech-card-item" *ngFor="let tech of techCards">
+            <div class="about__tech-card-item-title">{{ tech.label }}</div>
+            <div class="about__tech-card-item-value">{{ tech.value }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
