@@ -40,7 +40,7 @@ namespace SP2026.Business.Services
 
         public async Task<AuthResponse?> RegisterAsync(RegisterRequest request)
         {
-            var userEntity = await _userRepository.GetByUsernameAsync(request.Username);
+            var userEntity = await _userRepository.GetByEmailAsync(request.Email);
             if (userEntity != null)
                 throw new Exception("user already exists");
             userEntity = new UserEntity

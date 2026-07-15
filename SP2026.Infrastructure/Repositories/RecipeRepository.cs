@@ -34,7 +34,7 @@ namespace SP2026.Infrastructure.Repositories
                                         .FirstOrDefaultAsync(r => r.Id == id);
 
         }
-
+        //2 modele separate pentru o reteta individuala si mai multe
         public async Task<List<RecipeEntity>> GetByCategoryAsync(int categoryId)
         {
             return await _context.Recipes.Where(cat => cat.Category == (Category)categoryId)

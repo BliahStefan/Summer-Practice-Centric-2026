@@ -85,6 +85,7 @@ namespace SP2026.WebApi.Controllers
         [HttpPost("upload")]
         public async Task<ActionResult<bool>> UploadAsync([FromBody] CreateRecipeRequest createRecipe)
         {
+            // de mutat validator in bussiness
             var validationResult = await _createRecipeValidator.ValidateAsync(createRecipe);
             if (!validationResult.IsValid)
             {

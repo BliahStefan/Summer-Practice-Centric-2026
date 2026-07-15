@@ -22,7 +22,6 @@ namespace SP2026.WebApi.Controllers
             var validationResult = await _photoValidator.ValidateAsync(request);
             if (!validationResult.IsValid)
             {
-             
                 return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
             }
 

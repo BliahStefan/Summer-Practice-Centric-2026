@@ -23,3 +23,5 @@ namespace SP2026.Business.Models.Recipe
         public List<Ingredient> RecipeIngredients { get; set; } = new();
     }
 }
+
+

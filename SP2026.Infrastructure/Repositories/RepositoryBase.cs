@@ -52,7 +52,5 @@ namespace SP2026.Infrastructure.Repositories
             var affectedRows = await _context.SaveChangesAsync();
             return affectedRows > 0 ? entity : null;
         }
-
-
     }
 }
