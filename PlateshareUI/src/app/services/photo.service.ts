@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Subject, tap } from 'rxjs';
+import { Observable, from } from 'rxjs';
 import { RecipePhoto } from '../models/recipe.photo.interface';
 import { environment } from '../../environments/environment.development';
 
@@ -8,18 +8,40 @@ import { environment } from '../../environments/environment.development';
   providedIn: 'root'
 })
 export class PhotoService {
-    private readonly apiUrl = `${environment.apiUrl}/api/File`;
+  private readonly apiUrl = `${environment.apiUrl}/api/File`;
 
-    constructor(private readonly http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
-    //TODO
-    uploadPhoto(){
+  
+  uploadPhoto(photo: File, recipeId: string): Observable<RecipePhoto> {
+    const formData = new FormData();
+    formData.append('Photo', photo);       
+    formData.append('RecipeId', recipeId);  
 
-    }
+   
+    return this.http.post<RecipePhoto>(`${this.apiUrl}/upload`, formData, {
+      withCredentials: true
+    });
+  }
 
-    
-    getPhotos(){
-        return this.http.get<RecipePhoto[]>(this.apiUrl);
-    }
+  getPhotos(): Observable<RecipePhoto[]> {
+    return this.http.get<RecipePhoto[]>(this.apiUrl);
+  }
 
+
+  isValidImage(file: File, maxMb = 10): boolean {
+    const isImage = file.type.startsWith('image/');
+    const underLimit = file.size <= maxMb * 1024 * 1024;
+    return isImage && underLimit;
+  }
+
+
+  readAsDataUrl(file: File): Observable<string> {
+    return from(new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    }));
+  }
 }
