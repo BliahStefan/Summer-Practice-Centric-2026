@@ -2,6 +2,10 @@
     margin: 20px;
 }
 
+.welcome{
+    margin-top: 50px;
+    font-size: x-large;
+}
 
 .cards{
     display: grid;
@@ -27,6 +31,6 @@
 
 .sub-title{
     color:var(--muted-foreground);
-    font-size: 16px;
+    font-size: large;
 }
 

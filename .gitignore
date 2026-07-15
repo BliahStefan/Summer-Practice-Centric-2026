@@ -80,3 +80,4 @@ Desktop.ini
 publish/
 wwwroot/lib/
 SP2026.WebApi/wwwroot/uploads
+src/environments
