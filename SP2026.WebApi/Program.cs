@@ -1,5 +1,6 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
@@ -26,7 +27,15 @@ public class Program
         MapsterConfig.RegisterMapping();
 
         // Add services to the container.
+        builder.Services.AddControllers()
+           .AddOData(options => options
+               .Select()
+               .Filter()
+               .OrderBy()
+               .Count()
+               .SetMaxTop(100));
 
+        
         builder.Services.AddControllers();
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddEndpointsApiExplorer();
@@ -121,6 +130,7 @@ public class Program
         app.UseStaticFiles();
 
         app.UseHttpsRedirection();
+       
 
         app.UseCors("AllowFrontend");
 
