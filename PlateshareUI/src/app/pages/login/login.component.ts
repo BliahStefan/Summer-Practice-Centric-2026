@@ -29,7 +29,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   private carouselInterval: any;
 
   // Holds an error message to display when the API returns an error.
-  protected errorMessage: string | null = null;
+  protected readonly errorMessage = signal<string | null>(null);
 
   constructor(
     private readonly authService: AuthService,
@@ -73,7 +73,9 @@ export class LoginComponent implements OnInit, OnDestroy {
     // Call the API, then navigate to /recipes on success.
     this.authService.login(email, password).subscribe({
       next: () => this.router.navigate(['/dashboard']),
-      error: () => (this.errorMessage = 'Invalid email or password. Please try again.')
+      error: (err) => {
+         this.errorMessage.set(err?.error?.error ?? "A apărut o eroare. Încearcă din nou.");
+      }
     });
   }
 }

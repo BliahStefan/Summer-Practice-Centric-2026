@@ -49,8 +49,8 @@
       </div>
 
       <!-- API error shown when login fails -->
-      @if (errorMessage) {
-        <p class="error api-error">{{ errorMessage }}</p>
+      @if ((errorMessage())) {
+        <p class="error api-error">{{ errorMessage() }}</p>
       }
 
       <button type="submit" [disabled]="loginForm.invalid">Sign in</button>

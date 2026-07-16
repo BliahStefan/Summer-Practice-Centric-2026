@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { signal } from '@angular/core';
 
 @Component({
   selector: 'app-register',
@@ -19,7 +20,7 @@ export class RegisterComponent {
   });
 
   // Holds an error message to display when the API returns an error.
-  protected errorMessage: string | null = null;
+  protected readonly errorMessage = signal<string | null>(null);
 
   constructor(
     private readonly authService: AuthService,
@@ -45,10 +46,12 @@ export class RegisterComponent {
 
     const { username,email, password } = this.registerForm.getRawValue();
 
-    // Call the API, then navigate to /login on success.
+    // Call the API, then navigate to /dashboard on success.
     this.authService.register(username,email, password).subscribe({
       next: () => this.router.navigate(['/dashboard']),
-      error: () => (this.errorMessage = 'Username already exists. Please choose a different one.')
+      error: (err) => { 
+        this.errorMessage.set(err?.error?.error ?? "A apărut o eraore. Încearcă din nou");
+      }
     });
   }
 }
