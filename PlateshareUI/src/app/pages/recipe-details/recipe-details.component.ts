@@ -1,57 +1,119 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { map, switchMap } from 'rxjs';
+import { map, switchMap, tap } from 'rxjs';
 import { RecipeService } from '../../services/recipe.service';
 import { AuthService } from '../../services/auth.service';
-import { Recipe } from '../../models/recipe.interface';
+import { PhotoService } from '../../services/photo.service';
 
 @Component({
-  selector: 'app-car-details',
+  selector: 'app-recipe-details',
   imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule],
   templateUrl: './recipe-details.component.html',
   styleUrl: './recipe-details.component.scss'
 })
 export class RecipeDetailsComponent {
-  // car$ is an Observable that emits the selected car from the API.
   protected readonly recipe$;
+  protected isPopupOpen = false;
+  protected isDragging = false; 
+  private currentRecipeId: string = '';
 
   constructor(
     private readonly route: ActivatedRoute,
     private readonly router: Router,
     private readonly recipeService: RecipeService,
-    private readonly authService:AuthService
+    private readonly authService: AuthService,
+    private readonly photoService: PhotoService
   ) {
-    // Read the id from the /cars/:id route, then request that car from CarsService.
     this.recipe$ = this.route.params.pipe(
-      // Convert the route parameter from string to number.
       map(params => `${params['id']}`),
-      // Use the id to call the API. If the route id changes, this runs again.
-      switchMap(id => this.recipeService.getRecipeById(id))
-    )
+      switchMap(id => this.recipeService.getRecipeById(id)),
+      tap(recipe => {
+        if (recipe) {
+          this.currentRecipeId = recipe.id;
+        }
+      })
+    );
   }
 
-  isAdmin() : boolean {
-    return this.authService.user()?.role == "Admin";
+  isAdmin(): boolean {
+    return this.authService.user()?.role === 'Admin';
   }
 
-  currentUserId() : string | undefined{
+  currentUserId(): string | undefined {
     return this.authService.user()?.id;
   }
 
-  addPhoto(){
-    
+  addPhoto(): void {
+    this.isPopupOpen = true;
   }
 
-  goToEditRecipe(id:String) : void{
-    this.router.navigate(['edit-recipe',id])
+  closePopup(): void {
+    this.isPopupOpen = false;
+    this.isDragging = false;
   }
 
-  backToRecipes() : void{
-    this.router.navigate(['recipes'])
+  // --- Drag & Drop Handlers ---
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragging = true;
   }
-  
+
+  onDragLeave(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragging = false;
+  }
+
+  onDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.isDragging = false;
+
+    if (event.dataTransfer?.files && event.dataTransfer.files.length > 0) {
+      const file = event.dataTransfer.files[0];
+      this.handleFile(file);
+    }
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      this.handleFile(file);
+    }
+  }
+
+  private handleFile(file: File): void {
+    if (!this.photoService.isValidImage(file)) {
+      alert('The selected file is not a valid image or exceeds the 10MB limit.');
+      return;
+    }
+
+    if (this.currentRecipeId) {
+      this.uploadPhoto(file);
+    }
+  }
+
+  private uploadPhoto(file: File): void {
+    this.photoService.uploadPhoto(file, this.currentRecipeId).subscribe({
+      next: (response) => {
+        console.log('Image uploaded successfully:', response);
+        this.isPopupOpen = false;
+        window.location.reload(); 
+      },
+      error: (err: any) => {
+        console.error('Failed to upload image:', err);
+      }
+    });
+  }
+
+  goToEditRecipe(id: string): void {
+    this.router.navigate(['edit-recipe', id]);
+  }
+
+  backToRecipes(): void {
+    this.router.navigate(['recipes']);
+  }
 }

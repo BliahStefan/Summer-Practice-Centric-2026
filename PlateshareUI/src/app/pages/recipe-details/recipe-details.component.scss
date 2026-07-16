@@ -1,161 +1,456 @@
-:host {
-  display: block;
-  width: 100%;
-  padding-top: 1rem;
-}
-
+/* --- Containerul Principal (Aduce tot conținutul pe centru) --- */
 .example-card {
-  width: 100%;
-  max-width: none;
-  border: 1px solid #e4b8a0;
-  border-radius: 8px;
-  background-color: #fffaf6;
-  box-shadow: 0 10px 24px rgba(88, 53, 34, 0.14);
+  max-width: 1200px;  /* Limitează lățimea maximă a paginii */
+  margin: 2rem auto;  /* Centrare perfectă pe mijlocul ecranului și spațiu sus/jos */
+  border-radius: 16px; /* Colțuri rotunjite asortate */
+  box-shadow: 0 4px 20px rgba(115, 57, 31, 0.05); /* Umbră fină, caldă */
+  background: #ffffff;
   overflow: hidden;
 }
 
-.example-card mat-card-header {
+/* --- Layout General --- */
+.recipe-detail {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem; /* Adaugă spațiu interior uniform în jurul elementelor */
+}
+
+.recipe-detail__back-bar {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.recipe-detail__back-btn,
+.recipe-detail__action-btn {
+  display: inline-flex;
   align-items: center;
-  padding: 1.25rem 1.5rem;
-  background-color: #9a4d2f;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recipe-detail__back-btn {
+  background: #f3ebe4;
+  color: #9a4d2f;
+}
+
+/* --- Hero Section (Bannerul de sus) --- */
+.recipe-detail__hero {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 16px;
+  min-height: 320px; /* Am mărit puțin înălțimea minimă pentru un aspect mai cinematic */
+}
+
+.recipe-detail__hero-img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-detail__hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.75));
   color: white;
 }
 
-.example-card mat-card-subtitle {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.example-card [mat-card-avatar] {
+.recipe-detail__hero-content {
   display: grid;
-  place-items: center;
-  background-color: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  gap: 0.6rem;
 }
 
-.example-card mat-card-content {
-  padding: 1.5rem;
+.recipe-detail__hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.car-detail,
-.empty-state {
+.recipe-detail__badge {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.25);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px); /* Efect modern de blur pe badge-uri */
+}
+
+.recipe-detail__hero-title {
+  margin: 0;
+  font-size: 2rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.recipe-detail__hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* --- Body & Meta (Zona autorului și a timpilor de preparare) --- */
+.recipe-detail__body {
   display: grid;
+  gap: 1.25rem;
+}
+
+.recipe-detail__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
   padding: 1.25rem;
   border: 1px solid #e4b8a0;
-  border-radius: 6px;
-  background-color: #ffffff;
+  border-radius: 12px;
+  background: #fffaf6;
 }
 
-.car-title-row {
+.recipe-detail__author {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 1rem;
-  border: 1px solid #e4b8a0;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #fff7f1 0%, #f3fbf6 100%);
-}
-
-.car-title-row > mat-icon {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background-color: #285a43;
-  color: white;
-  font-size: 1.7rem;
-}
-
-.eyebrow {
-  display: inline-block;
-  margin-bottom: 0.2rem;
-  color: #9a4d2f;
-  font-size: 0.8rem;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.detail-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 0.75rem;
 }
 
-.detail-grid p {
+.recipe-detail__author-avatar {
   display: grid;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 0.85rem;
-  border: 1px solid #e4b8a0;
-  border-radius: 6px;
-  background-color: #fff7f1;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #9a4d2f;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
 }
 
-.detail-grid mat-icon {
-  color: #285a43;
-}
-
-.detail-grid span {
-  color: #9a4d2f;
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
-.detail-grid strong {
+.recipe-detail__author-name {
+  font-weight: 700;
   color: #4f2e20;
-  font-size: 1rem;
 }
 
-
-h2 {
-  margin: 0;
-  color: #73391f;
+.recipe-detail__author-label {
+  font-size: 0.85rem;
+  color: #8a6956;
 }
 
-.car-note {
+.recipe-detail__meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.recipe-detail__meta-pill {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.85rem 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: #fff;
   border: 1px solid #e4b8a0;
-  border-radius: 6px;
-  background-color: #f3fbf6;
-  color: #285a43;
-  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(115, 57, 31, 0.03);
 }
 
-.car-note mat-icon {
-  color: #285a43;
+.recipe-detail__meta-pill-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #9a4d2f;
+  font-weight: 700;
 }
 
-.actions {
-  display: flex;
-  justify-content: flex-end;
+.recipe-detail__meta-pill-value {
+  color: #4f2e20;
+  font-weight: 700;
 }
 
-button[mat-flat-button].delete-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-radius: 6px;
-  background-color: #9a2f24;
-  color: white;
-  font-weight: 800;
-}
-
-button[mat-flat-button].delete-button:hover,
-button[mat-flat-button].delete-button:focus {
-  background-color: #7f251d;
-}
-
-p {
+.recipe-detail__description {
+  padding: 1.25rem;
+  border: 1px solid #e4b8a0;
+  border-radius: 12px;
+  background: #fff;
+  color: #4f2e20;
+  line-height: 1.7;
   margin: 0;
-  color: #66573f;
-  line-height: 1.5;
+  font-size: 1.05rem;
 }
 
-.empty-state {
+/* --- Content Grid (Instrucțiuni și Ingrediente side-by-side) --- */
+.recipe-detail__content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem;
+}
+
+.recipe-detail__steps,
+.recipe-detail__card {
+  padding: 1.25rem;
+  border: 1px solid #e4b8a0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.recipe-detail__section-title,
+.recipe-detail__card-title {
+  margin: 0 0 1rem;
   color: #73391f;
   font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.recipe-detail__ingredients {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.recipe-detail__ingredient {
+  color: #4f2e20;
+}
+
+/* --- Drag & Drop Popup Modal --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #73391f;
+    margin: 0;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    color: #8a6956;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #9a4d2f;
+    }
+  }
+}
+
+.dropzone {
+  border: 2px dashed #e4b8a0;
+  border-radius: 12px;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  background: #fffaf7;
+  transition: all 0.2s ease-in-out;
+
+  &:hover, &.dragover {
+    border-color: #9a4d2f; 
+    background: #fdf5f0;    
+  }
+
+  .upload-icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #f5ece5; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+
+    mat-icon {
+      color: #9e5330; 
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .upload-main-text {
+    font-size: 1.05rem;
+    color: #4f2e20;
+    margin: 0 0 6px 0;
+
+    strong {
+      color: #73391f;
+      font-weight: 700;
+    }
+
+    .browse-text {
+      color: #9a4d2f;
+      text-decoration: none;
+      font-weight: 600;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .upload-hint-text {
+    font-size: 0.85rem;
+    color: #8a6956;
+    margin: 0;
+  }
+}
+
+/* --- Community Photos Gallery --- */
+.community-gallery {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid #e4b8a0;
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  h2 {
+    margin: 0;
+    color: #73391f;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .gallery-subtitle {
+    color: #8a6956;
+    font-size: 0.9rem;
+    margin: 0 0 1.25rem 0;
+  }
+}
+
+/* Grilă perfect simetrică */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.gallery-item {
+  background: #fffaf6;
+  border: 1px solid #e4b8a0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 2px 8px rgba(115, 57, 31, 0.04);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(115, 57, 31, 0.1);
+    border-color: #9a4d2f;
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    background-color: #f5ece5;
+  }
+
+  .gallery-user-info {
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4f2e20;
+    border-top: 1px solid #fff3eb;
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      color: #9a4d2f;
+    }
+  }
+}
+
+.no-photos {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px 20px;
+  background: #fffaf6;
+  border: 2px dashed #e4b8a0;
+  border-radius: 12px;
+  color: #8a6956;
+  font-weight: 500;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 1240px) {
+  .example-card {
+    margin: 1.5rem; /* Pe ecrane medii lăsăm o mică margine exterioară */
+  }
+}
+
+@media (max-width: 768px) {
+  .recipe-detail__content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-detail__hero {
+    min-height: 240px;
+  }
+
+  .recipe-detail__hero-img {
+    min-height: 240px;
+  }
+
+  .recipe-detail__hero-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
 }
