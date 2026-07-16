@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
+import { environment } from '../../../environments/environment.development';
 
 export interface RecipeCardData {
   recipeName?: string;
@@ -21,6 +22,8 @@ export interface RecipeCardData {
 })
 export class RecipeCard {
   @Input() recipe: RecipeCardData | null = null;
+
+  protected apiUrl = environment.apiUrl;
 
   get totalTime(): number {
     return (+(this.recipe?.prepTime ?? 0)) + (+(this.recipe?.cookTime ?? 0));

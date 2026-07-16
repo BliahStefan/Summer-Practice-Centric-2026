@@ -145,7 +145,7 @@
               <div class="add-edit__list-item" *ngFor="let ing of selectedIngredients; let i = index">
                 <span class="add-edit__list-num">{{ i + 1 }}</span>
                 <span class="add-edit__input add-edit__input--flex" style="display:flex;align-items:center;gap:6px;">
-                  {{ ing.name }} — <strong>{{ ing.quantity }}</strong>
+                  {{ ing.name }} — {{ ing.quantity }} {{ getUnitName(ing.unit) }}
                 </span>
                 <button
                   type="button"

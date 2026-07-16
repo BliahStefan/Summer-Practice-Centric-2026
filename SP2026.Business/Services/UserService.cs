@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using FluentValidation;
+using Mapster;
 using Microsoft.AspNetCore.Http;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Services.Interfaces;
@@ -13,11 +14,13 @@ namespace SP2026.Business.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IValidator<UpdateUserRequest> _updateUserValidator;
 
-        public UserService(IUserRepository userRepository,IHttpContextAccessor httpContextAccessor)
+        public UserService(IUserRepository userRepository,IHttpContextAccessor httpContextAccessor, IValidator<UpdateUserRequest> updateUserValidator)
         {
             _userRepository = userRepository;
             _httpContextAccessor = httpContextAccessor;
+            _updateUserValidator = updateUserValidator;
         }
 
         public async Task<User> CreateUserAsync(User user,string passwordHash)
@@ -33,45 +36,33 @@ namespace SP2026.Business.Services
             return createdUser;
         }
 
-        public async Task<List<User>> GetUsersAsync()
+        public async Task<User> UpdateUserAsync(UpdateUserRequest updateUser)
         {
-            var userEntities =  await _userRepository.GetAllAsync();
-            var users = userEntities.Adapt<List<User>>();
-            return users;
+            _updateUserValidator.ValidateAndThrow(updateUser);
+
+            var userEntity = await _userRepository.GetByIdAsync(updateUser.UserId);
+
+            if (userEntity is null) throw new Exception("User does not exist");
+
+            var currentUserId = GetCurrentUserId();
+            if (!(userEntity.Id == currentUserId || IsAdmin())) throw new UnauthorizedAccessException("You can not change this user");
+
+            userEntity.Username = updateUser.Username;
+            var updatedUser = await _userRepository.UpdateAsync(userEntity);
+
+            if (updatedUser is null) throw new Exception("Could not update user");
+            return updatedUser.Adapt<User>();
+        }
+
+        public IQueryable<User> GetUsersQueryable()
+        {
+            return _userRepository.GetAllQueryable().ProjectToType<User>();
         }
 
         public async Task<bool> DeleteUserAsync(Guid userId)
         {
             if (userId != GetCurrentUserId() && !IsAdmin()) throw new Exception("You can't delete users other than your own");
             return await _userRepository.DeleteAsync(userId);
-        }
-
-        public async Task<User> GetUserByEmailAsync(string email)
-        {
-            var userEntity = await _userRepository.GetByEmailAsync(email);
-
-            if (userEntity is null) throw new Exception($"User with email '{email}' was not found.");
-
-            return userEntity.Adapt<User>();
-        }
-
-        public async Task<User> GetUserByIdAsync(Guid id)
-        {
-            var userEntity = await _userRepository.GetByIdAsync(id);
-
-            if (userEntity is null) throw new Exception($"User with id '{id}' was not found.");
-
-            return userEntity.Adapt<User>();
-
-        }
-
-        public async Task<User> GetUserByNameAsync(string name)
-        {
-            var userEntity = await _userRepository.GetByUsernameAsync(name);
-
-            if (userEntity is null) throw new Exception($"User with name '{name}' was not found.");
-
-            return userEntity.Adapt<User>();
         }
 
         public Guid GetCurrentUserId()
@@ -105,5 +96,7 @@ namespace SP2026.Business.Services
         {
             return GetCurrentUserRole() == "Admin";
         }
+
+       
     }
 }

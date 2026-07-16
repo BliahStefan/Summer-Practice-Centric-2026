@@ -7,6 +7,10 @@ namespace SP2026.Business.Services.Interfaces
 {
     public interface IIngredientService
     {
-        public Task<List<IngredientResponse>> GetIngredientsAsync();
+        public Task<Ingredient> AddIngredientAsync(string ingredientName);
+        public Task<List<Ingredient>> GetIngredientsAsync();
+        public Task<bool> DeleteIngredientAsync(Guid ingredientId);
+        public Task ValidateIngredientIdsAsync(List<Guid> ingredientIds);
+        
     }
 }

@@ -2,9 +2,16 @@
   <!-- Search row: input pill + quantity + add button -->
   <div class="ing-search__row">
     <div class="ing-search__input-wrap">
-      <svg class="ing-search__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="8"/>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      <svg
+        class="ing-search__icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
       <input
         #searchBox
@@ -22,6 +29,18 @@
       [ngModel]="quantity()"
       (ngModelChange)="quantity.set($event)"
     />
+
+    <select
+      id="category"
+      class="ing-search__qty"
+      [ngModel]="unit()"
+      (ngModelChange)="unit.set($event)"
+    >
+      <option [value]="0" disabled>Select measuring unit</option>
+      <option *ngFor="let c of unitOptions; let i = index" [value]="i">
+        {{ c }}
+      </option>
+    </select>
   </div>
 
   <!-- Results dropdown -->
@@ -30,7 +49,8 @@
       type="button"
       class="ing-search__result"
       *ngFor="let ingredient of searchResults"
-      (click)="selectIngredient(ingredient); searchBox.value=''">
+      (click)="selectIngredient(ingredient); searchBox.value = ''"
+    >
       <span>{{ ingredient.name }}</span>
       <span class="ing-search__result-add">+ Add</span>
     </button>

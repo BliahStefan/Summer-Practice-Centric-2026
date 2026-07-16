@@ -24,12 +24,13 @@ export class Carousel implements AfterViewInit, OnDestroy {
     private readonly recipeService: RecipeService,
     private readonly router:Router
   ) {
-    this.recipes$ = this.recipeService.getAllRecipes();
+    this.recipes$ = this.recipeService.getAllPhotoCards();
   }
 
   ngAfterViewInit() {
     this.recipesSubscription = this.recipes$.subscribe((recipes) => {
       if (recipes && recipes.length > 0) {
+        
         setTimeout(() => {
           this.initSwiper();
         }, 50);

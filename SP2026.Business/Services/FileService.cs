@@ -6,6 +6,7 @@ using SP2026.Infrastructure.Repositories.Interfaces;
 using Mapster;
 using SP2026.Infrastructure.Entities;
 using System.Data.Common;
+using FluentValidation;
 
 namespace SP2026.Business.Services
 {
@@ -22,14 +23,15 @@ namespace SP2026.Business.Services
         private readonly IRecipeRepository _recipeRepository;
         private readonly IUserInfoService _userInfoService;
         private readonly IPhotoRepository _photoRepository;
+        private readonly IValidator<PhotoUploadRequest> _photoValidator;
         private readonly string _uploadsBasePath;
 
-        public FilesService(IWebHostEnvironment env,IRecipeRepository recipeRepository,IUserInfoService userInfoService,IPhotoRepository photoRepository)
+        public FilesService(IWebHostEnvironment env,IRecipeRepository recipeRepository,IUserInfoService userInfoService,IPhotoRepository photoRepository, IValidator<PhotoUploadRequest> photoValidator)
         {
             _recipeRepository = recipeRepository;
             _userInfoService = userInfoService;
             _photoRepository = photoRepository;
-
+            _photoValidator = photoValidator;
             _uploadsBasePath = Path.Combine(env.ContentRootPath, "wwwroot");
             Directory.CreateDirectory(Path.Join(_uploadsBasePath,"uploads"));
         }
@@ -54,6 +56,7 @@ namespace SP2026.Business.Services
 
         public async Task<RecipePhoto> UploadAsync(PhotoUploadRequest uploadRequest)
         {
+            _photoValidator.ValidateAndThrow(uploadRequest);
 
             var userId =  _userInfoService.GetCurrentUserId();
             var recipeEntity = await _recipeRepository.GetByIdAsync(uploadRequest.RecipeId);

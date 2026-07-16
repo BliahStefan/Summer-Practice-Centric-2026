@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SP2026.Infrastructure.Enums;
+using System;
 
 namespace SP2026.Infrastructure.Entities
 {
@@ -6,7 +7,8 @@ namespace SP2026.Infrastructure.Entities
     {
         public Guid RecipeId { get; set; }
         public Guid IngredientId { get; set; }
-        public string Quantity { get; set; } = string.Empty;
+        public int Quantity { get; set; } = 0;
+        public MeasurementUnit MeasurementUnit { get; set; }
 
         public RecipeEntity Recipe { get; set; } = null!;
         public IngredientEntity Ingredient { get; set; } = null!;
