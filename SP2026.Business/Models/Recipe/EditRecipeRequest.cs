@@ -17,7 +17,7 @@ namespace SP2026.Business.Models.Models
         public int PrepTime { get; set; }
         public int Servings { get; set; }
         public int CookTime { get; set; }
-        public List<IngredientDTO> AddedIngredients { get; set; } = new();
+        public List<AddIngredient> AddedIngredients { get; set; } = new();
         public List<Guid> RemovedIngredients { get; set; } = new();
         
 

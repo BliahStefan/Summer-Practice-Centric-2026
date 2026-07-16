@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OData.Query;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Services.Interfaces;
 
@@ -17,41 +18,19 @@ namespace SP2026.WebApi.Controllers
         }
        
         [HttpGet]
-        public async Task<ActionResult<List<User>>> GetAllAsync()
+        [EnableQuery(MaxExpansionDepth = 2)]
+        public ActionResult<List<User>> GetAllAsync()
         {
-            var users = await _userService.GetUsersAsync();
-            return Ok(users);
+            return Ok(_userService.GetUsersQueryable());
         }
-        [HttpGet("Id/{userId}")]
-        public async Task<ActionResult<User>> GetByIdAsync(Guid userId)
+
+        [HttpPut]
+        public async Task<ActionResult<User>> UpdateUserAsync(UpdateUserRequest updateUser)
         {
-            var user = await _userService.GetUserByIdAsync(userId);
-            if (user is null)
-            {
-                return NotFound();
-            }
+            var user = await _userService.UpdateUserAsync(updateUser);
             return Ok(user);
         }
-        [HttpGet("name/{name}")]
-        public async Task<ActionResult<User>> GetByNameAsync(string name)
-        {
-            var user = await _userService.GetUserByNameAsync(name);
-            if (user is null)
-            {
-                return NotFound();
-            }
-            return Ok(user);
-        }
-        [HttpGet("email/{email}")]
-        public async Task<ActionResult<User>> GetByEmailAsync(string email)
-        {
-            var user = await _userService.GetUserByEmailAsync(email);
-            if (user is null)
-            {
-                return NotFound();
-            }
-            return Ok(user);
-        }
+       
         [HttpDelete("Id/{userId}")]
         public async Task<ActionResult<bool>> DeleteByIdAsync(Guid userId)
         {

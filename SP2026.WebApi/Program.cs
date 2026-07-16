@@ -1,15 +1,21 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using SP2026.Business.Mappings;
+using SP2026.Business.Models.Auth;
+using SP2026.Business.Models.Files;
+using SP2026.Business.Models.Models;
 using SP2026.Business.Services;
 using SP2026.Business.Services.Interfaces;
+using SP2026.Business.Validations;
 using SP2026.Infrastructure;
 using SP2026.Infrastructure.Repositories;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using SP2026.WebApi.Middleware;
+using SP2026.WebApi.Validations;
 using System.Text;
 
 public class Program
@@ -21,7 +27,15 @@ public class Program
         MapsterConfig.RegisterMapping();
 
         // Add services to the container.
+        builder.Services.AddControllers()
+           .AddOData(options => options
+               .Select()
+               .Filter()
+               .OrderBy()
+               .Count()
+               .SetMaxTop(100));
 
+        
         builder.Services.AddControllers();
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddEndpointsApiExplorer();
@@ -42,6 +56,14 @@ public class Program
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<IUserInfoService, UserService>();
+        builder.Services.AddScoped<IValidator<CreateRecipeRequest>, CreateRecipeValidator>();
+        builder.Services.AddScoped<IValidator<EditRecipeRequest>, EditRecipeValidator>();
+        builder.Services.AddScoped<IValidator<RegisterRequest>, RegisterValidator>();
+        builder.Services.AddScoped<IValidator<LoginRequest>, LoginValidator>();
+        builder.Services.AddScoped<IValidator<UpdateUserRequest>, UpdateUserValidator>();
+        builder.Services.AddScoped<IValidator<EditRecipeRequest>, EditRecipeValidator>();
+        builder.Services.AddScoped<IValidator<PhotoUploadRequest>, PhotoUploadValidator>();
+
 
         builder.Services.AddDbContext<MyDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -109,6 +131,7 @@ public class Program
         app.UseStaticFiles();
 
         app.UseHttpsRedirection();
+       
 
         app.UseCors("AllowFrontend");
 

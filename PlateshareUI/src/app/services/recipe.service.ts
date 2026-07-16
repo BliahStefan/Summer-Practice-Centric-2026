@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Subject, tap } from 'rxjs';
 import { Recipe } from '../models/recipe.interface';
 import { environment } from '../../environments/environment.development';
+import { RecipeListItem } from '../models/recipe.list.item.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +16,12 @@ export class RecipeService {
 
   constructor(private readonly http: HttpClient) {}
 
-  getAllRecipes() {
-    return this.http.get<Recipe[]>(this.apiUrl);
+  getAllRecipeListItems() {
+    return this.http.get<RecipeListItem[]>(this.apiUrl);
+  }
+
+  getAllPhotoCards(){
+    return this.http.get<PhotoCardInterface[]>(`${this.apiUrl}?$select=id,recipeName,photoUrl&$top=10&$orderBy=createdAt desc`);
   }
 
   getRecipeById(id: string) {

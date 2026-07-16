@@ -16,7 +16,7 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<IngredientResponse>>> GetAllIngredients()
+        public async Task<ActionResult<List<Ingredient>>> GetAllIngredients()
         {
             var intredients =  await _ingredientService.GetIngredientsAsync();
             return Ok(intredients);

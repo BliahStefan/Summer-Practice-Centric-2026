@@ -9,23 +9,15 @@ namespace SP2026.WebApi.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthenticationService _authenticationService;
-        private readonly IValidator<LoginRequest> _loginValidator;
-        private readonly IValidator<RegisterRequest> _registerValidator;
-        public AuthController(IAuthenticationService authenticationService, IValidator<LoginRequest> loginValidator, IValidator<RegisterRequest> registerValidator)
+       
+        public AuthController(IAuthenticationService authenticationService)
         {
             _authenticationService = authenticationService;
-            _loginValidator = loginValidator;
-            _registerValidator = registerValidator;
+            
         }
         [HttpPost("register")]
         public async Task<ActionResult<AuthResponse>> RegisterAsync(RegisterRequest request)
         {
-            var validationResult = await _registerValidator.ValidateAsync(request);
-            if (!validationResult.IsValid)
-            {
-                return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
-            }
-
             var result = await _authenticationService.RegisterAsync(request);
             return Ok(result);
         }
@@ -33,12 +25,6 @@ namespace SP2026.WebApi.Controllers
         public async Task<ActionResult<AuthResponse>> LoginAsync(LoginRequest request)
         {
     
-            var validationResult = await _loginValidator.ValidateAsync(request);
-            if (!validationResult.IsValid)
-            {
-               
-                return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
-            }
             var result = await _authenticationService.LoginAsync(request);
             return Ok(result);
         }

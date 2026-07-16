@@ -10,6 +10,8 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Http;
 using Mapster;
+using SP2026.WebApi.Validations;
+using FluentValidation;
 using SP2026.Business.Exceptions;
 
 namespace SP2026.Business.Services
@@ -22,13 +24,19 @@ namespace SP2026.Business.Services
         private readonly IUserRepository _userRepository;
         private readonly IRefreshTokenRepository _refreshTokenRepository;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IValidator<RegisterRequest> _registerValidator;
+        private readonly IValidator<LoginRequest> _loginValidator;
 
-        public AuthenticationService(IConfiguration configuration, IUserRepository userRepo, IRefreshTokenRepository refreshTokenRepository, IHttpContextAccessor httpContextAccessor)
+        public AuthenticationService(IConfiguration configuration, IUserRepository userRepo, 
+            IRefreshTokenRepository refreshTokenRepository, IHttpContextAccessor httpContextAccessor,
+            IValidator<RegisterRequest> registerValidator, IValidator<LoginRequest> loginValidator)
         {
             _configuration = configuration;
             _userRepository = userRepo;
             _httpContextAccessor = httpContextAccessor;
             _refreshTokenRepository = refreshTokenRepository;
+            _registerValidator = registerValidator;
+            _loginValidator = loginValidator;
         }
 
         private static string GetHash(string password)
@@ -39,6 +47,8 @@ namespace SP2026.Business.Services
 
         public async Task<AuthResponse?> RegisterAsync(RegisterRequest request)
         {
+            _registerValidator.ValidateAndThrow(request);
+
             var userEntity = await _userRepository.GetByUsernameAsync(request.Username);
             if (userEntity != null)
                 throw new ConflictException("Username already exists");
@@ -59,6 +69,8 @@ namespace SP2026.Business.Services
         }
         public async Task<AuthResponse?> LoginAsync(LoginRequest request)
         {
+            _loginValidator.ValidateAndThrow(request);
+
             var user = await _userRepository.GetByEmailAsync(request.Email);
             if (user == null)
                 throw new UnauthorizedException("Invalid email or password");

@@ -1,22 +1,22 @@
 @if (recipes$ | async; as recipes) {
   <swiper-container #swiperRef init="false">
-    @for (recipe of recipes; track recipe.id) {
+    @for (recipe of recipes; track recipe.Id) {
       <swiper-slide>
-        <figure (click)="goToRecipe(recipe.id)">
-          @if (recipe.photos.length !== 0) {
+        <figure (click)="goToRecipe(recipe.Id)">
+          @if (recipe.PhotoUrl !== null ) {
             <img
               mat-card-image
-              [src]="`${apiUrl}/${recipe.photos[0].imgPath}`"
-              alt="Photo of {{ recipe.recipeName }}"
+              [src]="`${apiUrl}/${recipe.PhotoUrl}`"
+              alt="Photo of {{ recipe.RecipeName }}"
             />
           } @else {
             <img
               mat-card-image
               src="/RecipePlaceholder.png"
-              alt="Photo of {{ recipe.recipeName }}"
+              alt="Photo of {{ recipe.RecipeName }}"
             />
           }
-          <figcaption>{{ recipe.recipeName }}</figcaption>
+          <figcaption>{{ recipe.RecipeName }}</figcaption>
         </figure>
       </swiper-slide>
     }
