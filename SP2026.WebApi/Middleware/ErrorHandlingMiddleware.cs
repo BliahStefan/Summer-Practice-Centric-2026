@@ -1,4 +1,6 @@
-﻿namespace SP2026.WebApi.Middleware
+﻿using SP2026.Business.Exceptions;
+
+namespace SP2026.WebApi.Middleware
 {
     public class ErrorHandlingMiddleware
     {
@@ -16,6 +18,19 @@
             try
             {
                 await _next(context);
+            }
+            catch(AppException ex)
+            {
+                _logger.LogWarning(ex, "Handled application exception");
+
+                context.Response.StatusCode = ex.StatusCode;
+                context.Response.ContentType = "application/json";
+
+                var errorResponse = new
+                {
+                    error = ex.Message
+                };
+                await context.Response.WriteAsJsonAsync(errorResponse);
             }
             catch (Exception ex)
             {

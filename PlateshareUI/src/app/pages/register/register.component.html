@@ -70,8 +70,8 @@
         }
       </div>
 
-      @if (errorMessage) {
-        <p class="error api-error">{{ errorMessage }}</p>
+      @if ((errorMessage())) {
+        <p class="error api-error">{{ errorMessage() }}</p>
       }
 
       <button type="submit" [disabled]="registerForm.invalid">Create account</button>

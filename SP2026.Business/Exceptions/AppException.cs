@@ -1,0 +1,29 @@
+﻿using Microsoft.AspNetCore.Http;
+
+namespace SP2026.Business.Exceptions
+{
+    public abstract class AppException : Exception
+    {
+        public int StatusCode { get; }
+
+        protected AppException(string message, int statusCode) : base(message)
+        {
+            StatusCode = statusCode;
+        }
+    }
+
+    public class ConflictException : AppException
+    {
+        public ConflictException(string message) : base(message, StatusCodes.Status409Conflict)
+        {
+        }
+    }
+
+    public class UnauthorizedException : AppException
+    {
+        public UnauthorizedException(string message) : base(message, StatusCodes.Status401Unauthorized)
+        {
+        }
+    }
+
+}

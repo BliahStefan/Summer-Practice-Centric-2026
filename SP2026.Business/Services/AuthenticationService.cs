@@ -4,14 +4,13 @@ using SP2026.Business.Models.Auth;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
-using System;
-using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Http;
 using Mapster;
+using SP2026.Business.Exceptions;
 
 namespace SP2026.Business.Services
 {
@@ -40,9 +39,12 @@ namespace SP2026.Business.Services
 
         public async Task<AuthResponse?> RegisterAsync(RegisterRequest request)
         {
-            var userEntity = await _userRepository.GetByEmailAsync(request.Email);
+            var userEntity = await _userRepository.GetByUsernameAsync(request.Username);
             if (userEntity != null)
-                throw new Exception("user already exists");
+                throw new ConflictException("Username already exists");
+            userEntity = await _userRepository.GetByEmailAsync(request.Email);
+            if(userEntity != null)
+                throw new ConflictException("Email already exists");
             userEntity = new UserEntity
             {
                 Id = Guid.NewGuid(),
@@ -58,13 +60,13 @@ namespace SP2026.Business.Services
         public async Task<AuthResponse?> LoginAsync(LoginRequest request)
         {
             var user = await _userRepository.GetByEmailAsync(request.Email);
-            if(user == null)
-                throw new Exception("user not found");
+            if (user == null)
+                throw new UnauthorizedException("Invalid email or password");
 
             var hash = GetHash(request.Password);
             if (user.PasswordHash != hash)
-                throw new Exception("invalid password");
-            
+                throw new UnauthorizedException("Invalid email or password");
+
             return await GenerateResponseAsync(user.Adapt<User>());
         }
 

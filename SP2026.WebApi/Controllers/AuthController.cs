@@ -27,10 +27,6 @@ namespace SP2026.WebApi.Controllers
             }
 
             var result = await _authenticationService.RegisterAsync(request);
-            if(result is null)
-            {
-                return Conflict("User already exists.");
-            }
             return Ok(result);
         }
         [HttpPost("login")]
@@ -44,12 +40,9 @@ namespace SP2026.WebApi.Controllers
                 return BadRequest(validationResult.Errors.Select(e => e.ErrorMessage));
             }
             var result = await _authenticationService.LoginAsync(request);
-            if(result is null)
-            {
-                return Conflict("Invalid email or password.");
-            }
             return Ok(result);
         }
+
         [HttpPost("refreshToken")]
         public async Task<ActionResult<AuthResponse>> ResfreshAsync()
         {
