@@ -28,7 +28,6 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpGet("{id}")]
-        [AllowAnonymous] //provisional
         public async Task<ActionResult<RecipeDetailDTO?>> GetByIdAsync(Guid id)
         {
             var recipe = await _recipeService.GetByIdAsync(id);

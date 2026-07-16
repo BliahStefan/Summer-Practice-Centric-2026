@@ -42,6 +42,10 @@
     @if (authService.isLoggedIn()) { 
       
       <button class="user-menu"  matButton [matMenuTriggerFor]="menu">
+        <div class="user-pfp">
+            {{ authService.user()?.username?.charAt(0) }}
+        </div>
+
         {{ authService.user()?.username }}
         <mat-icon>
           keyboard_arrow_down

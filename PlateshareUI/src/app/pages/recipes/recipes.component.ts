@@ -25,7 +25,7 @@ import { MatButtonModule } from '@angular/material/button';
     MatInputModule,
     MatSelectModule,
     MatButtonModule,
-    MatIconModule
+    MatIconModule,
   ],
   templateUrl: './recipes.component.html',
   styleUrl: './recipes.component.scss'
@@ -41,11 +41,6 @@ export class RecipesComponent {
   protected selectedBrand = Category.Appetizer;
 
   constructor(private readonly recipeService: RecipeService) {
-    this.recipes$ = this.recipeService.getAllRecipes();
-  }
-
-    photoUrl(recipe: any): string | null {
-    const path = recipe?.photos?.[0]?.imgPath;
-    return path ? `${environment.apiUrl}/${path}` : null;
+    this.recipes$ = this.recipeService.getAllRecipeListItems();
   }
 }
