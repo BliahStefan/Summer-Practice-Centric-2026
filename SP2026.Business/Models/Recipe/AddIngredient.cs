@@ -4,9 +4,10 @@ using System.Text;
 
 namespace SP2026.Business.Models.Recipe
 {
-    public class IngredientDTO
+    public class AddIngredient
     {
         public Guid IngredientId { get; set; }
-        public string Quantity { get; set; } = string.Empty;
+        public int Quantity { get; set; }
+        public int MeasurementUnit { get; set; }
     }
 }

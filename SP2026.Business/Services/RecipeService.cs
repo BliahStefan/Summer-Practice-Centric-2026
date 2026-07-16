@@ -7,6 +7,7 @@ using SP2026.Business.Models.Models;
 using SP2026.Business.Models.Recipe;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
+using SP2026.Infrastructure.Enums;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using System.Text.Json;
 
@@ -68,7 +69,8 @@ namespace SP2026.Business.Services
             recipeEntity.RecipeIngredients = ingredients.Select(i => new RecipeIngredientEntity
             {
                 IngredientId = i.IngredientId,
-                Quantity = i.Quantity
+                Quantity = i.Quantity,
+                MeasurementUnit = (MeasurementUnit)i.MeasurementUnit
             }).ToList();
 
             recipeEntity = await _recipeRepository.AddAsync(recipeEntity);
@@ -113,7 +115,8 @@ namespace SP2026.Business.Services
                     var recipeIngredientEntity = new RecipeIngredientEntity
                     {
                         IngredientId = toAdd.IngredientId,
-                        Quantity = toAdd.Quantity
+                        Quantity = toAdd.Quantity,
+                        MeasurementUnit = (MeasurementUnit)toAdd.MeasurementUnit
                     };
                     recipeEntity.RecipeIngredients.Add(recipeIngredientEntity);
                 }

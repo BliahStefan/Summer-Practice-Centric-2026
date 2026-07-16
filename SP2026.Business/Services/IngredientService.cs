@@ -18,7 +18,7 @@ namespace SP2026.Business.Services
             _ingredientRepository = ingredientRepository;
         }
 
-        public async Task<IngredientResponse> AddIngredientAsync(string ingredientName)
+        public async Task<Ingredient> AddIngredientAsync(string ingredientName)
         {
             throw new NotImplementedException();
         }
@@ -28,11 +28,11 @@ namespace SP2026.Business.Services
             throw new NotImplementedException();
         }
 
-        public async Task<List<IngredientResponse>> GetIngredientsAsync()
+        public async Task<List<Ingredient>> GetIngredientsAsync()
         {
             var ingredients = await _ingredientRepository.GetAllAsync();
             if (ingredients == null) throw new Exception("Could not fetch ingredients");
-            return ingredients.Adapt<List<IngredientResponse>>();
+            return ingredients.Adapt<List<Ingredient>>();
         }
 
         public async Task ValidateIngredientIdsAsync(List<Guid> ingredientIds)
