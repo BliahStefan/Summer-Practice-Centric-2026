@@ -23,6 +23,13 @@ namespace SP2026.WebApi.Controllers
         {
             return Ok(_userService.GetUsersQueryable());
         }
+
+        [HttpPut]
+        public async Task<ActionResult<User>> UpdateUserAsync(UpdateUserRequest updateUser)
+        {
+            var user = await _userService.UpdateUserAsync(updateUser);
+            return Ok(user);
+        }
        
         [HttpDelete("Id/{userId}")]
         public async Task<ActionResult<bool>> DeleteByIdAsync(Guid userId)

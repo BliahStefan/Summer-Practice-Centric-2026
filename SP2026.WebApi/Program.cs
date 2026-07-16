@@ -60,6 +60,7 @@ public class Program
         builder.Services.AddScoped<IValidator<EditRecipeRequest>, EditRecipeValidator>();
         builder.Services.AddScoped<IValidator<RegisterRequest>, RegisterValidator>();
         builder.Services.AddScoped<IValidator<LoginRequest>, LoginValidator>();
+        builder.Services.AddScoped<IValidator<UpdateUserRequest>, UpdateUserValidator>();
         builder.Services.AddScoped<IValidator<EditRecipeRequest>, EditRecipeValidator>();
         builder.Services.AddScoped<IValidator<PhotoUploadRequest>, PhotoUploadValidator>();
 

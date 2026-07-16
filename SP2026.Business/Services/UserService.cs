@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using FluentValidation;
+using Mapster;
 using Microsoft.AspNetCore.Http;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Services.Interfaces;
@@ -13,11 +14,13 @@ namespace SP2026.Business.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IValidator<UpdateUserRequest> _updateUserValidator;
 
-        public UserService(IUserRepository userRepository,IHttpContextAccessor httpContextAccessor)
+        public UserService(IUserRepository userRepository,IHttpContextAccessor httpContextAccessor, IValidator<UpdateUserRequest> updateUserValidator)
         {
             _userRepository = userRepository;
             _httpContextAccessor = httpContextAccessor;
+            _updateUserValidator = updateUserValidator;
         }
 
         public async Task<User> CreateUserAsync(User user,string passwordHash)
@@ -31,6 +34,24 @@ namespace SP2026.Business.Services
 
             var createdUser = userEntity.Adapt<User>();
             return createdUser;
+        }
+
+        public async Task<User> UpdateUserAsync(UpdateUserRequest updateUser)
+        {
+            _updateUserValidator.ValidateAndThrow(updateUser);
+
+            var userEntity = await _userRepository.GetByIdAsync(updateUser.UserId);
+
+            if (userEntity is null) throw new Exception("User does not exist");
+
+            var currentUserId = GetCurrentUserId();
+            if (!(userEntity.Id == currentUserId || IsAdmin())) throw new UnauthorizedAccessException("You can not change this user");
+
+            userEntity.Username = updateUser.Username;
+            var updatedUser = await _userRepository.UpdateAsync(userEntity);
+
+            if (updatedUser is null) throw new Exception("Could not update user");
+            return updatedUser.Adapt<User>();
         }
 
         public IQueryable<User> GetUsersQueryable()
@@ -76,6 +97,6 @@ namespace SP2026.Business.Services
             return GetCurrentUserRole() == "Admin";
         }
 
-        
+       
     }
 }
