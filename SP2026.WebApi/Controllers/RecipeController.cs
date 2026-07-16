@@ -21,10 +21,22 @@ namespace SP2026.WebApi.Controllers
         [HttpGet]
         [EnableQuery(MaxExpansionDepth = 2)]
         [AllowAnonymous]
-        public ActionResult<List<Recipe>> GetAll()
+        public ActionResult<List<RecipeListDTO>> GetAll()
         {
             var recipes = _recipeService.GetAllRecipesQueryable();
             return Ok(recipes);
+        }
+
+        [HttpGet("{id}")]
+        [AllowAnonymous] //provisional
+        public async Task<ActionResult<RecipeDetailDTO?>> GetByIdAsync(Guid id)
+        {
+            var recipe = await _recipeService.GetByIdAsync(id);
+            if(recipe == null) 
+            {
+                return NotFound($"Recipe with id {id} does not exist");
+            }
+            return Ok(recipe);
         }
 
         [HttpPost("upload")]

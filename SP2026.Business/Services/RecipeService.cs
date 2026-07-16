@@ -31,15 +31,26 @@ namespace SP2026.Business.Services
             _editValidator = editValidator;
         }
 
-        public IQueryable<Recipe> GetAllRecipesQueryable()
+        public IQueryable<RecipeListDTO> GetAllRecipesQueryable()
         {
-            return _recipeRepository.GetAllQueryable()
-                 .ProjectToType<Recipe>();
+            return _recipeRepository
+                 .GetAllQueryable()
+                 .ProjectToType<RecipeListDTO>();
         }
 
-        
-       
-        public async Task<Recipe> UploadRecipeAsync(CreateRecipeRequest createRecipe)
+        public async Task<RecipeDetailDTO?> GetByIdAsync(Guid id)
+        {
+            var recipe = await _recipeRepository.GetByIdAsync(id);
+
+            if(recipe == null)
+            {
+                return null;
+            }
+
+            return recipe.Adapt<RecipeDetailDTO>();
+        }
+
+        public async Task<RecipeDetailDTO> UploadRecipeAsync(CreateRecipeRequest createRecipe)
         {
             _createValidator.ValidateAndThrow(createRecipe); 
             
@@ -64,12 +75,12 @@ namespace SP2026.Business.Services
 
             if (recipeEntity == null) throw new Exception("Could not save recipe");
 
-            var recipeModel = recipeEntity.Adapt<Recipe>();
+            var recipeModel = recipeEntity.Adapt<RecipeDetailDTO>();
 
             return recipeModel;
         }
 
-        public async Task<Recipe> EditRecipeAsync(EditRecipeRequest editRecipe)
+        public async Task<RecipeDetailDTO> EditRecipeAsync(EditRecipeRequest editRecipe)
         {
             _editValidator.ValidateAndThrow(editRecipe);
 
@@ -117,7 +128,7 @@ namespace SP2026.Business.Services
             recipeEntity =  await _recipeRepository.UpdateAsync(recipeEntity);
             if (recipeEntity is null) throw new Exception("Could not save edited recipe");
 
-            var recipeModel = recipeEntity.Adapt<Recipe>();
+            var recipeModel = recipeEntity.Adapt<RecipeDetailDTO>();
             return recipeModel;
         }
 
@@ -132,5 +143,6 @@ namespace SP2026.Business.Services
             return await _recipeRepository.DeleteAsync(id);
         }
 
+       
     }
 }

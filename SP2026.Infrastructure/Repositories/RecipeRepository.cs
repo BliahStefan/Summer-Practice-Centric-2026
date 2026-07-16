@@ -13,9 +13,16 @@ namespace SP2026.Infrastructure.Repositories
             
         }
 
-        public IQueryable<RecipeEntity> GetAllQueryable()
+        public new async Task<RecipeEntity?> GetByIdAsync(Guid id)
         {
-            return _context.Recipes.AsNoTracking();
+            return _context.Recipes
+                .Include(r => r.User)
+                .Include(r => r.Photos)
+                    .ThenInclude(p => p.User)
+                .Include(r => r.RecipeIngredients)
+                    .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefault(r => r.Id == id);
         }
+
     }
 }
