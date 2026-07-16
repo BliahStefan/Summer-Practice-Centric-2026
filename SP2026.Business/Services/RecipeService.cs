@@ -109,6 +109,7 @@ namespace SP2026.Business.Services
                 if (existingIngredient is not null)
                 {
                     existingIngredient.Quantity = toAdd.Quantity;
+                    existingIngredient.MeasurementUnit = (MeasurementUnit)toAdd.MeasurementUnit;
                 }
                 else
                 {

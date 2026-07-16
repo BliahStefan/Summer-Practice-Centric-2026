@@ -9,6 +9,7 @@ import { Category } from '../../shared/enums/category.enum';
 import { Difficulty } from '../../shared/enums/difficulty.enum';
 import { IngredientSearch } from "../ingredient-search/ingredient-search";
 import { RecipeCard } from "../../shared/recipe-card/recipe-card";
+import { Measurement } from '../../shared/enums/measurment.interface';
 
 @Component({
   selector: 'app-recipe-form',
@@ -16,7 +17,7 @@ import { RecipeCard } from "../../shared/recipe-card/recipe-card";
     CommonModule,
     ReactiveFormsModule,
     IngredientSearch,
-    RecipeCard
+    RecipeCard,
   ],
   templateUrl: './recipe-form.component.html',
   styleUrl: './recipe-form.component.scss'
@@ -26,7 +27,7 @@ export class RecipeFormComponent {
   protected readonly categoryOptions = Object.values(Category).filter(key => isNaN(Number(key)));
   protected readonly difficultyOptions = Object.values(Difficulty).filter(key => isNaN(Number(key)));
 
-  protected selectedIngredients: { ingredientId: string; name: string; quantity: string }[] = [];
+  protected selectedIngredients: { ingredientId: string; name: string; quantity: number;unit:number }[] = [];
 
   protected imagePreview: string | null = null;
   protected imageFile: File | null = null;
@@ -61,7 +62,7 @@ export class RecipeFormComponent {
     return (+this.prepTime.value || 0) + (+this.cookTime.value || 0);
   }
 
-  handleSelection(eventData: { id: string; name: string; quantity: string }) {
+  handleSelection(eventData: { id: string; name: string; quantity: number,unit:number }) {
     const existing = this.selectedIngredients.find(i => i.ingredientId === eventData.id);
     if (existing) {
       existing.quantity = eventData.quantity;
@@ -70,7 +71,8 @@ export class RecipeFormComponent {
     this.selectedIngredients.push({
       ingredientId: eventData.id,
       name: eventData.name,
-      quantity: eventData.quantity
+      quantity: eventData.quantity,
+      unit:eventData.unit
     });
   }
 
@@ -131,7 +133,8 @@ export class RecipeFormComponent {
       difficulty: Difficulty[raw.difficulty as keyof typeof Difficulty],
       recipeIngredients: this.selectedIngredients.map(i => ({
         ingredientId: i.ingredientId,
-        quantity: i.quantity
+        quantity: i.quantity,
+        unit:i.unit
       }))
     };
 
@@ -141,5 +144,9 @@ export class RecipeFormComponent {
       }
       this.router.navigate(['/recipes', created.id]);
     });
+  }
+
+  getUnitName(id:number):string{
+    return Measurement[id]
   }
 }

@@ -40,6 +40,14 @@ namespace SP2026.Business.Validations
             RuleFor(x => x.PrepTime)
                     .GreaterThan(0).WithMessage("Cook time must be greater than 0 minutes");
 
+            RuleForEach(x => x.AddedIngredients)
+               .Must(i => i.MeasurementUnit <= (int)Enum.GetValues(typeof(Category)).Cast<Category>().Max() && i.MeasurementUnit >= 0)
+               .WithMessage("Invalid measurement unit number");
+
+            RuleForEach(x => x.AddedIngredients)
+               .Must(i => i.Quantity >= 0)
+               .WithMessage("Quantity must be a positive number");
+
         }
        
     }
