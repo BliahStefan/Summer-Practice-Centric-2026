@@ -1,5 +1,4 @@
-
-@if (router.url !== '/login' && router.url !== '/register') { 
+@if (router.url !== '/login' && router.url !== '/register') {
   <nav class="navbar">
     <!-- Left section: welcome message when logged in -->
     <div class="navbar-left">
@@ -37,30 +36,56 @@
       <a routerLink="/contact-us">Contact Us</a>
     </div>
 
-  <!-- Right section: auth buttons -->
-  <div class="navbar-right">
-    @if (authService.isLoggedIn()) { 
-      
-      <button class="user-menu"  matButton [matMenuTriggerFor]="menu">
-        <div class="user-pfp">
+    <!-- Right section: auth buttons -->
+    <div class="navbar-right">
+      @if (authService.isLoggedIn()) {
+        <button class="user-menu" (click)="toggleDropdown()">
+          <div class="user-pfp">
             {{ authService.user()?.username?.charAt(0) }}
-        </div>
+          </div>
 
-        {{ authService.user()?.username }}
-        <mat-icon>
-          keyboard_arrow_down
-        </mat-icon>
-      </button>
-      <mat-menu #menu="matMenu" panelClass="user-dropdown">
-        <button mat-menu-item>My Profile</button>
-        <button mat-menu-item (click)="logout()">Logout</button>
-      </mat-menu>
+          {{ authService.user()?.username }}
 
-    } @else {
-      <a routerLink="/login" class="btn-auth">Login</a>
-      <a routerLink="/register" class="btn-auth btn-register">Register</a>
-    }
-  </div>
-</nav>
+          @if (authService.isAdmin()) {
+            <mat-icon> manage_accounts </mat-icon>
+          }
+
+          <mat-icon> keyboard_arrow_down </mat-icon>
+        </button>
+
+        @if (isOpen) {
+          <div class="dropdown-panel">
+            <div class="user-header">
+              <div class="user-name-row">
+                <span class="user-name">{{ authService.user()?.username }}</span>
+              </div>
+              <span class="user-email">{{ authService.user()?.email }}</span>
+            </div>
+
+            <hr class="divider" />
+
+            <button class="dropdown-item">
+              <mat-icon>
+                account_circle
+              </mat-icon>
+              My profile
+            </button>
+
+            <hr class="divider" />
+
+            <button class="dropdown-item logout-item" (click)="logout()">
+              <mat-icon>
+                logout
+              </mat-icon>
+               Logout
+            </button>
+          </div>
+        }
+      } @else {
+        <a routerLink="/login" class="btn-auth">Login</a>
+        <a routerLink="/register" class="btn-auth btn-register">Register</a>
+      }
+    </div>
+  </nav>
 }
 <router-outlet />

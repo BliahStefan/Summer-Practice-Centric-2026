@@ -14,9 +14,14 @@ import { MatIcon } from '@angular/material/icon';
 export class App {
   // Expose authService to the template so the navbar can read username and isLoggedIn.
   protected readonly authService;
+  protected isOpen = false;
 
   constructor(authService: AuthService, public router: Router) {
     this.authService = authService;
+  }
+
+  toggleDropdown(){
+    this.isOpen = !this.isOpen;
   }
 
   // Called when the user clicks the Logout button in the navbar.

@@ -14,15 +14,14 @@ import { Observable, Subscription } from 'rxjs';
 })
 export class Dashboard implements OnInit,OnDestroy{
 
-  private randomId:string|null = null;
+  protected randomId:string|null = null;
   private idObservable:Observable<{Id:string}[]>
-  private idSubscription:Subscription | undefined
+  private idSubscription?:Subscription
 
   ngOnInit(): void {
    this.idSubscription = this.idObservable.subscribe(
       (recipeIds : {Id:string}[]) => {
         if(recipeIds && recipeIds.length > 0) {
-          console.log(recipeIds);
           let randomIndex = Math.floor(Math.random()*recipeIds.length);
           
           this.randomId = recipeIds[randomIndex].Id;
@@ -52,7 +51,6 @@ export class Dashboard implements OnInit,OnDestroy{
   }
 
   ngOnDestroy(): void {
-      if(this.idSubscription)
-        this.idSubscription.unsubscribe();
+      this.idSubscription?.unsubscribe();
   }
 }
