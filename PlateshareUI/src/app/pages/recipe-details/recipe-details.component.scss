@@ -1,18 +1,15 @@
-/* --- Containerul Principal (Aduce tot conținutul pe centru) --- */
 .example-card {
-  max-width: 1200px;  /* Limitează lățimea maximă a paginii */
-  margin: 2rem auto;  /* Centrare perfectă pe mijlocul ecranului și spațiu sus/jos */
-  border-radius: 16px; /* Colțuri rotunjite asortate */
-  box-shadow: 0 4px 20px rgba(115, 57, 31, 0.05); /* Umbră fină, caldă */
+  max-width: 1200px;  
+  margin: 2rem auto; 
+  border-radius: 16px; 
+  box-shadow: 0 4px 20px rgba(115, 57, 31, 0.05); 
   background: #ffffff;
   overflow: hidden;
 }
-
-/* --- Layout General --- */
 .recipe-detail {
   display: grid;
   gap: 1.25rem;
-  padding: 1.5rem; /* Adaugă spațiu interior uniform în jurul elementelor */
+  padding: 1.5rem;
 }
 
 .recipe-detail__back-bar {
@@ -37,13 +34,12 @@
   color: #9a4d2f;
 }
 
-/* --- Hero Section (Bannerul de sus) --- */
 .recipe-detail__hero {
   position: relative;
   overflow: hidden;
   width: 100%;
   border-radius: 16px;
-  min-height: 320px; /* Am mărit puțin înălțimea minimă pentru un aspect mai cinematic */
+  min-height: 320px;
 }
 
 .recipe-detail__hero-img {
@@ -84,7 +80,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
-  backdrop-filter: blur(4px); /* Efect modern de blur pe badge-uri */
+  backdrop-filter: blur(4px); 
 }
 
 .recipe-detail__hero-title {
@@ -99,7 +95,6 @@
   flex-wrap: wrap;
 }
 
-/* --- Body & Meta (Zona autorului și a timpilor de preparare) --- */
 .recipe-detail__body {
   display: grid;
   gap: 1.25rem;
@@ -185,7 +180,6 @@
   font-size: 1.05rem;
 }
 
-/* --- Content Grid (Instrucțiuni și Ingrediente side-by-side) --- */
 .recipe-detail__content-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -219,7 +213,6 @@
   color: #4f2e20;
 }
 
-/* --- Drag & Drop Popup Modal --- */
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -335,8 +328,6 @@
     margin: 0;
   }
 }
-
-/* --- Community Photos Gallery --- */
 .community-gallery {
   margin-top: 1.5rem;
   padding: 1.5rem;
@@ -361,7 +352,6 @@
   }
 }
 
-/* Grilă perfect simetrică */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -422,11 +412,9 @@
   color: #8a6956;
   font-weight: 500;
 }
-
-/* --- Responsive Layout --- */
 @media (max-width: 1240px) {
   .example-card {
-    margin: 1.5rem; /* Pe ecrane medii lăsăm o mică margine exterioară */
+    margin: 1.5rem;
   }
 }
 

@@ -55,8 +55,6 @@ export class RecipeDetailsComponent {
     this.isPopupOpen = false;
     this.isDragging = false;
   }
-
-  // --- Drag & Drop Handlers ---
   onDragOver(event: DragEvent): void {
     event.preventDefault();
     this.isDragging = true;

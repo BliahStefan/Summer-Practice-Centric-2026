@@ -39,13 +39,11 @@
             </div>
 
             <div class="recipe-detail__hero-actions">
-              <!-- Main button to trigger the popup -->
               <button mat-flat-button color="primary" (click)="addPhoto()">
                 <mat-icon>add_a_photo</mat-icon>
                 Add Photo
               </button>
 
-              <!-- POPUP MODAL (Drag & Drop Zone) -->
               @if (isPopupOpen) {
                 <div class="modal-backdrop" (click)="closePopup()">
                   <div class="modal-content" (click)="$event.stopPropagation()">
@@ -54,8 +52,6 @@
                       <h3>Recipe Photo</h3>
                       <button class="close-btn" (click)="closePopup()">&times;</button>
                     </div>
-
-                    <!-- Drag & Drop Zone Box -->
                     <div
                       class="dropzone"
                       [class.dragover]="isDragging"
@@ -64,23 +60,17 @@
                       (drop)="onDrop($event)"
                       (click)="fileInput.click()"
                     >
-                      <!-- Circular Upload Icon -->
                       <div class="upload-icon-circle">
                         <mat-icon>cloud_upload</mat-icon>
                       </div>
-
-                      <!-- Center Text -->
                       <p class="upload-main-text">
                         <strong>Drag & drop a photo</strong> or
                         <span class="browse-text">click to browse</span>
                       </p>
-
-                      <!-- Hint Text -->
                       <p class="upload-hint-text">
                         PNG, JPG, WEBP · Max 10MB · Recommended 1200×800px
                       </p>
 
-                      <!-- Hidden Native File Input -->
                       <input
                         #fileInput
                         type="file"
@@ -169,9 +159,6 @@
             </div>
           </div>
 
-          <!-- ======================================================= -->
-          <!-- COMMUNITY PHOTOS SECTION (ADDED DIRECTLY AT THE BOTTOM) -->
-          <!-- ======================================================= -->
           <div class="community-gallery">
             <h3 class="recipe-detail__section-title">Community Photos</h3>
             <p class="gallery-subtitle">See how this recipe turned out for others!</p>
@@ -179,7 +166,11 @@
             <div class="gallery-grid">
               @for (photo of recipe.photos; track photo.id) {
                 <div class="gallery-item">
-                  <img [src]="'https://localhost:7294/' + photo.imgPath" alt="User creation" class="gallery-img" />
+                  <img
+                    [src]="'https://localhost:7294/' + photo.imgPath"
+                    alt="User creation"
+                    class="gallery-img"
+                  />
                   <div class="gallery-user-info">
                     <mat-icon>account_circle</mat-icon>
                     <span>Made by {{ photo.user?.username || 'Anonymous Chef' }}</span>
@@ -192,7 +183,6 @@
               }
             </div>
           </div>
-
         </div>
       </div>
     } @else {
