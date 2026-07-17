@@ -24,6 +24,10 @@ export class RecipeService {
     return this.http.get<PhotoCardInterface[]>(`${this.apiUrl}?$select=id,recipeName,photoUrl&$top=10&$orderBy=createdAt desc`);
   }
 
+  getRecipeIds(){
+    return this.http.get<{Id:string}[]>(`${this.apiUrl}?$select=id&top=100`);
+  }
+
   getRecipeById(id: string) {
     return this.http.get<Recipe>(`${this.apiUrl}/${id}`);
   }
