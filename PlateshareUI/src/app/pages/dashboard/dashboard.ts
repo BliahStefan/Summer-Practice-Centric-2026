@@ -1,56 +1,17 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { DashboardUser } from '../dashboard-user/dashboard-user';
 import { AuthService } from '../../services/auth.service';
-import { MatCardModule } from '@angular/material/card';
-import { Router } from '@angular/router';
-import { Carousel } from '../carousel/carousel';
-import { RecipeService } from '../../services/recipe.service';
-import { Observable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [MatCardModule,Carousel],
+  imports: [DashboardUser],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
-export class Dashboard implements OnInit,OnDestroy{
+export class Dashboard {
 
-  protected randomId:string|null = null;
-  private idObservable:Observable<{Id:string}[]>
-  private idSubscription?:Subscription
-
-  ngOnInit(): void {
-   this.idSubscription = this.idObservable.subscribe(
-      (recipeIds : {Id:string}[]) => {
-        if(recipeIds && recipeIds.length > 0) {
-          let randomIndex = Math.floor(Math.random()*recipeIds.length);
-          
-          this.randomId = recipeIds[randomIndex].Id;
-        }
-      });
+  constructor(protected readonly authService:AuthService) {
+    
   }
 
-  constructor(
-    protected readonly authService:AuthService, 
-    protected readonly router:Router,
-    protected readonly recipeService:RecipeService
-  ) {
-    this.idObservable = this.recipeService.getRecipeIds();
-  }
-
-  goToRecipes(){
-    this.router.navigate(["/recipes"]);
-  }
-
-  goToAdd(){
-    this.router.navigate(["/recipe-form"])
-  }
-
-  goToRandomRecipe(){
-    if(this.randomId !== null)
-      this.router.navigate(["/recipes",this.randomId]);
-  }
-
-  ngOnDestroy(): void {
-      this.idSubscription?.unsubscribe();
-  }
 }

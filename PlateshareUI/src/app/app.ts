@@ -26,6 +26,7 @@ export class App {
 
   // Called when the user clicks the Logout button in the navbar.
   protected logout(): void {
+    this.isOpen = false;
     this.authService.logout().subscribe({
       next: () => this.router.navigate(['/login']),
       // Even if the API call fails, clear the local token and redirect.
