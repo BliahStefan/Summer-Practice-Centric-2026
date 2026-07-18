@@ -1,6 +1,8 @@
 ﻿using Mapster;
+using SP2026.Business.Exceptions;
 using SP2026.Business.Models.Recipe;
 using SP2026.Business.Services.Interfaces;
+using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using System;
@@ -20,18 +22,21 @@ namespace SP2026.Business.Services
 
         public async Task<Ingredient> AddIngredientAsync(string ingredientName)
         {
-            throw new NotImplementedException();
+            var ingredientEntity = new IngredientEntity { Name = ingredientName };
+            ingredientEntity = await _ingredientRepository.UpdateAsync(ingredientEntity);
+            if (ingredientEntity == null) throw new DBUpdateException("Could not save ingredient");
+            return ingredientEntity.Adapt<Ingredient>();
         }
 
         public async Task<bool> DeleteIngredientAsync(Guid ingredientId)
         {
-            throw new NotImplementedException();
+            return await _ingredientRepository.DeleteAsync(ingredientId);
         }
 
         public async Task<List<Ingredient>> GetIngredientsAsync()
         {
             var ingredients = await _ingredientRepository.GetAllAsync();
-            if (ingredients == null) throw new Exception("Could not fetch ingredients");
+            if (ingredients == null) throw new DBFetchException("Could not fetch ingredients");
             return ingredients.Adapt<List<Ingredient>>();
         }
 
@@ -40,7 +45,7 @@ namespace SP2026.Business.Services
             foreach(var id in ingredientIds)
             {
                 var exists = await _ingredientRepository.GetByIdAsync(id);
-                if (exists == null) throw new Exception("Invalid ingredient id");
+                if (exists == null) throw new ElementNotFoundException("Invalid ingredient id");
             }
         }
     }

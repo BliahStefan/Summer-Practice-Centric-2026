@@ -33,6 +33,20 @@ namespace SP2026.Business.Exceptions
         }
     }
 
-    public class D
+    public class DBUpdateException:AppException
+    {
+        public DBUpdateException(string message) : base(message, StatusCodes.Status500InternalServerError)
+        {
+
+        }
+    }
+
+    public class DBFetchException : AppException
+    {
+        public DBFetchException(string message) : base(message, StatusCodes.Status500InternalServerError)
+        {
+
+        }
+    }
 
 }
