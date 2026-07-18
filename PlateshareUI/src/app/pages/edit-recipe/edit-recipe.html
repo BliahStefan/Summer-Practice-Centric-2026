@@ -1,1 +1,150 @@
-<p>Edit recipe works</p>
+<div class="add-edit">
+  <div class="add-edit__header">
+    <div class="add-edit__header-inner">
+      <div class="add-edit__header-left">
+        <h1 class="add-edit__title heading">Edit Recipe</h1>
+        <p class="add-edit__subtitle">Update the details of your culinary creation</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="add-edit__body">
+    <div class="add-edit__body-inner">
+      <div class="add-edit__form">
+        <div class="add-edit__main">
+
+          <div class="add-edit__section">
+            <h2 class="add-edit__section-title heading">Basic Information</h2>
+
+            <div class="add-edit__field">
+              <label class="add-edit__label" for="recipeTitle">Recipe Title *</label>
+              <input id="recipeTitle" class="add-edit__input" type="text" placeholder="e.g. Creamy Tuscan Salmon" value="Spaghetti Carbonara" />
+            </div>
+
+            <div class="add-edit__row">
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="category">Category *</label>
+                <div class="add-edit__select-wrap">
+                  <select id="category" class="add-edit__select">
+                    <option value="">Select category</option>
+                    <option value="Main Dish" selected>Main Dish</option>
+                  </select>
+                  <span class="add-edit__select-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="difficulty">Difficulty *</label>
+                <div class="add-edit__select-wrap">
+                  <select id="difficulty" class="add-edit__select">
+                    <option value="">Select difficulty</option>
+                    <option value="Medium" selected>Medium</option>
+                  </select>
+                  <span class="add-edit__select-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="add-edit__row add-edit__row--3">
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="prepTime">Prep Time (min) *</label>
+                <input id="prepTime" class="add-edit__input" type="number" value="15" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="cookTime">Cook Time (min) *</label>
+                <input id="cookTime" class="add-edit__input" type="number" value="20" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="servings">Servings *</label>
+                <input id="servings" class="add-edit__input" type="number" value="4" />
+              </div>
+            </div>
+
+            <div class="add-edit__field">
+              <label class="add-edit__label" for="instructions">Instructions *</label>
+              <textarea id="instructions" class="add-edit__textarea" rows="5" placeholder="Describe the steps to make your recipe...">1. Boil pasta in salted water.
+2. Fry pancetta until crisp.
+3. Mix eggs and cheese.</textarea>
+            </div>
+          </div>
+
+          <div class="add-edit__section">
+            <h2 class="add-edit__section-title heading">Ingredients</h2>
+            
+            <div class="add-edit__ingredient-inputs">
+              <div class="add-edit__search-wrap">
+                <span class="add-edit__search-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <input class="add-edit__input add-edit__input--search" type="text" placeholder="Search ingredient..." />
+              </div>
+              
+              <input class="add-edit__input add-edit__input--qty" type="number" value="0" />
+              
+              <div class="add-edit__select-wrap add-edit__select-wrap--unit">
+                <select class="add-edit__select">
+                  <option value="">Select measuring...</option>
+                  <option value="g">g</option>
+                </select>
+                <span class="add-edit__select-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            
+            <p class="add-edit__hint-text">Search and add at least one ingredient.</p>
+          </div>
+
+          <div class="add-edit__section">
+            <h2 class="add-edit__section-title heading">Nutrition <span class="add-edit__optional">(optional, per serving)</span></h2>
+            
+            <div class="add-edit__row add-edit__row--4">
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="calories">Calories</label>
+                <input id="calories" class="add-edit__input" type="number" placeholder="450" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="protein">Protein</label>
+                <input id="protein" class="add-edit__input" type="text" placeholder="32g" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="carbs">Carbs</label>
+                <input id="carbs" class="add-edit__input" type="text" placeholder="28g" />
+              </div>
+              <div class="add-edit__field">
+                <label class="add-edit__label" for="fat">Fat</label>
+                <input id="fat" class="add-edit__input" type="text" placeholder="18g" />
+              </div>
+            </div>
+          </div>
+
+          <div class="add-edit__form-actions">
+            <button type="button" class="btn-outline">Cancel</button>
+            <button type="button" class="btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>Edit recipe</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
