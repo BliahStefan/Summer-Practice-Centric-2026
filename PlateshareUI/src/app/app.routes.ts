@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { UserComponent } from './pages/user/user.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { RecipesComponent } from './pages/recipes/recipes.component';
 import { RecipeDetailsComponent } from './pages/recipe-details/recipe-details.component';
@@ -17,12 +16,6 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
-  },
-
-  // /user renders UserComponent
-  { 
-    path: 'user', 
-    component: UserComponent
   },
 
   {

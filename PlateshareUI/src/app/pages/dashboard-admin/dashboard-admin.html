@@ -1,1 +1,10 @@
-<p>dashboard-admin works!</p>
+<h1>Welcome, {{ authService.user()?.username }} 👋</h1>
+<div class="sub-title">
+    <p>See how the app is doing 📊</p>
+</div>
+
+<input type="number" (input)="updateDays($event)" >
+<button (click)="updateChart()">Button</button>
+
+<app-dashboard-chart [days]="confirmedDays"></app-dashboard-chart>
+

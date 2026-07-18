@@ -7,6 +7,7 @@ using Mapster;
 using SP2026.Infrastructure.Entities;
 using System.Data.Common;
 using FluentValidation;
+using SP2026.Business.Exceptions;
 
 namespace SP2026.Business.Services
 {
@@ -61,7 +62,7 @@ namespace SP2026.Business.Services
             var userId =  _userInfoService.GetCurrentUserId();
             var recipeEntity = await _recipeRepository.GetByIdAsync(uploadRequest.RecipeId);
 
-            if (recipeEntity is null) throw new Exception($"Recipe with id {uploadRequest.RecipeId} does not exist");
+            if (recipeEntity is null) throw new ElementNotFoundException($"Recipe with id {uploadRequest.RecipeId} does not exist");
 
             var file = uploadRequest.Photo;
 

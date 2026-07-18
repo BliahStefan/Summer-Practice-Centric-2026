@@ -26,4 +26,13 @@ namespace SP2026.Business.Exceptions
         }
     }
 
+    public class ElementNotFoundException: AppException
+    {
+        public ElementNotFoundException(string message) : base(message,StatusCodes.Status404NotFound )
+        {
+        }
+    }
+
+    public class D
+
 }
