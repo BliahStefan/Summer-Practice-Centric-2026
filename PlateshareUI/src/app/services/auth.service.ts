@@ -101,5 +101,12 @@ export class AuthService {
     }
   }
 
+  refreshToken() {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/refreshToken`, {}, { withCredentials: true }).pipe(
+      tap(response => {
+        this.storeToken(response.accessToken);
+      })
+    );
+  }
   
 }

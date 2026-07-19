@@ -7,6 +7,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { map, switchMap, tap } from 'rxjs';
 import { RecipeService } from '../../services/recipe.service';
 import { AuthService } from '../../services/auth.service';
+import { Recipe } from '../../models/recipe.interface';
+import { MatDialog } from '@angular/material/dialog';
+import { Popup } from '../popup/popup';
 import { PhotoService } from '../../services/photo.service';
 
 @Component({
@@ -27,6 +30,8 @@ export class RecipeDetailsComponent {
     private readonly recipeService: RecipeService,
     private readonly authService: AuthService,
     private readonly photoService: PhotoService
+    private readonly authService:AuthService,
+    private readonly dialog: MatDialog
   ) {
     this.recipe$ = this.route.params.pipe(
       map(params => `${params['id']}`),
@@ -110,6 +115,15 @@ export class RecipeDetailsComponent {
   goToEditRecipe(id: string): void {
     this.router.navigate(['edit-recipe', id]);
   }
+
+  openIngredientsPopup(recipe: any): void {
+    this.dialog.open(Popup, {
+      data: { recipe },
+      width: '500px',
+      maxHeight: '80vh'
+    });
+  }
+  
 
   backToRecipes(): void {
     this.router.navigate(['recipes']);

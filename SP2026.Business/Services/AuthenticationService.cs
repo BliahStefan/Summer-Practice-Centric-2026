@@ -101,17 +101,17 @@ namespace SP2026.Business.Services
         public async Task<AuthResponse?> RefreshAsync()
         {
             var refreshTokenValue = _httpContextAccessor.HttpContext?.Request.Cookies[RefreshTokenCookieName];
-            if(string.IsNullOrEmpty(refreshTokenValue))
-                throw new Exception("refresh token not found in Cookie");
+            if (string.IsNullOrEmpty(refreshTokenValue))
+                throw new UnauthorizedException("refresh token not found");
 
             var refreshTokenHash = GetHash(refreshTokenValue);
             var refreshToken = await _refreshTokenRepository.GetByHashAsync(refreshTokenHash);
             if (refreshToken == null || refreshToken.TokenExpiry < DateTime.UtcNow)
-                throw new Exception("invalid or expired refresh token");
+                throw new UnauthorizedException("invalid or expired refresh token");
 
             var user = await _userRepository.GetByIdAsync(refreshToken.UserId);
             if (user == null)
-                throw new Exception("user not found");
+                throw new UnauthorizedException("user not found");
 
             return await GenerateResponseAsync(user.Adapt<User>());
 

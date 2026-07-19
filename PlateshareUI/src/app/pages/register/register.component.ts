@@ -4,6 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { signal } from '@angular/core';
+import { PasswordValidation } from '../../shared/validators/validators';
 
 @Component({
   selector: 'app-register',
@@ -14,9 +15,9 @@ import { signal } from '@angular/core';
 export class RegisterComponent {
   // Reactive form with username and password fields, both required.
   protected readonly registerForm = new FormGroup({
-    username: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(3)] }),
+    username: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(3), Validators.maxLength(20), Validators.pattern(/^[a-zA-Z0-9_-]+$/)] }),
     email:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.email]}),
-    password: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(6)] })
+    password: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10), PasswordValidation] })
   });
 
   // Holds an error message to display when the API returns an error.
@@ -50,7 +51,7 @@ export class RegisterComponent {
     this.authService.register(username,email, password).subscribe({
       next: () => this.router.navigate(['/dashboard']),
       error: (err) => { 
-        this.errorMessage.set(err?.error?.error ?? "A apărut o eraore. Încearcă din nou");
+        this.errorMessage.set(err?.error?.error ?? "A apărut o eroare. Încearcă din nou");
       }
     });
   }
