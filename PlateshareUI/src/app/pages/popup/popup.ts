@@ -7,7 +7,7 @@ import { MatIcon } from "@angular/material/icon";
 
 @Component({
   selector: 'app-popup',
-  imports: [MatDialogTitle, MatDialogActions, MatAnchor, MatDialogContent, MatIcon],
+  imports: [MatDialogTitle, MatDialogContent, MatIcon],
   templateUrl: './popup.html',
   styleUrl: './popup.scss',
 })

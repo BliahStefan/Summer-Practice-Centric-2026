@@ -1,79 +1,194 @@
 <mat-card class="example-card">
-  <mat-card-header>
-    <div mat-card-avatar>
-      <mat-icon>restaurant_menu</mat-icon>
-    </div>
-    <mat-card-title>Recipe detail</mat-card-title>
-    <mat-card-subtitle>Selected recipe information</mat-card-subtitle>
-  </mat-card-header>
-
   <mat-card-content>
     @if (recipe$ | async; as recipe) {
       <div class="recipe-detail">
-        <div class="recipe-title-row">
-          <div>
-            <h2>{{ recipe.recipeName | uppercase }} </h2>
-            <br>
-          </div>
-        </div>
-
-        <div class="detail-grid">
-          <p>
-            <mat-icon>category</mat-icon>
-            <span>Category</span>
-            <strong>{{ recipe.category | uppercase }}</strong>
-          </p>
-          <p>
-            <mat-icon>dinner_dining</mat-icon>
-            <span>Servings</span>
-            <strong>{{ recipe.servings }}</strong>
-          </p>
-          <p>
-            <mat-icon>timer</mat-icon>
-            <span>PrepTime</span>
-            <strong>{{ recipe.prepTime }}</strong>
-          </p>
-          
-        </div>
-        <br>
-        <div class="detail-grid instructions">
-          <p>
-            <mat-icon>description</mat-icon>
-            <span>Instructions</span>
-            <strong>{{ recipe.instructions }}</strong>
-          </p>
-        </div>
-        
-        
-        <div class="actions">
-          <button mat-flat-button type="button" (click)="backToRecipes()">
+        <div class="recipe-detail__back-bar">
+          <button class="recipe-detail__back-btn" type="button" (click)="backToRecipes()">
             <mat-icon>arrow_back</mat-icon>
             <span>Back to Recipes</span>
           </button>
-
-          <button mat-flat-button type="button" (click)="openIngredientsPopup(recipe)">
-            <mat-icon>list</mat-icon>
-            <span>View Ingredients & Download PDF</span>
-          </button>
-
-          @if(this.currentUserId() !== undefined){
-          <button mat-flat-button type="button" (click)="addPhoto()">
-            <mat-icon>add_a_photo</mat-icon>
-            <span>Add photo</span>
-          </button>
-          }
-
-          @if(recipe.user.id === this.currentUserId() || isAdmin()) {
-          <button mat-flat-button type="button" (click)="goToEditRecipe(recipe.id)">
-            <mat-icon>edit</mat-icon>
-            <span>Edit</span>
-          </button>
-          }
         </div>
-      
+
+        <div class="recipe-detail__hero">
+          <img
+            class="recipe-detail__hero-img"
+            [src]="
+              recipe.photos?.length
+                ? 'https://localhost:7294/' + recipe.photos[0].imgPath
+                : 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80'
+            "
+            [alt]="recipe.recipeName"
+          />
+
+          <div class="recipe-detail__hero-overlay">
+            <div class="recipe-detail__hero-content">
+              <div class="recipe-detail__hero-badges">
+                <span class="recipe-detail__badge">{{ recipe.category | uppercase }}</span>
+                <span class="recipe-detail__badge">{{ recipe.difficulty | uppercase }}</span>
+              </div>
+
+              <h2 class="recipe-detail__hero-title">{{ recipe.recipeName | uppercase }}</h2>
+            </div>
+
+            <div class="recipe-detail__hero-actions">
+              @if (isPopupOpen) {
+                <div class="modal-backdrop" (click)="closePopup()">
+                  <div class="modal-content" (click)="$event.stopPropagation()">
+                    <!-- Modal Header with Close Button -->
+                    <div class="modal-header">
+                      <h3>Recipe Photo</h3>
+                      <button class="close-btn" (click)="closePopup()">&times;</button>
+                    </div>
+                    <div
+                      class="dropzone"
+                      [class.dragover]="isDragging"
+                      (dragover)="onDragOver($event)"
+                      (dragleave)="onDragLeave($event)"
+                      (drop)="onDrop($event)"
+                      (click)="fileInput.click()"
+                    >
+                      <div class="upload-icon-circle">
+                        <mat-icon>cloud_upload</mat-icon>
+                      </div>
+                      <p class="upload-main-text">
+                        <strong>Drag & drop a photo</strong> or
+                        <span class="browse-text">click to browse</span>
+                      </p>
+                      <p class="upload-hint-text">
+                        PNG, JPG, WEBP · Max 10MB · Recommended 1200×800px
+                      </p>
+
+                      <input
+                        #fileInput
+                        type="file"
+                        style="display: none"
+                        accept="image/*"
+                        (change)="onFileSelected($event)"
+                      />
+                    </div>
+                  </div>
+                </div>
+              }
+              <button class="recipe-detail__action-btn recipe-detail__action-btn--download"
+                  type="button" (click)="openIngredientsPopup(recipe)">
+                <mat-icon>list</mat-icon>
+                <span>View Ingredients & Download PDF</span>
+              </button>
+              @if (recipe.user.id === this.currentUserId() || isAdmin()) {
+                <button
+                  class="recipe-detail__action-btn recipe-detail__action-btn--edit"
+                  type="button"
+                  (click)="goToEditRecipe(recipe.id)"
+                >
+                  <mat-icon>edit</mat-icon>
+                  <span>Edit</span>
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="recipe-detail__body">
+          <div class="recipe-detail__meta">
+            <div class="recipe-detail__author">
+              <div class="recipe-detail__author-avatar">
+                {{ recipe.user?.username?.charAt(0) || 'U' }}
+              </div>
+              <div>
+                <div class="recipe-detail__author-name">
+                  {{ recipe.user?.username || 'Unknown author' }}
+                </div>
+                <div class="recipe-detail__author-label">Recipe author</div>
+              </div>
+            </div>
+
+            <div class="recipe-detail__meta-pills">
+              <div class="recipe-detail__meta-pill">
+                <mat-icon>timer</mat-icon>
+                <span class="recipe-detail__meta-pill-label">Prep:</span>
+                <span class="recipe-detail__meta-pill-value">{{ recipe.prepTime }} min</span>
+              </div>
+
+              <div class="recipe-detail__meta-pill">
+                <mat-icon>schedule</mat-icon>
+                <span class="recipe-detail__meta-pill-label">Cook:</span>
+                <span class="recipe-detail__meta-pill-value">{{ recipe.cookTime }} min</span>
+              </div>
+
+              <div class="recipe-detail__meta-pill">
+                <mat-icon>dinner_dining</mat-icon>
+                <span class="recipe-detail__meta-pill-label">Serves:</span>
+                <span class="recipe-detail__meta-pill-value">{{ recipe.servings }}</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="recipe-detail__description">
+            {{ recipe.instructions }}
+          </p>
+
+          <div class="recipe-detail__content-grid">
+            <div class="recipe-detail__steps">
+              <h3 class="recipe-detail__section-title">Instructions</h3>
+              <p class="recipe-detail__step-text">{{ recipe.instructions }}</p>
+            </div>
+
+            <div class="recipe-detail__sidebar">
+              <div class="recipe-detail__card">
+                <h3 class="recipe-detail__card-title">Ingredients</h3>
+                <ul class="recipe-detail__ingredients">
+                  @for (item of recipe.recipeIngredients ?? []; track item.ingredientId) {
+                    <li class="recipe-detail__ingredient">
+                      <span class="recipe-detail__ingredient-text">
+                        {{ item.name }} — {{ item.quantity }} {{ item.measurementUnit }}
+                      </span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="community-gallery">
+            <div class="gallery-header-row">
+              <div class="gallery-header-text">
+                <h2 class="gallery-title-compact">Community Photos</h2>
+                <p class="gallery-subtitle-compact">See how this recipe turned out for others!</p>
+              </div>
+
+              @if (currentUserId()) {
+                <button
+                  class="recipe-detail__action-btn recipe-detail__action-btn--upload"
+                  (click)="addPhoto()"
+                >
+                  <mat-icon>add_a_photo</mat-icon>
+                  <span>Upload your photo</span>
+                </button>
+              }
+            </div>
+            <div class="gallery-grid">
+              @for (photo of recipe.photos; track photo.id) {
+                <div class="gallery-item">
+                  <img
+                    [src]="'https://localhost:7294/' + photo.imgPath"
+                    alt="User creation"
+                    class="gallery-img"
+                  />
+                  <div class="gallery-user-info">
+                    <mat-icon>account_circle</mat-icon>
+                    <span>Made by {{ photo.user?.username || 'Anonymous Chef' }}</span>
+                  </div>
+                </div>
+              } @empty {
+                <div class="no-photos">
+                  <p>No community photos yet. Be the first to share yours!</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
       </div>
     } @else {
-      <!-- This appears while the HTTP request is still loading. -->
       <p class="empty-state">Loading recipe details...</p>
     }
   </mat-card-content>
