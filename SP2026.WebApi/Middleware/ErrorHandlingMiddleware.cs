@@ -1,4 +1,5 @@
 ﻿using SP2026.Business.Exceptions;
+using FluentValidation;
 
 namespace SP2026.WebApi.Middleware
 {
@@ -19,7 +20,7 @@ namespace SP2026.WebApi.Middleware
             {
                 await _next(context);
             }
-            catch(AppException ex)
+            catch (AppException ex)
             {
                 _logger.LogWarning(ex, "Handled application exception");
 
@@ -32,9 +33,21 @@ namespace SP2026.WebApi.Middleware
                 };
                 await context.Response.WriteAsJsonAsync(errorResponse);
             }
+            catch (ValidationException ex)
+            {
+                _logger.LogWarning(ex, "Validation failed.");
+
+                context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                context.Response.ContentType = "application/json";
+
+                var errors = ex.Errors.Select(e => e.ErrorMessage);
+                var errorResponse = new { error = string.Join(" ", errors) };
+
+                await context.Response.WriteAsJsonAsync(errorResponse);
+            }
             catch (Exception ex)
             {
-                
+
                 _logger.LogError(ex, "An unexpected error occurred in PlateShare.");
 
                 context.Response.StatusCode = 500;
