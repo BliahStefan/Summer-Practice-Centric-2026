@@ -47,6 +47,9 @@
         @if (username.errors?.['minlength'] && username.touched) {
           <p class="error">Username must be at least 3 characters.</p>
         }
+        @if (username.errors?.['maxLength'] && username.touched) {
+          <p class="error">Username must contain 20 maximum characters.</p>
+        }
       </div>
 
       <!-- Email field -->
@@ -66,7 +69,19 @@
           <p class="error">Password is required.</p>
         }
         @if (password.errors?.['minlength'] && password.touched) {
-          <p class="error">Password must be at least 6 characters.</p>
+          <p class="error">Password must be at least 10 characters.</p>
+        }
+        @if (password.errors?.['missingUppercase'] && password.touched) {
+          <p class="error">Password must contain at least one uppercase letter.</p>
+        }
+        @if (password.errors?.['missingLowercase'] && password.touched) {
+          <p class="error">Password must contain at least one lowercase letter.</p>
+        }
+        @if (password.errors?.['missingNumber'] && password.touched) {
+          <p class="error">Password must contain at least one number.</p>
+        }
+        @if (password.errors?.['missingSpecialChar'] && password.touched) {
+          <p class="error">Password must contain at least one special character.</p>
         }
       </div>
 
