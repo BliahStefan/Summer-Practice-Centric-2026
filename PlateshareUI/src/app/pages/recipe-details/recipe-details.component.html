@@ -69,6 +69,11 @@
                   </div>
                 </div>
               }
+              <button class="recipe-detail__action-btn recipe-detail__action-btn--download"
+                  type="button" (click)="openIngredientsPopup(recipe)">
+                <mat-icon>list</mat-icon>
+                <span>View Ingredients & Download PDF</span>
+              </button>
               @if (recipe.user.id === this.currentUserId() || isAdmin()) {
                 <button
                   class="recipe-detail__action-btn recipe-detail__action-btn--edit"

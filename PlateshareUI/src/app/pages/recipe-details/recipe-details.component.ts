@@ -29,8 +29,7 @@ export class RecipeDetailsComponent {
     private readonly router: Router,
     private readonly recipeService: RecipeService,
     private readonly authService: AuthService,
-    private readonly photoService: PhotoService
-    private readonly authService:AuthService,
+    private readonly photoService: PhotoService,
     private readonly dialog: MatDialog
   ) {
     this.recipe$ = this.route.params.pipe(

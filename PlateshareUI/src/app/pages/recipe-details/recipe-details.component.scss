@@ -76,6 +76,14 @@
     background: #5c2d18;
   }
 }
+.recipe-detail__action-btn--download {
+  background: #73391f;
+  color: #ffffff;
+
+  &:hover {
+    background: #5c2d18;
+  }
+}
 
 .recipe-detail__hero {
   position: relative;
