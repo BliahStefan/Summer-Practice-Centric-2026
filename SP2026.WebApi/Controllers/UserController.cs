@@ -19,7 +19,7 @@ namespace SP2026.WebApi.Controllers
        
         [HttpGet]
         [EnableQuery(MaxExpansionDepth = 2)]
-        public ActionResult<List<User>> GetAllAsync()
+        public ActionResult<List<User>> GetAll()
         {
             return Ok(_userService.GetUsersQueryable());
         }

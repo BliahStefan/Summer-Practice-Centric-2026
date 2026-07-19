@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DashboardChart } from './dashboard-chart';
+import { DashboardTimeChart } from './dashboard-time-chart';
 
-describe('DashboardChart', () => {
-  let component: DashboardChart;
-  let fixture: ComponentFixture<DashboardChart>;
+describe('DashboardTimeChart', () => {
+  let component: DashboardTimeChart;
+  let fixture: ComponentFixture<DashboardTimeChart>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DashboardChart],
+      imports: [DashboardTimeChart],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DashboardChart);
+    fixture = TestBed.createComponent(DashboardTimeChart);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

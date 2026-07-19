@@ -9,12 +9,12 @@ interface ChartData {
 }
 
 @Component({
-  selector: 'app-dashboard-chart',
+  selector: 'app-dashboard-time-chart',
   imports: [],
-  templateUrl: './dashboard-chart.html',
-  styleUrl: './dashboard-chart.scss',
+  templateUrl: './dashboard-time-chart.html',
+  styleUrl: './dashboard-time-chart.scss',
 })
-export class DashboardChart {
+export class DashboardTimeChart {
   //recipe stuff
   protected recipeDatesObservable: Observable<{ CreatedAt: string }[]>;
   protected recipeDatesSubscription?: Subscription;
@@ -54,7 +54,7 @@ export class DashboardChart {
       this.chart.destroy();
     }
 
-    this.chart = new Chart('canvas', {
+    this.chart = new Chart('timeCanvas', {
       type: 'bar',
       data: {
         labels: chartData.dates,

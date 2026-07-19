@@ -28,6 +28,10 @@ export class RecipeService {
     return this.http.get<{Id:string}[]>(`${this.apiUrl}?$select=id&top=100`);
   }
 
+  getRecipeCategories(){
+    return this.http.get<{Category:string}[]>(`${this.apiUrl}?$select=Category`);
+  }
+
   getRecipeDates(days:number){
     const daysAgo = new Date();
     daysAgo.setDate(daysAgo.getDate() - days);

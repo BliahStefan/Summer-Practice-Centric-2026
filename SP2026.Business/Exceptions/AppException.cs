@@ -49,4 +49,12 @@ namespace SP2026.Business.Exceptions
         }
     }
 
+    public class ElementAlreadyExists : AppException
+    {
+        public ElementAlreadyExists(string message) : base(message, StatusCodes.Status400BadRequest)
+        {
+
+        }
+    }
+
 }

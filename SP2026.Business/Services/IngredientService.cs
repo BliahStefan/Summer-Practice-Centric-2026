@@ -22,16 +22,15 @@ namespace SP2026.Business.Services
 
         public async Task<Ingredient> AddIngredientAsync(string ingredientName)
         {
+            var exists = _ingredientRepository.GetByNameAsync(ingredientName);
+            if (exists != null) throw new ElementAlreadyExists("Ingredient with this name already exists");
+
             var ingredientEntity = new IngredientEntity { Name = ingredientName };
             ingredientEntity = await _ingredientRepository.UpdateAsync(ingredientEntity);
             if (ingredientEntity == null) throw new DBUpdateException("Could not save ingredient");
             return ingredientEntity.Adapt<Ingredient>();
         }
 
-        public async Task<bool> DeleteIngredientAsync(Guid ingredientId)
-        {
-            return await _ingredientRepository.DeleteAsync(ingredientId);
-        }
 
         public async Task<List<Ingredient>> GetIngredientsAsync()
         {

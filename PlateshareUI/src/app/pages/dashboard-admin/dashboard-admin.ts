@@ -2,34 +2,42 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { MatIconModule } from '@angular/material/icon';
 import { RecipeService } from '../../services/recipe.service';
-import { Observable, Subscription } from 'rxjs';
-import { DashboardChart } from "../dashboard-chart/dashboard-chart";
+import { DashboardTimeChart } from "../dashboard-time-chart/dashboard-time-chart";
+import { MatCardModule } from '@angular/material/card';
+import { PhotoService } from '../../services/photo.service';
+import { UserService } from '../../services/user.service';
+import { AsyncPipe } from '@angular/common';
+import { DashboardCategoryChart } from "../dashboard-category-chart/dashboard-category-chart";
 
 
 
 @Component({
   selector: 'app-dashboard-admin',
-  imports: [MatIconModule, DashboardChart],
+  imports: [MatIconModule, DashboardTimeChart, MatCardModule, AsyncPipe, DashboardCategoryChart],
   templateUrl: './dashboard-admin.html',
   styleUrl: './dashboard-admin.scss',
 })
 
-export class DashboardAdmin {
+export class DashboardAdmin{
 
-  //recipe stuff
-  protected recipeDatesObservable?:Observable<{CreatedAt:string}[]>;
-  protected recipeDatesSubscription?:Subscription;
-  protected noRecipes?:number; 
+  //observables
+  protected recipes$;
+  protected users$
+  protected photos$;
 
   confirmedDays:number = 10;
   chartDays:number = 0
 
-  chart: any = [];
 
   constructor(
     protected readonly authService:AuthService,
-    protected readonly recipeService:RecipeService
+    protected readonly recipeService:RecipeService,
+    protected readonly photoService:PhotoService,
+    protected readonly userService:UserService
   ) {
+    this.recipes$ = this.recipeService.getRecipeIds();
+    this.users$ = this.userService.getUserIds();
+    this.photos$ = this.photoService.getPhotoIds();
   }
 
   updateDays(event:Event){
