@@ -20,6 +20,10 @@ export class App {
     this.authService = authService;
   }
 
+  goToDashboard(){
+    this.router.navigate(['/dashboard']);
+  }
+
   toggleDropdown(){
     this.isOpen = !this.isOpen;
   }

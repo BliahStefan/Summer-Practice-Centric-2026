@@ -6,7 +6,7 @@ import { RecipeFormComponent } from './pages/recipe-form/recipe-form.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { authGuard } from './guards/auth.guard';
-import { Dashboard } from './pages/dashboard/dashboard';
+import { Dashboard } from './pages/dashboard-main/dashboard';
 import { ContactUs } from './pages/contact-us/contact-us';
 import { AboutUs } from './pages/about-us/about-us';
 import { EditRecipe } from './pages/edit-recipe/edit-recipe';

@@ -1,19 +1,17 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../../../../services/auth.service';
 import { MatIconModule } from '@angular/material/icon';
-import { RecipeService } from '../../services/recipe.service';
-import { DashboardTimeChart } from "../dashboard-time-chart/dashboard-time-chart";
+import { RecipeService } from '../../../../services/recipe.service';
 import { MatCardModule } from '@angular/material/card';
-import { PhotoService } from '../../services/photo.service';
-import { UserService } from '../../services/user.service';
+import { PhotoService } from '../../../../services/photo.service';
+import { UserService } from '../../../../services/user.service';
 import { AsyncPipe } from '@angular/common';
-import { DashboardCategoryChart } from "../dashboard-category-chart/dashboard-category-chart";
-
-
+import { DashboardCategoryChart } from '../dashboard-category-chart/dashboard-category-chart';
+import { DashboardTimeChart } from '../dashboard-time-chart/dashboard-time-chart';
 
 @Component({
   selector: 'app-dashboard-admin',
-  imports: [MatIconModule, DashboardTimeChart, MatCardModule, AsyncPipe, DashboardCategoryChart],
+  imports: [MatIconModule, MatCardModule, AsyncPipe,DashboardTimeChart,DashboardCategoryChart],
   templateUrl: './dashboard-admin.html',
   styleUrl: './dashboard-admin.scss',
 })

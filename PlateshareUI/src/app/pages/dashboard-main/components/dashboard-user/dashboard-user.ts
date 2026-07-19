@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../../../../services/auth.service';
 import { MatCardModule } from '@angular/material/card';
 import { Router } from '@angular/router';
-import { RecipeService } from '../../services/recipe.service';
+import { RecipeService } from '../../../../services/recipe.service';
 import { Observable, Subscription } from 'rxjs';
 import { Carousel } from '../carousel/carousel';
 

@@ -1,5 +1,5 @@
 import { Component, effect, input } from '@angular/core';
-import { RecipeService } from '../../services/recipe.service';
+import { RecipeService } from '../../../../services/recipe.service';
 import { Observable, Subscription } from 'rxjs';
 import { Chart } from 'chart.js/auto';
 

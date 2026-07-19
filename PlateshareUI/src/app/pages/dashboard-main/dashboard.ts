@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { DashboardAdmin } from '../dashboard-admin/dashboard-admin';
-import { DashboardUser } from '../dashboard-user/dashboard-user';
+import { DashboardUser } from './components/dashboard-user/dashboard-user';
+import { DashboardAdmin } from './components/dashboard-admin/dashboard-admin';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
