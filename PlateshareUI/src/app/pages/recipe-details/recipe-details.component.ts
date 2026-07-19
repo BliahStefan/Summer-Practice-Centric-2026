@@ -8,6 +8,8 @@ import { map, switchMap } from 'rxjs';
 import { RecipeService } from '../../services/recipe.service';
 import { AuthService } from '../../services/auth.service';
 import { Recipe } from '../../models/recipe.interface';
+import { MatDialog } from '@angular/material/dialog';
+import { Popup } from '../popup/popup';
 
 @Component({
   selector: 'app-car-details',
@@ -23,7 +25,8 @@ export class RecipeDetailsComponent {
     private readonly route: ActivatedRoute,
     private readonly router: Router,
     private readonly recipeService: RecipeService,
-    private readonly authService:AuthService
+    private readonly authService:AuthService,
+    private readonly dialog: MatDialog
   ) {
     // Read the id from the /cars/:id route, then request that car from CarsService.
     this.recipe$ = this.route.params.pipe(
@@ -52,6 +55,14 @@ export class RecipeDetailsComponent {
 
   backToRecipes() : void{
     this.router.navigate(['recipes'])
+  }
+
+  openIngredientsPopup(recipe: any): void {
+    this.dialog.open(Popup, {
+      data: { recipe },
+      width: '500px',
+      maxHeight: '80vh'
+    });
   }
   
 }

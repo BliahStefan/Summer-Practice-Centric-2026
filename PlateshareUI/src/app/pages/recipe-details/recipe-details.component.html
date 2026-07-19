@@ -51,6 +51,11 @@
             <span>Back to Recipes</span>
           </button>
 
+          <button mat-flat-button type="button" (click)="openIngredientsPopup(recipe)">
+            <mat-icon>list</mat-icon>
+            <span>View Ingredients & Download PDF</span>
+          </button>
+
           @if(this.currentUserId() !== undefined){
           <button mat-flat-button type="button" (click)="addPhoto()">
             <mat-icon>add_a_photo</mat-icon>
