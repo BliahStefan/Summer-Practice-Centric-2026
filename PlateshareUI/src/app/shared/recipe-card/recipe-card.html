@@ -1,7 +1,7 @@
 <mat-card class="recipe-card">
   <div class="recipe-card__img-wrap">
-    <img *ngIf="recipe?.imageUrl" [src]="`${apiUrl}/${recipe?.imageUrl}`" alt="Recipe" class="recipe-card__img" />
-    <div *ngIf="!recipe?.imageUrl" class="recipe-card__img-placeholder">
+    <img *ngIf="imageSrc" [src]="imageSrc" alt="Recipe" class="recipe-card__img" />
+    <div *ngIf="!imageSrc" class="recipe-card__img-placeholder">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
         <circle cx="12" cy="13" r="4"/>

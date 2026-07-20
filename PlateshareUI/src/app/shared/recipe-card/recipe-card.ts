@@ -28,4 +28,15 @@ export class RecipeCard {
   get totalTime(): number {
     return (+(this.recipe?.prepTime ?? 0)) + (+(this.recipe?.cookTime ?? 0));
   }
+
+  get imageSrc(): string | null {
+    const url = this.recipe?.imageUrl;
+    if (!url) {
+      return null;
+    }
+    if (url.startsWith('blob:') || url.startsWith('data:') || url.startsWith('http')) {
+      return url;
+    }
+    return `${this.apiUrl}/${url}`;
+  }
 }

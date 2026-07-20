@@ -1,5 +1,4 @@
 <div class="ing-search">
-  <!-- Search row: input pill + quantity + add button -->
   <div class="ing-search__row">
     <div class="ing-search__input-wrap">
       <svg
@@ -24,24 +23,29 @@
 
     <input
       class="ing-search__qty"
-      type="text"
-      placeholder="Qty (e.g. 200g)"
+      type="number"
+      min="1"
+      placeholder="Qty (e.g. 200)"
       [ngModel]="quantity()"
       (ngModelChange)="quantity.set($event)"
     />
 
     <select
-      id="category"
+      id="unit"
       class="ing-search__qty"
       [ngModel]="unit()"
       (ngModelChange)="unit.set($event)"
     >
-      <option [value]="0" disabled>Select measuring unit</option>
-      <option *ngFor="let c of unitOptions; let i = index" [value]="i">
+      <option [ngValue]="-1" disabled>Select measuring unit</option>
+      <option *ngFor="let c of unitOptions; let i = index" [ngValue]="i">
         {{ c }}
       </option>
     </select>
   </div>
+
+  <p class="ing-search__error" *ngIf="selectionError()">
+    {{ selectionError() }}
+  </p>
 
   <!-- Results dropdown -->
   <div class="ing-search__results" *ngIf="searched && searchResults.length > 0">

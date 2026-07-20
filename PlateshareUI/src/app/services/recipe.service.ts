@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Subject, tap } from 'rxjs';
+import { map, Observable, Subject, tap } from 'rxjs';
 import { Recipe } from '../models/recipe.interface';
 import { environment } from '../../environments/environment.development';
 import { RecipeListItem } from '../models/recipe.list.item.interface';
-
+import { PagedResult } from '../models/pagedResult.interface';
 @Injectable({
   providedIn: 'root'
 })
@@ -43,4 +43,9 @@ export class RecipeService {
       tap(() => this.RecipesChanged.next())
     );
   }
+
+ getRecipesSlice(skip: number, top: number): Observable<PagedResult<RecipeListItem>> {
+  const url = `${this.apiUrl}/paged?skip=${skip}&top=${top}`;
+  return this.http.get<PagedResult<RecipeListItem>>(url);
+}
 }
