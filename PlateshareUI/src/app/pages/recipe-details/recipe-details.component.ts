@@ -11,6 +11,7 @@ import { Recipe } from '../../models/recipe.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { Popup } from '../popup/popup';
 import { PhotoService } from '../../services/photo.service';
+import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
 
 @Component({
   selector: 'app-recipe-details',
@@ -23,6 +24,8 @@ export class RecipeDetailsComponent {
   protected isPopupOpen = false;
   protected isDragging = false; 
   private currentRecipeId: string = '';
+  protected servings:number = 0;
+  protected ingredients?:RecipeIngredient[];
 
   constructor(
     private readonly route: ActivatedRoute,
@@ -38,6 +41,8 @@ export class RecipeDetailsComponent {
       tap(recipe => {
         if (recipe) {
           this.currentRecipeId = recipe.id;
+          this.servings = recipe.servings;
+          this.ingredients = recipe.recipeIngredients;
         }
       })
     );
@@ -126,5 +131,16 @@ export class RecipeDetailsComponent {
 
   backToRecipes(): void {
     this.router.navigate(['recipes']);
+  }
+
+  //scale servings part
+
+  lessServings(){
+    if(this.servings > 1)
+      this.servings--;
+  }
+
+  moreServings(){
+    this.servings++;
   }
 }

@@ -118,7 +118,11 @@
               <div class="recipe-detail__meta-pill">
                 <mat-icon>dinner_dining</mat-icon>
                 <span class="recipe-detail__meta-pill-label">Serves:</span>
-                <span class="recipe-detail__meta-pill-value">{{ recipe.servings }}</span>
+                <div class="recipe-detail__servings">
+                  <button (click)="lessServings()" >-</button>
+                  <span class="recipe-detail__meta-pill-value">{{ servings }}</span>
+                  <button (click)="moreServings()">+</button>
+                </div>
               </div>
             </div>
           </div>
@@ -139,8 +143,9 @@
                 <ul class="recipe-detail__ingredients">
                   @for (item of recipe.recipeIngredients ?? []; track item.ingredientId) {
                     <li class="recipe-detail__ingredient">
+                      @let scaledQuantity = (item.quantity*servings)/recipe.servings;
                       <span class="recipe-detail__ingredient-text">
-                        {{ item.name }} — {{ item.quantity }} {{ item.measurementUnit }}
+                        {{ item.name }} — {{ scaledQuantity | number:'1.1-1' }} {{ item.measurementUnit }}
                       </span>
                     </li>
                   }

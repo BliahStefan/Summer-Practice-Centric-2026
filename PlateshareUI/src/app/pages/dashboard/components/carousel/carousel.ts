@@ -16,6 +16,7 @@ export class Carousel implements AfterViewInit, OnDestroy {
   protected readonly recipes$;
   private recipesSubscription?: Subscription;
   protected readonly apiUrl = environment.apiUrl;
+  protected noRecipes?:Number = 3;
 
   @ViewChild('swiperRef') swiperRef!: ElementRef;
 
@@ -29,6 +30,7 @@ export class Carousel implements AfterViewInit, OnDestroy {
   ngAfterViewInit() {
     this.recipesSubscription = this.recipes$.subscribe((recipes) => {
       if (recipes && recipes.length > 0) {
+        this.noRecipes = recipes.length;
         setTimeout(() => {
           this.initSwiper();
         }, 50);
@@ -41,7 +43,7 @@ export class Carousel implements AfterViewInit, OnDestroy {
     if (!swiperEl) return;
 
     const swiperParams = {
-      slidesPerView: 3,
+      slidesPerView: 5,
       slidesPerGroup: 1,
       freeMode: true,
       speed: 10000,

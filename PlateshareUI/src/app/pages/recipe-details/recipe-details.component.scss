@@ -546,3 +546,16 @@
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   }
 }
+
+.recipe-detail__servings{
+  display: flex;
+  gap:0.5rem;
+}
+
+.recipe-detail__servings button{
+  color:var(--background);
+  font-size: medium;
+  font-weight: 500;
+  background-color: var(--primary);
+  border-radius: 6px;
+}
