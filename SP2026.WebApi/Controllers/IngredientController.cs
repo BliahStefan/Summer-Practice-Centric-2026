@@ -2,6 +2,7 @@
 using SP2026.Business.Models.Recipe;
 using SP2026.Business.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.OData.Query;
 
 
 namespace SP2026.WebApi.Controllers
@@ -19,6 +20,7 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpGet]
+        [EnableQuery]
         public async Task<ActionResult<List<Ingredient>>> GetAllIngredientsAsync()
         {
             var ingredients =  await _ingredientService.GetIngredientsAsync();
