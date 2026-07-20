@@ -21,10 +21,25 @@ namespace SP2026.WebApi.Controllers
         [HttpGet]
         [EnableQuery(MaxExpansionDepth = 2)]
         [AllowAnonymous]
-        public ActionResult<List<RecipeListDTO>> GetAll()
+        public IQueryable<RecipeListDTO> GetAll()
         {
-            var recipes = _recipeService.GetAllRecipesQueryable();
-            return Ok(recipes);
+            return _recipeService.GetAllRecipesQueryable();
+        }
+
+
+        [HttpGet("paged")]
+        [AllowAnonymous]
+        public async Task<ActionResult> GetPagedAsync([FromQuery] int skip = 0, [FromQuery] int top = 6)
+        {
+            var items = _recipeService.GetAllRecipesQueryable()
+                .OrderByDescending(r => r.CreatedAt)
+                .Skip(skip)
+                .Take(top)
+                .ToList();
+
+            var total = _recipeService.GetAllRecipesQueryable().Count();
+
+            return Ok(new { items, total });
         }
 
         [HttpGet("{id}")]

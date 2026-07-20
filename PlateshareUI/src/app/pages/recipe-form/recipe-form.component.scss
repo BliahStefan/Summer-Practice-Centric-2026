@@ -556,3 +556,71 @@
 
   &:hover { background: var(--muted); }
 }
+
+
+
+.add-edit__cropper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  image-cropper {
+    max-height: 400px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--muted);
+  }
+}
+
+.add-edit__cropper-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.add-edit__tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background 0.2s, border-color 0.2s;
+
+  svg { width: 16px; height: 16px; }
+
+  &:hover {
+    background: var(--muted);
+    border-color: var(--primary);
+  }
+}
+
+.add-edit__cropper-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.add-edit__cropper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+
+  image-cropper {
+    width: 100%;
+    max-height: none;     
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--muted);
+    padding: 0;           
+  }
+}
