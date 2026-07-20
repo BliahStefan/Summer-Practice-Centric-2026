@@ -98,28 +98,38 @@
       </div>
     </div>
 
-    <!-- Recipes grid -->
-    @if (recipes$ | async; as recipes) {
-      <span class="recipe-list__count">{{ recipes.length }} recipes found</span>
-      <div class="recipe-list__grid">
-        @for (recipe of recipes; track recipe.id) {
-          <a [routerLink]="['/recipes', recipe.id]" class="recipe-link">
-            <app-recipe-card [recipe]="{
-              recipeName: recipe.recipeName,
-              instructions: recipe.instructions,
-              category: recipe.category,
-              difficulty: recipe.difficulty,
-              prepTime: +recipe.prepTime,
-              cookTime: +recipe.cookTime,
-              servings: +recipe.servings,
-              imageUrl: recipe.photoUrl
-            }"></app-recipe-card>
-          </a>
-        }
-      </div>
+    <!-- Count / loading -->
+    @if (loading()) {
+      <span class="recipe-list__count">Loading recipes...</span>
     } @else {
-      <p class="recipe-list__count">Loading recipes...</p>
+      <span class="recipe-list__count">{{ totalRecipes() }} recipes found</span>
     }
+
+    <!-- Recipes grid -->
+    <div class="recipe-list__grid">
+      @for (recipe of recipes(); track recipe.id) {
+        <a [routerLink]="['/recipes', recipe.id]" class="recipe-link">
+          <app-recipe-card [recipe]="{
+            recipeName: recipe.recipeName,
+            instructions: recipe.instructions,
+            category: recipe.category,
+            difficulty: recipe.difficulty,
+            prepTime: +recipe.prepTime,
+            cookTime: +recipe.cookTime,
+            servings: +recipe.servings,
+            imageUrl: recipe.photoUrl
+          }"></app-recipe-card>
+        </a>
+      }
+    </div>
+
+    <mat-paginator
+      [length]="totalRecipes()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="pageSizeOptions"
+      (page)="onPageChange($event)"
+      aria-label="Select page of recipes">
+    </mat-paginator>
 
   </div>
 </div>
