@@ -83,6 +83,14 @@
                   <mat-icon>edit</mat-icon>
                   <span>Edit</span>
                 </button>
+                <button
+                  class="recipe-detail__action-btn recipe-detail__action-btn--edit"
+                  type="button"
+                  (click)="deleteRecipe(recipe.id)"
+                >
+                  <mat-icon>delete</mat-icon>
+                  <span>Delete</span>
+                </button>
               }
             </div>
           </div>
@@ -174,6 +182,14 @@
             <div class="gallery-grid">
               @for (photo of recipe.photos; track photo.id) {
                 <div class="gallery-item">
+                  @if(isAdmin() || photo.user.id === currentUserId()){
+                    <button class="photo-delete-btn"
+                            (click)="deletePhoto(photo.id)">
+                      <mat-icon>
+                        delete
+                      </mat-icon>
+                    </button>
+                  }
                   <img
                     [src]="'https://localhost:7294/' + photo.imgPath"
                     alt="User creation"

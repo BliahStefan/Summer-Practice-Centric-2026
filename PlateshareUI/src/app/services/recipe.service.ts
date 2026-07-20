@@ -56,7 +56,7 @@ export class RecipeService {
   }
 
   deleteRecipe(id: string) {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
+    return this.http.delete<boolean>(`${this.apiUrl}/delete/${id}`).pipe(
       tap(() => this.RecipesChanged.next())
     );
   }

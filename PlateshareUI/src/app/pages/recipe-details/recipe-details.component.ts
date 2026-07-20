@@ -12,7 +12,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { Popup } from '../popup/popup';
 import { PhotoService } from '../../services/photo.service';
 import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
-//delete photos
+
+
 @Component({
   selector: 'app-recipe-details',
   imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule],
@@ -116,8 +117,35 @@ export class RecipeDetailsComponent {
     });
   }
 
+
+  deletePhoto(photoId:string){
+    this.photoService.deletePhoto(photoId).subscribe({
+      next: (isDeleted) =>{
+        this.reloadPage();
+      },
+      error: (err) => {
+        console.error('Delete failed',err);
+      }
+    });
+  }
+
   goToEditRecipe(id: string): void {
     this.router.navigate(['edit-recipe', id]);
+  }
+
+  deleteRecipe(recipeId:string){
+    this.recipeService.deleteRecipe(recipeId).subscribe({
+      next: (isDeleted) =>{
+        this.router.navigate(['recipes']);
+      },
+      error: (err) => {
+        console.error('Delete failed',err);
+      }
+    });
+  }
+
+  reloadPage() {
+    window.location.reload();
   }
 
   openIngredientsPopup(recipe: any): void {
