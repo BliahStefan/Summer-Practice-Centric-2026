@@ -2,11 +2,14 @@
 using SP2026.Business.Models.Files;
 using SP2026.Business.Services.Interfaces;
 using FluentValidation;
+using Microsoft.AspNetCore.OData.Query;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SP2026.WebApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class FileController : Controller
     {
         private readonly IFilesService _filesService;
@@ -14,6 +17,7 @@ namespace SP2026.WebApi.Controllers
         {
             _filesService = filesService;
         }
+
         [HttpPost("upload")]
         public async Task<ActionResult<RecipePhoto>> UploadAsync([FromForm] PhotoUploadRequest request)
         {
@@ -27,13 +31,10 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<RecipePhoto>>> GetAllPhotosAsync()
+        [EnableQuery]
+        public ActionResult<List<RecipePhoto>> GetAllPhotosQueryable()
         {
-            var photos = await _filesService.GetAllPhotosAsync();
-            if(photos == null)
-            {
-                return BadRequest("Photo fetching failed");
-            }
+            var photos = _filesService.GetPhotosQueryable();
             return Ok(photos);
         }
 

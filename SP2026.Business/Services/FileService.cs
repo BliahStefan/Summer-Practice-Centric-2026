@@ -7,6 +7,7 @@ using Mapster;
 using SP2026.Infrastructure.Entities;
 using System.Data.Common;
 using FluentValidation;
+using SP2026.Business.Exceptions;
 
 namespace SP2026.Business.Services
 {
@@ -36,11 +37,9 @@ namespace SP2026.Business.Services
             Directory.CreateDirectory(Path.Join(_uploadsBasePath,"uploads"));
         }
 
-        public async Task<List<RecipePhoto>> GetAllPhotosAsync()
+        public IQueryable<RecipePhoto> GetPhotosQueryable()
         {
-            var photoEntities = await _photoRepository.GetAllAsync();
-            if (photoEntities == null) throw new Exception("Could not fetch photos");
-            return photoEntities.Adapt<List<RecipePhoto>>();
+           return _photoRepository.GetAllQueryable().ProjectToType<RecipePhoto>();
         }
 
         public FileDownloadResult? GetFile(string filePath)
@@ -61,7 +60,7 @@ namespace SP2026.Business.Services
             var userId =  _userInfoService.GetCurrentUserId();
             var recipeEntity = await _recipeRepository.GetByIdAsync(uploadRequest.RecipeId);
 
-            if (recipeEntity is null) throw new Exception($"Recipe with id {uploadRequest.RecipeId} does not exist");
+            if (recipeEntity is null) throw new ElementNotFoundException($"Recipe with id {uploadRequest.RecipeId} does not exist");
 
             var file = uploadRequest.Photo;
 
@@ -83,10 +82,10 @@ namespace SP2026.Business.Services
             };
             recipeEntity.Photos.Add(photoEntity);
             recipeEntity = await _recipeRepository.UpdateAsync(recipeEntity);
-            if (recipeEntity == null) throw new Exception("Could not update recipe photo");
+            if (recipeEntity == null) throw new DBUpdateException("Could not update recipe photo");
 
             photoEntity = recipeEntity.Photos.FirstOrDefault(pe => pe.ImgPath == imgPath);
-            if (photoEntity is null) throw new Exception("Error saving photo");
+            if (photoEntity is null) throw new DBUpdateException("Error saving photo");
 
             return photoEntity.Adapt<RecipePhoto>();
         }
@@ -96,12 +95,12 @@ namespace SP2026.Business.Services
         {
             var recipePhotoEntity = await _photoRepository.GetByIdAsync(photoId);
 
-            if(recipePhotoEntity == null) throw new Exception($"Could not find photo with id {photoId}");
+            if(recipePhotoEntity == null) throw new ElementNotFoundException($"Could not find photo with id {photoId}");
 
             var photoPath = Path.Join(_uploadsBasePath,recipePhotoEntity.ImgPath);
 
             var userId = _userInfoService.GetCurrentUserId();
-            if (recipePhotoEntity.UserId != userId && !_userInfoService.IsAdmin()) throw new Exception("Can not delete photos you don't own");
+            if (recipePhotoEntity.UserId != userId && !_userInfoService.IsAdmin()) throw new DBUpdateException("Can not delete photos you don't own");
 
             await _photoRepository.DeleteAsync(photoId);
 
@@ -109,6 +108,6 @@ namespace SP2026.Business.Services
             File.Delete(photoPath);
         }
 
-       
+        
     }
 }

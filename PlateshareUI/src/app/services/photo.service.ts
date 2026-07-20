@@ -28,6 +28,10 @@ export class PhotoService {
     return this.http.get<RecipePhoto[]>(this.apiUrl);
   }
 
+  getPhotoIds():Observable<{Id:string}[]>{
+    return this.http.get<{Id:string}[]>(`${this.apiUrl}?$select=Id`);
+  }
+
 
   isValidImage(file: File, maxMb = 10): boolean {
     const isImage = file.type.startsWith('image/');

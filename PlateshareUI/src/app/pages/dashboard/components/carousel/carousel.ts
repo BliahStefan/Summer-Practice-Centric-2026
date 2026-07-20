@@ -1,9 +1,9 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ViewChild, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
-import { RecipeService } from '../../services/recipe.service';
+import { RecipeService } from '../../../../services/recipe.service';
 import { AsyncPipe } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../../../environments/environment.development';
 
 @Component({
   selector: 'app-carousel',
@@ -15,7 +15,6 @@ import { environment } from '../../../environments/environment.development';
 export class Carousel implements AfterViewInit, OnDestroy {
   protected readonly recipes$;
   private recipesSubscription?: Subscription;
-  protected readonly noRecipes = 5;
   protected readonly apiUrl = environment.apiUrl;
 
   @ViewChild('swiperRef') swiperRef!: ElementRef;
@@ -30,7 +29,6 @@ export class Carousel implements AfterViewInit, OnDestroy {
   ngAfterViewInit() {
     this.recipesSubscription = this.recipes$.subscribe((recipes) => {
       if (recipes && recipes.length > 0) {
-        
         setTimeout(() => {
           this.initSwiper();
         }, 50);
@@ -43,7 +41,7 @@ export class Carousel implements AfterViewInit, OnDestroy {
     if (!swiperEl) return;
 
     const swiperParams = {
-      slidesPerView: 5,
+      slidesPerView: 3,
       slidesPerGroup: 1,
       freeMode: true,
       speed: 10000,

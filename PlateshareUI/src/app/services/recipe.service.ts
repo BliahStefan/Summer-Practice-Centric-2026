@@ -24,6 +24,23 @@ export class RecipeService {
     return this.http.get<PhotoCardInterface[]>(`${this.apiUrl}?$select=id,recipeName,photoUrl&$top=10&$orderBy=createdAt desc`);
   }
 
+  getRecipeIds(){
+    return this.http.get<{Id:string}[]>(`${this.apiUrl}?$select=id&top=100`);
+  }
+
+  getRecipeCategories(){
+    return this.http.get<{Category:string}[]>(`${this.apiUrl}?$select=Category`);
+  }
+
+  getRecipeDates(days:number){
+    const daysAgo = new Date();
+    daysAgo.setDate(daysAgo.getDate() - days);
+
+    const isoString = daysAgo.toISOString();
+
+    return this.http.get<{CreatedAt:string}[]>(`${this.apiUrl}?$select=CreatedAt&$filter=CreatedAt ge ${isoString}&$orderBy=CreatedAt asc`);
+  }
+
   getRecipeById(id: string) {
     return this.http.get<Recipe>(`${this.apiUrl}/${id}`);
   }
