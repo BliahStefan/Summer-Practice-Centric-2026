@@ -1,7 +1,9 @@
-<h1>Welcome, {{ authService.user()?.username }} 👋</h1>
-<p class="sub-title">What shall we cook today?</p>
- 
+<div class="welcome">
+  <h1>Welcome, {{ authService.user()?.username }} 👋</h1>
+  <p class="sub-title">What shall we cook today?</p>
+</div>
 
+ 
 <div class="cards">
   <mat-card class="card" (click)="goToRecipes()">
     <mat-card-content>

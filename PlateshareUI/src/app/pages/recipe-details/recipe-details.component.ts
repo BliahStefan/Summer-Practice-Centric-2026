@@ -12,7 +12,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Popup } from '../popup/popup';
 import { PhotoService } from '../../services/photo.service';
 import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
-
+//delete photos
 @Component({
   selector: 'app-recipe-details',
   imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule],

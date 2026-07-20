@@ -2,7 +2,7 @@
   <swiper-container #swiperRef init="false">
     @for (recipe of recipes; track recipe.Id) {
       <swiper-slide>
-        <figure (click)="goToRecipe(recipe.Id)">
+          <mat-card class="card">
           @if (recipe.PhotoUrl !== null ) {
             <img
               mat-card-image
@@ -16,8 +16,9 @@
               alt="Photo of {{ recipe.RecipeName }}"
             />
           }
-          <figcaption>{{ recipe.RecipeName }}</figcaption>
-        </figure>
+          
+        <mat-card-content>{{ recipe.RecipeName }}</mat-card-content>
+        </mat-card>
       </swiper-slide>
     }
   </swiper-container>

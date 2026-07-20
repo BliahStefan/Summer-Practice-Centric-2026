@@ -4,10 +4,11 @@ import { AsyncPipe } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { environment } from '../../../../../environments/environment.development';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-carousel',
-  imports: [AsyncPipe],
+  imports: [AsyncPipe,MatCardModule],
   templateUrl: './carousel.html',
   styleUrl: './carousel.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
