@@ -40,7 +40,7 @@ export class DashboardTimeChart {
     this.recipeDatesSubscription = this.recipeDatesObservable.subscribe((receivedDates) => {
       if (receivedDates && receivedDates.length) {
         this.noRecipes = receivedDates.length;
-
+        console.log(receivedDates);
         const mappedDates: string[] = receivedDates.map((el) => el.CreatedAt.split('T')[0]);
 
         let chartData = this.interpolateDates(mappedDates);
@@ -99,7 +99,7 @@ export class DashboardTimeChart {
 
     let now = new Date();
 
-    for (let i = this.days(); i > 0; i--) {
+    for (let i = this.days(); i >= 0; i--) {
       let pasteDate = new Date(now);
       pasteDate.setDate(pasteDate.getDate() - i);
 
