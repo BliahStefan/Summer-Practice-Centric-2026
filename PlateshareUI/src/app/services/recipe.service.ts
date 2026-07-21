@@ -4,6 +4,7 @@ import { map, Observable, Subject, tap } from 'rxjs';
 import { Recipe } from '../models/recipe.interface';
 import { environment } from '../../environments/environment.development';
 import { RecipeListItem } from '../models/recipe.list.item.interface';
+import { EditRecipeRequest } from '../models/edit-recipe-request.interface';
 import { PagedResult } from '../models/pagedResult.interface';
 @Injectable({
   providedIn: 'root'
@@ -51,8 +52,10 @@ export class RecipeService {
     );
   }
 
-  updateRecipe(id: string, Recipe: Partial<Recipe>) {
-    return this.http.put<Recipe>(`${this.apiUrl}/edit`, Recipe);
+  updateRecipe(editedRecipe: EditRecipeRequest) {
+    return this.http.put<Recipe>(`${this.apiUrl}/edit`, editedRecipe).pipe(
+    tap(() => this.RecipesChanged.next())
+  );
   }
 
   deleteRecipe(id: string) {
