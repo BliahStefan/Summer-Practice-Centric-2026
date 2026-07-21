@@ -31,7 +31,7 @@ h2 {
 .cards {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 10px;
     width: 100%;
     max-width: 300px; 
 }
@@ -126,9 +126,11 @@ app-dashboard-category-chart,
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
     width: 100%; 
     box-sizing: border-box;
+    margin-bottom: 10px;
 }
 
 app-dashboard-category-chart {
     min-height: 200px;
+    padding-bottom: 18px;
 }
 

@@ -1,11 +1,8 @@
 .add-edit {
-  background: var(--background);
   min-height: calc(100vh - 64px);
 
   /* Header */
   &__header {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
     padding: 20px 0;
   }
 
@@ -49,7 +46,7 @@
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* Body */
-  &__body { padding: 40px 0 64px; }
+  &__body { padding: 0px 0 64px; }
 
   &__body-inner {
     max-width: 1280px;

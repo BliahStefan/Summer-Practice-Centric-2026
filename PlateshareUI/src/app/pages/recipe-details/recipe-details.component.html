@@ -110,7 +110,13 @@
               </div>
             </div>
 
+            
+            
             <div class="recipe-detail__meta-pills">
+              <div class="recipe-detail__meta-pill">
+                <mat-icon>calendar_today</mat-icon>
+                <span class="recipe-detail__meta-pill-value">{{ recipe?.createdAt | date:'d MMMM y'}}</span>
+              </div>
               <div class="recipe-detail__meta-pill">
                 <mat-icon>timer</mat-icon>
                 <span class="recipe-detail__meta-pill-label">Prep:</span>

@@ -89,11 +89,8 @@ export class EditRecipe {
     return Measurement[unit] ?? 'Unknown';
   }
 
-  onSubmit(event: Event): void {
-    event.preventDefault();
+  onSubmit(form: HTMLFormElement): void {
   
-    const form = event.target as HTMLFormElement;
-
     const recipeName = (form.querySelector('#recipeTitle') as HTMLInputElement).value;
     const categoryName = (form.querySelector('#category') as HTMLSelectElement).value;
     const difficultyName = (form.querySelector('#difficulty') as HTMLSelectElement).value;
@@ -129,7 +126,7 @@ export class EditRecipe {
     this.recipeService.updateRecipe(editRequest).subscribe({
       next: () => this.router.navigate(['/recipes', this.recipeId]),
       error: (err) => {
-        const message = err?.error?.error || "A apărut o eroare. Încearcă din nou"
+        const message = err?.error?.error || "There was an error. Try again later"
 
         const messages = message
         .split('.')
