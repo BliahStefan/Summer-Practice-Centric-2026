@@ -42,7 +42,6 @@ export class RecipeFormComponent {
   protected isDragging = false;
   protected isSubmitting = false;
 
-  // validare imagine
   protected imageError: string | null = null;
   private readonly allowedImageTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
   private readonly maxImageSizeMB = 10;
@@ -100,7 +99,6 @@ export class RecipeFormComponent {
     this.selectedIngredients.splice(index, 1);
   }
 
-  // valideaza tipul si dimensiunea imaginii; seteaza imageError daca e invalida
   private validateImage(file: File): boolean {
     this.imageError = null;
 

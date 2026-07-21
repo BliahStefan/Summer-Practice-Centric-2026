@@ -18,5 +18,6 @@ namespace SP2026.Business.Models.Recipe
         public int CookTime { get; set; }
         public DateTime CreatedAt { get; set; }
         public string PhotoUrl { get; set; } = string.Empty;
+        public UserDTO User { get; set; }
     }
 }

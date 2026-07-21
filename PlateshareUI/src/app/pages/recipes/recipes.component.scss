@@ -43,7 +43,7 @@
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     padding: 16px;
     background: var(--card);
     border: 1px solid var(--border);
@@ -51,10 +51,32 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   }
 
+  /* fiecare filtru: label deasupra + control dedesubt */
+  &__filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* search-ul se întinde să umple spațiul */
+  &__filter-item--grow {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  &__filter-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    letter-spacing: 0.3px;
+    padding-left: 4px;
+    text-transform: uppercase;
+  }
+
   &__search-wrap {
     position: relative;
-    flex: 1;
-    min-width: 240px;
+    width: 100%;
     display: flex;
     align-items: center;
   }
@@ -97,6 +119,7 @@
   &__select {
     appearance: none;
     min-width: 140px;
+    width: 100%;
     padding: 12px 38px 12px 18px;
     border: 1px solid var(--border);
     border-radius: 999px;
