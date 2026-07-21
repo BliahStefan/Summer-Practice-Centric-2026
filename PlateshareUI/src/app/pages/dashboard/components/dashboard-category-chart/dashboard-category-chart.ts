@@ -12,20 +12,23 @@ import { Chart } from 'chart.js/auto';
 })
 export class DashboardCategoryChart implements OnInit,OnDestroy{
 
-  private categoriesObservable?:Observable<{Category:string}[]>
-  private categoriesSubscription?:Subscription
+  private categoriesObservable?
+  private categoriesSubscription?: Subscription | undefined
 
   chart: any = [];
 
   constructor(
     private readonly recipeService:RecipeService
-  ){}
+  ){
+    this.categoriesObservable = this.recipeService.getRecipeCategories();
+  }
 
   ngOnInit(): void {
-      this.categoriesObservable = this.recipeService.getRecipeCategories();
+      
 
-      this.categoriesSubscription = this.categoriesObservable.subscribe(
-        (categories) => {
+      this.categoriesSubscription = this.categoriesObservable?.subscribe(
+        (received) => {
+          let categories = received.items;
           if(categories && categories.length > 0){
             let categoryOccurences = this.countCategoryOccurence(categories);
             this.drawChart(categoryOccurences);

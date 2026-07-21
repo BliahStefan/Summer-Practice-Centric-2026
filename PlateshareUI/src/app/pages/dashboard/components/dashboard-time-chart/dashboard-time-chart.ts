@@ -16,8 +16,8 @@ interface ChartData {
 })
 export class DashboardTimeChart {
   //recipe stuff
-  protected recipeDatesObservable: Observable<{ CreatedAt: string }[]>;
-  protected recipeDatesSubscription?: Subscription;
+  protected recipeDatesObservable?
+  protected recipeDatesSubscription?: Subscription | undefined
   protected noRecipes?: number;
 
   days = input<number>(10);
@@ -37,11 +37,11 @@ export class DashboardTimeChart {
   ngOnInit(): void {}
 
   initChartData() {
-    this.recipeDatesSubscription = this.recipeDatesObservable.subscribe((receivedDates) => {
-      if (receivedDates && receivedDates.length) {
-        this.noRecipes = receivedDates.length;
-        console.log(receivedDates);
-        const mappedDates: string[] = receivedDates.map((el) => el.CreatedAt.split('T')[0]);
+    this.recipeDatesSubscription = this.recipeDatesObservable?.subscribe((received) => {
+      let dates = received.items;
+      if (dates && dates.length) {
+        this.noRecipes = dates.length;
+        const mappedDates: string[] = dates.map((el) => el.CreatedAt.split('T')[0]);
 
         let chartData = this.interpolateDates(mappedDates);
         this.drawChart(chartData);

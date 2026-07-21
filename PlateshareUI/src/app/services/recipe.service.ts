@@ -27,11 +27,11 @@ export class RecipeService {
   }
 
   getRecipeIds(){
-    return this.http.get<{Id:string}[]>(`${this.apiUrl}?$select=id&top=100`);
+    return this.http.get<{"items":{Id:string}[]}>(`${this.apiUrl}?$select=id&top=100`);
   }
 
   getRecipeCategories(){
-    return this.http.get<{Category:string}[]>(`${this.apiUrl}?$select=Category`);
+    return this.http.get<{"items":{Category:string}[]}>(`${this.apiUrl}?$select=Category`);
   }
 
   getRecipeDates(days:number){
@@ -40,7 +40,7 @@ export class RecipeService {
 
     const isoString = daysAgo.toISOString();
 
-    return this.http.get<{CreatedAt:string}[]>(`${this.apiUrl}?$select=CreatedAt&$filter=CreatedAt ge ${isoString}&$orderBy=CreatedAt asc`);
+    return this.http.get<{"items":{CreatedAt:string}[]}>(`${this.apiUrl}?$select=CreatedAt&$filter=CreatedAt ge ${isoString}&$orderBy=CreatedAt asc`);
   }
 
   getRecipeById(id: string) {

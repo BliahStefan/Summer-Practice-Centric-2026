@@ -15,12 +15,13 @@ import { Carousel } from '../carousel/carousel';
 export class DashboardUser implements OnInit,OnDestroy{
 
   protected randomId:string|null = null;
-  private idObservable:Observable<{Id:string}[]>
+  private idObservable:Observable<{items:{Id:string}[]}>
   private idSubscription?:Subscription 
 
   ngOnInit(): void {
    this.idSubscription = this.idObservable.subscribe(
-      (recipeIds : {Id:string}[]) => {
+      (received) => {
+        let recipeIds = received.items;
         if(recipeIds && recipeIds.length > 0) {
           let randomIndex = Math.floor(Math.random()*recipeIds.length);
           

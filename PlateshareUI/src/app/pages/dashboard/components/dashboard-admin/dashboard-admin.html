@@ -36,7 +36,7 @@
         <mat-card-content>
           <mat-icon>food_bank</mat-icon>
           @if (recipes$ | async; as recipes) {
-            <p class="number-disp">{{ recipes.length }}</p>
+            <p class="number-disp">{{ recipes.items.length }}</p>
           } @else {
             <p>Loading...</p>
           }
