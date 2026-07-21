@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -12,6 +12,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Popup } from '../popup/popup';
 import { PhotoService } from '../../services/photo.service';
 import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
+import { ErrorDialog } from '../../shared/error-dialog/error-dialog';
 
 
 @Component({
@@ -27,6 +28,7 @@ export class RecipeDetailsComponent {
   private currentRecipeId: string = '';
   protected servings:number = 0;
   protected ingredients?:RecipeIngredient[];
+  
 
   constructor(
     private readonly route: ActivatedRoute,
@@ -34,7 +36,8 @@ export class RecipeDetailsComponent {
     private readonly recipeService: RecipeService,
     private readonly authService: AuthService,
     private readonly photoService: PhotoService,
-    private readonly dialog: MatDialog
+    private readonly dialog: MatDialog,
+    private readonly errorDialog:MatDialog
   ) {
     this.recipe$ = this.route.params.pipe(
       map(params => `${params['id']}`),
@@ -105,6 +108,19 @@ export class RecipeDetailsComponent {
   }
 
   private uploadPhoto(file: File): void {
+    let extension = file.name.split(".")[1];
+
+    if(extension !== 'png' && extension !== 'jpg' && extension != 'jpeg'){
+      this.openErrorPopup({title:"Invalid Image Extension", description:"Accepted image formats png,jpg and jpeg"});
+      return;
+    }
+
+    let fileSize = file.size;
+    if(fileSize > 5242880){
+      this.openErrorPopup({title:"Invalid Image Size",description:"Image size must be under 5 MB"});
+      return;
+    } 
+    
     this.photoService.uploadPhoto(file, this.currentRecipeId).subscribe({
       next: (response) => {
         console.log('Image uploaded successfully:', response);
@@ -154,6 +170,14 @@ export class RecipeDetailsComponent {
       width: '500px',
       maxHeight: '80vh'
     });
+  }
+
+  openErrorPopup(message:{title:string,description:string}):void{
+    this.errorDialog.open(ErrorDialog,{
+      data:message,
+      width: '500px',
+      maxHeight: '80vh'
+    })
   }
   
 
