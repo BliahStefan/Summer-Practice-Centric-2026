@@ -14,10 +14,11 @@ import { MatCardModule } from '@angular/material/card';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class Carousel implements AfterViewInit, OnDestroy {
-  protected readonly recipes$;
+  protected readonly recipesItems$;
   private recipesSubscription?: Subscription;
   protected readonly apiUrl = environment.apiUrl;
   protected noRecipes?:Number = 3;
+  protected recipes?:PhotoCardInterface[]
 
   @ViewChild('swiperRef') swiperRef!: ElementRef;
 
@@ -25,16 +26,18 @@ export class Carousel implements AfterViewInit, OnDestroy {
     private readonly recipeService: RecipeService,
     private readonly router:Router
   ) {
-    this.recipes$ = this.recipeService.getAllPhotoCards();
+    this.recipesItems$ = this.recipeService.getAllPhotoCards();
   }
 
   ngAfterViewInit() {
-    this.recipesSubscription = this.recipes$.subscribe((recipes) => {
+    this.recipesSubscription = this.recipesItems$.subscribe((received) => {
+      let recipes = received.items;
       if (recipes && recipes.length > 0) {
-        this.noRecipes = recipes.length;
         setTimeout(() => {
           this.initSwiper();
         }, 50);
+      }else{
+        console.error("Could not init carousel")
       }
     });
   }

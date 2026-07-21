@@ -23,7 +23,7 @@ export class RecipeService {
   }
 
   getAllPhotoCards(){
-    return this.http.get<PhotoCardInterface[]>(`${this.apiUrl}?$select=id,recipeName,photoUrl&$top=10&$orderBy=createdAt desc`);
+    return this.http.get<{"items":PhotoCardInterface[]}>(`${this.apiUrl}?$select=id,recipeName,photoUrl&$top=10&$orderBy=createdAt desc`);
   }
 
   getRecipeIds(){

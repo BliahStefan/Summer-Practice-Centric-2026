@@ -1,4 +1,5 @@
-@if (recipes$ | async; as recipes) {
+@if (recipesItems$ | async; as recipesItems) {
+  @let recipes = recipesItems.items;
   <swiper-container #swiperRef init="false">
     @for (recipe of recipes; track recipe.Id) {
       <swiper-slide>
