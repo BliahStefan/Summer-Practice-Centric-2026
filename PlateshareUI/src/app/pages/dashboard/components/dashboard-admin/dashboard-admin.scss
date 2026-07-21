@@ -12,6 +12,8 @@ h2 {
     color: var(--muted-foreground);
     margin-left: 20px;
     font-size: medium;
+    display: inline-block;
+    margin-bottom: 20px;
 }
 
 .title {
@@ -28,49 +30,52 @@ h2 {
 
 .cards {
     display: flex;
-    gap: 10px;
-    align-items: center;
+    flex-direction: column;
+    gap: 15px;
     width: 100%;
+    max-width: 300px; 
 }
 
 .card {
-    flex: 1; 
-    transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
+    width: 100%;
+    min-height: 90px;
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
     background-color: var(--secondary-foreground);
     color: var(--primary);
-    min-width: 120px;
-    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+mat-card-content{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:10px;
 }
 
 .card:hover {
-    transform: scale(1.01);
+    transform: translateY(-2px); 
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 .number-disp {
-    font-size: larger;
+    font-size: 1.8rem;
     font-weight: 600;
+    margin: 5px 0;
 }
 
-.main-chart{
-    flex-grow: 2;
-    gap: 30px;
-    margin: 20px;
+.main-chart {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .chart-area {
     display: flex;
-    align-items: stretch;
-    
-}
-
-.chart-container {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-    margin: 20px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0 20px;
 }
 
 .chart-control {
@@ -84,7 +89,7 @@ h2 {
     padding: 12px;
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
     box-sizing: border-box;
-    gap:30xp;
+    gap: 15px; 
     margin-top: 10px;
     margin-bottom: 10px;
 }
@@ -95,7 +100,6 @@ h2 {
     padding: 8px;
     font-size: inherit;
     flex: 1;
-    margin-right: 10px;
 }
 
 .chart-control button {
@@ -106,6 +110,11 @@ h2 {
     font-weight: 500;
     padding: 8px 16px;
     cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.chart-control button:hover {
+    opacity: 0.9;
 }
 
 app-dashboard-time-chart,
@@ -116,8 +125,10 @@ app-dashboard-category-chart,
     border-radius: 12px;
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
     width: 100%; 
+    box-sizing: border-box;
 }
 
-app-dashboard-category-chart{
+app-dashboard-category-chart {
     min-height: 200px;
 }
+
