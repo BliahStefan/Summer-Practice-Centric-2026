@@ -7,7 +7,7 @@ namespace SP2026.Infrastructure.Entities
     {
         public Guid RecipeId { get; set; }
         public Guid IngredientId { get; set; }
-        public int Quantity { get; set; } = 0;
+        public decimal Quantity { get; set; } = 0;
         public MeasurementUnit MeasurementUnit { get; set; }
 
         public RecipeEntity Recipe { get; set; } = null!;
