@@ -62,6 +62,7 @@ export class DashboardTimeChart {
           {
             label: `Recipes posted over ${this.days()} days`,
             data: chartData.recipesPosted,
+            backgroundColor:'rgba(192, 82, 42, 0.5)',
             borderWidth: 1,
           },
         ],
