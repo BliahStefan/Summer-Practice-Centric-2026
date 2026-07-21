@@ -2,16 +2,19 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { environment } from '../../../environments/environment.development';
+import { AuthService } from '../../services/auth.service';
 
 export interface RecipeCardData {
   recipeName?: string;
   instructions?: string;
   category?: string;
+  createdAt?:string;
   difficulty?: string;
   prepTime?: number;
   cookTime?: number;
   servings?: number;
   imageUrl?: string | null;
+  user?:{id:string,username:string};
 }
 
 @Component({
@@ -24,6 +27,10 @@ export class RecipeCard {
   @Input() recipe: RecipeCardData | null = null;
 
   protected apiUrl = environment.apiUrl;
+
+  constructor(protected authService:AuthService) {
+    
+  }
 
   get totalTime(): number {
     return (+(this.recipe?.prepTime ?? 0)) + (+(this.recipe?.cookTime ?? 0));

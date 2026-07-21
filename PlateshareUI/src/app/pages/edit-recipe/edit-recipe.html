@@ -3,7 +3,7 @@
   <div class="add-edit__body">
     <div class="add-edit__body-inner">
       <div class="add-edit__form">
-        <form (submit)="onSubmit($event)" class="add-edit__main">
+        <form #editRecipeForm class="add-edit__main">
 
           <div class="add-edit__section">
             <h2 class="add-edit__section-title heading">Basic Information</h2>
@@ -104,29 +104,6 @@
             }
           </div>
 
-          <div class="add-edit__section">
-            <h2 class="add-edit__section-title heading">Nutrition <span class="add-edit__optional">(optional, per serving)</span></h2>
-
-            <div class="add-edit__row add-edit__row--4">
-              <div class="add-edit__field">
-                <label class="add-edit__label" for="calories">Calories</label>
-                <input id="calories" class="add-edit__input" type="number" placeholder="450" />
-              </div>
-              <div class="add-edit__field">
-                <label class="add-edit__label" for="protein">Protein</label>
-                <input id="protein" class="add-edit__input" type="text" placeholder="32g" />
-              </div>
-              <div class="add-edit__field">
-                <label class="add-edit__label" for="carbs">Carbs</label>
-                <input id="carbs" class="add-edit__input" type="text" placeholder="28g" />
-              </div>
-              <div class="add-edit__field">
-                <label class="add-edit__label" for="fat">Fat</label>
-                <input id="fat" class="add-edit__input" type="text" placeholder="18g" />
-              </div>
-            </div>
-          </div>
-
           @if (errorMessage()) {
             <div class="error-list-container">
               @for (msg of errorMessage(); track msg) {
@@ -137,7 +114,7 @@
 
           <div class="add-edit__form-actions">
             <button type="button" class="btn-outline" (click)="onCancel(recipe.id)">Cancel</button>
-            <button type="submit" class="btn-primary">
+            <button type="button" class="btn-primary" (click)="onSubmit(editRecipeForm)" >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
                 <polyline points="17 21 17 13 7 13 7 21"></polyline>

@@ -23,15 +23,15 @@ export class RecipeService {
   }
 
   getAllPhotoCards(){
-    return this.http.get<PhotoCardInterface[]>(`${this.apiUrl}?$select=id,recipeName,photoUrl&$top=10&$orderBy=createdAt desc`);
+    return this.http.get<{"items":PhotoCardInterface[]}>(`${this.apiUrl}?$select=id,recipeName,photoUrl&$top=10&$orderBy=createdAt desc`);
   }
 
   getRecipeIds(){
-    return this.http.get<{Id:string}[]>(`${this.apiUrl}?$select=id&top=100`);
+    return this.http.get<{"items":{Id:string}[]}>(`${this.apiUrl}?$select=id&top=100`);
   }
 
   getRecipeCategories(){
-    return this.http.get<{Category:string}[]>(`${this.apiUrl}?$select=Category`);
+    return this.http.get<{"items":{Category:string}[]}>(`${this.apiUrl}?$select=Category`);
   }
 
   getRecipeDates(days:number){
@@ -40,7 +40,7 @@ export class RecipeService {
 
     const isoString = daysAgo.toISOString();
 
-    return this.http.get<{CreatedAt:string}[]>(`${this.apiUrl}?$select=CreatedAt&$filter=CreatedAt ge ${isoString}&$orderBy=CreatedAt asc`);
+    return this.http.get<{"items":{CreatedAt:string}[]}>(`${this.apiUrl}?$select=CreatedAt&$filter=CreatedAt ge ${isoString}&$orderBy=CreatedAt asc`);
   }
 
   getRecipeById(id: string) {
@@ -60,7 +60,7 @@ export class RecipeService {
   }
 
   deleteRecipe(id: string) {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
+    return this.http.delete<boolean>(`${this.apiUrl}/delete/${id}`).pipe(
       tap(() => this.RecipesChanged.next())
     );
   }

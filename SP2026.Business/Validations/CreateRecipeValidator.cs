@@ -39,7 +39,7 @@ namespace SP2026.WebApi.Validations
                 .GreaterThan(0).WithMessage("You must add at least one ingredient to your recipe");
 
             RuleForEach(x => x.RecipeIngredients)
-                .Must(i => i.MeasurementUnit <= (int)Enum.GetValues(typeof(Category)).Cast<Category>().Max() && i.MeasurementUnit >= 0)
+                .Must(i => i.MeasurementUnit <= (int)Enum.GetValues(typeof(MeasurementUnit)).Cast<MeasurementUnit>().Max() && i.MeasurementUnit >= 0)
                 .WithMessage("Invalid measurement unit number");
 
             RuleForEach(x => x.RecipeIngredients)

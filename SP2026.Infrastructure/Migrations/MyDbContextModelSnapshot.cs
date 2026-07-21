@@ -90,8 +90,8 @@ namespace SP2026.Infrastructure.Migrations
                     b.Property<int>("MeasurementUnit")
                         .HasColumnType("int");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("RecipeId", "IngredientId");
 

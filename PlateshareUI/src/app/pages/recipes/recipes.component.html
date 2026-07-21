@@ -171,11 +171,13 @@
             recipeName: recipe.recipeName,
             instructions: recipe.instructions,
             category: recipe.category,
+            createdAt: recipe.createdAt,
             difficulty: recipe.difficulty,
             prepTime: +recipe.prepTime,
             cookTime: +recipe.cookTime,
             servings: +recipe.servings,
-            imageUrl: recipe.photoUrl
+            imageUrl: recipe.photoUrl,
+            user:recipe.user
           }"></app-recipe-card>
         </a>
       }
