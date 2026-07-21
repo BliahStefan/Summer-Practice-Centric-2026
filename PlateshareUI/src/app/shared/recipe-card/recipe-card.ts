@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { environment } from '../../../environments/environment.development';
+import { User } from '../../models/user.interface';
 
 export interface RecipeCardData {
   recipeName?: string;
@@ -12,6 +13,7 @@ export interface RecipeCardData {
   cookTime?: number;
   servings?: number;
   imageUrl?: string | null;
+  user:{id:string,username:string};
 }
 
 @Component({

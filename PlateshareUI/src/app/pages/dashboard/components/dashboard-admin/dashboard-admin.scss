@@ -1,115 +1,123 @@
-h1{
+h1 {
     margin-top: 20px;
     margin-left: 20px;
     font-size: x-large;
 }
 
-h2{
+h2 {
     margin-left: 20px;
 }
 
-.sub-title{
-    color:var(--muted-foreground);
+.sub-title {
+    color: var(--muted-foreground);
     margin-left: 20px;
     font-size: medium;
 }
 
-.title{
-    color:var(--foreground);
+.title {
+    color: var(--foreground);
     font-size: 20px;
     font-weight: 500;
 }
 
-.stat-title{
+.stat-title {
     font-weight: bold;
     font-size: 1.5rem;
+    align-self: flex-start; 
 }
 
-.cards{
+.cards {
     display: flex;
-    gap:10px;
+    gap: 10px;
     align-items: center;
+    width: 100%;
 }
 
-.card{
+.card {
+    flex: 1; 
     transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
     background-color: var(--secondary-foreground);
-    color:var(--primary);
+    color: var(--primary);
     min-width: 120px;
+    margin-bottom: 20px;
 }
 
-.card:hover{
+.card:hover {
     transform: scale(1.01);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
-.number-disp{
+.number-disp {
     font-size: larger;
     font-weight: 600;
 }
 
+.main-chart{
+    flex-grow: 2;
+    gap: 30px;
+    margin: 20px;
+}
 
-.chart-area{
+.chart-area {
     display: flex;
     align-items: stretch;
+    
 }
 
-.chart-container{
-    flex:1;
-    display: flex;
-    flex-direction: column;
-    margin-left:20px;
-    margin-right: 20px;
-    align-items: center;
-    gap:10px;
-}
-
-.chart-control{
+.chart-container {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 30px;
+    margin: 20px;
+}
+
+.chart-control {
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    justify-content: space-between;
     background-color: var(--card);
-    border-radius: 20px;
-    width: 40%;
-    padding: 10px;
-    gap:5px;
+    border-radius: 12px;
+    width: 100%; 
+    padding: 12px;
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+    gap:30xp;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
-.chart-control input{
-    border-radius: 10px;
+.chart-control input {
+    border: 1px solid var(--border, #ccc);
+    border-radius: 8px;
+    padding: 8px;
+    font-size: inherit;
+    flex: 1;
     margin-right: 10px;
-    margin-left: 10px;
-    min-height: 20px;
-    width: 30%;
 }
 
-.chart-control button{
+.chart-control button {
     background-color: var(--primary);
-    border-radius: 10px;
-    color:var(--secondary-foreground);
-    font-weight: 400;
-    font-size: large;
-    width: 30%;
+    border: none;
+    border-radius: 8px;
+    color: var(--secondary-foreground);
+    font-weight: 500;
+    padding: 8px 16px;
     cursor: pointer;
 }
 
 app-dashboard-time-chart,
 app-dashboard-category-chart,
 .chart {
-    width: 100%;
     display: block;
     background-color: var(--card);
     border-radius: 12px;
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-
+    width: 100%; 
 }
 
-.chart-container:last-child {
-    flex: 0 1 auto; 
+app-dashboard-category-chart{
+    min-height: 200px;
 }
-
-
-
-

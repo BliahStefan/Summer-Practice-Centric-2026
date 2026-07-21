@@ -136,3 +136,18 @@
     svg { width: 15px; height: 15px; flex-shrink: 0; }
   }
 }
+
+.user-pfp{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--secondary);
+  background-color: var(--background);
+  color:var(--primary);
+  font-family: sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+}
