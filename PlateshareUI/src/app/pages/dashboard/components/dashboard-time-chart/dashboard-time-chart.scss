@@ -1,0 +1,20 @@
+
+.chart-container {
+  position:relative;
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  
+
+
+  width: 100%;
+  max-width: 800px;        
+  gap: 1.5rem;          
+}
+
+.chart{
+  flex:1;
+  min-width: 0;
+  width: 100%;
+}
+  

@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Mapster;
 using Microsoft.AspNetCore.Http;
+using SP2026.Business.Exceptions;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
@@ -30,7 +31,7 @@ namespace SP2026.Business.Services
 
             userEntity = await _userRepository.AddAsync(userEntity);
 
-            if (userEntity is null) throw new Exception("Could not create user");
+            if (userEntity is null) throw new DBUpdateException("Could not create user");
 
             var createdUser = userEntity.Adapt<User>();
             return createdUser;
@@ -42,15 +43,15 @@ namespace SP2026.Business.Services
 
             var userEntity = await _userRepository.GetByIdAsync(updateUser.UserId);
 
-            if (userEntity is null) throw new Exception("User does not exist");
+            if (userEntity is null) throw new ElementNotFoundException("User does not exist");
 
             var currentUserId = GetCurrentUserId();
-            if (!(userEntity.Id == currentUserId || IsAdmin())) throw new UnauthorizedAccessException("You can not change this user");
+            if (!(userEntity.Id == currentUserId || IsAdmin())) throw new UnauthorizedException("You can not change this user");
 
             userEntity.Username = updateUser.Username;
             var updatedUser = await _userRepository.UpdateAsync(userEntity);
 
-            if (updatedUser is null) throw new Exception("Could not update user");
+            if (updatedUser is null) throw new DBUpdateException("Could not update user");
             return updatedUser.Adapt<User>();
         }
 
@@ -61,7 +62,7 @@ namespace SP2026.Business.Services
 
         public async Task<bool> DeleteUserAsync(Guid userId)
         {
-            if (userId != GetCurrentUserId() && !IsAdmin()) throw new Exception("You can't delete users other than your own");
+            if (userId != GetCurrentUserId() && !IsAdmin()) throw new UnauthorizedException("You can't delete users other than your own");
             return await _userRepository.DeleteAsync(userId);
         }
 
@@ -72,7 +73,7 @@ namespace SP2026.Business.Services
 
             if (string.IsNullOrEmpty(userId))
             {
-                throw new UnauthorizedAccessException("Invalid user id");
+                throw new UnauthorizedException("Invalid user id");
             }
 
             return Guid.Parse(userId);
@@ -87,7 +88,7 @@ namespace SP2026.Business.Services
 
             if (string.IsNullOrEmpty(userRole)) 
             {
-                throw new UnauthorizedAccessException("Invalid user role");
+                throw new UnauthorizedException("Invalid user role");
             }
             return userRole;
         }

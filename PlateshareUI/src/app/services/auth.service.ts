@@ -69,6 +69,10 @@ export class AuthService {
     this._user.set(null);
   }
 
+  isAdmin() : boolean {
+    return this.user()?.role == "Admin";
+  }
+
   // Decode the JWT payload (middle segment) and read the email claim.
   // ASP.NET Core writes ClaimTypes.Name as "unique_name" in older JWT libraries
   // and as the full URI in newer ones — so we check the most common keys.

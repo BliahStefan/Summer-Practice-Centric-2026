@@ -1,92 +1,9 @@
-<div class="welcome">
   @if (authService.isLoggedIn()) {
-    <h1>Welcome, {{ authService.user()?.username }} 👋</h1>
-    <p class="sub-title">What shall we cook today?</p>
+    @if(authService.isAdmin()){
+       <app-dashboard-admin></app-dashboard-admin> 
+    } @else {
+      <app-dashboard-user></app-dashboard-user>
+    }
   } @else {
     <h1>Log in to discover Recipes</h1>
   }
-</div>
-
-<div class="cards">
-  <mat-card class="card" (click)="goToRecipes()">
-    <mat-card-content>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="lucide lucide-book-open w-6 h-6"
-        data-fg-d3bl196=":0:/src/app/App.tsx:884:15:33447:33:e:card.icon"
-        data-fgid-d3bl196=":r1rg:"
-      >
-        <path d="M12 7v14"></path>
-        <path
-          d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-        ></path>
-      </svg>
-      <p class="title">Browse Recipes</p>
-      <p class="sub-title">Discover our community collection of recipes</p>
-    </mat-card-content>
-  </mat-card>
-
-  <mat-card class="card" (click)="goToAdd()">
-    <mat-card-content>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="lucide lucide-plus w-6 h-6"
-        data-fg-d3bl196=":0:/src/app/App.tsx:884:15:33447:33:e:card.icon"
-        data-fgid-d3bl196=":r1rl:"
-      >
-        <path d="M5 12h14"></path>
-        <path d="M12 5v14"></path>
-      </svg>
-      <p class="title">Add Recipe</p>
-      <p class="sub-title">Share your culinary creations</p>
-    </mat-card-content>
-  </mat-card>
-
-  <mat-card class="card">
-    <mat-card-content>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="lucide lucide-bookmark w-6 h-6"
-        data-fg-d3bl196=":0:/src/app/App.tsx:884:15:33447:33:e:card.icon"
-        data-fgid-d3bl196=":r1rq:"
-      >
-        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
-      </svg>
-       <p class="title">My Recipes</p>
-       <p class="sub-title">Manage your personal collection</p>
-    </mat-card-content>
-  </mat-card>
-</div>
-
-<div class="welcome">
-    <h2>Latest Community Recipes</h2>
-</div>
-
-<app-carousel>
-  
-</app-carousel>
-

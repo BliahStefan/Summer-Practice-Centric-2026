@@ -14,13 +14,23 @@ import { MatIcon } from '@angular/material/icon';
 export class App {
   // Expose authService to the template so the navbar can read username and isLoggedIn.
   protected readonly authService;
+  protected isOpen = false;
 
   constructor(authService: AuthService, public router: Router) {
     this.authService = authService;
   }
 
+  goToDashboard(){
+    this.router.navigate(['/dashboard']);
+  }
+
+  toggleDropdown(){
+    this.isOpen = !this.isOpen;
+  }
+
   // Called when the user clicks the Logout button in the navbar.
   protected logout(): void {
+    this.isOpen = false;
     this.authService.logout().subscribe({
       next: () => this.router.navigate(['/login']),
       // Even if the API call fails, clear the local token and redirect.

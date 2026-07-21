@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Mapster;
 using Microsoft.AspNetCore.Http;
+using SP2026.Business.Exceptions;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Models.Files;
 using SP2026.Business.Models.Models;
@@ -75,7 +76,7 @@ namespace SP2026.Business.Services
 
             recipeEntity = await _recipeRepository.AddAsync(recipeEntity);
 
-            if (recipeEntity == null) throw new Exception("Could not save recipe");
+            if (recipeEntity == null) throw new DBFetchException("Could not save recipe");
 
             var recipeModel = recipeEntity.Adapt<RecipeDetailDTO>();
 
@@ -93,7 +94,7 @@ namespace SP2026.Business.Services
 
             var userId = _userInfoService.GetCurrentUserId();
             var isAdmin = _userInfoService.IsAdmin();
-            if (recipeEntity.UserId != userId && !isAdmin) throw new UnauthorizedAccessException("You can not edit the recipes of other users");
+            if (recipeEntity.UserId != userId && !isAdmin) throw new UnauthorizedException("You can not edit the recipes of other users");
 
             var addedIngredients = editRecipe.AddedIngredients;
 
@@ -130,7 +131,7 @@ namespace SP2026.Business.Services
             }
 
             recipeEntity =  await _recipeRepository.UpdateAsync(recipeEntity);
-            if (recipeEntity is null) throw new Exception("Could not save edited recipe");
+            if (recipeEntity is null) throw new DBUpdateException("Could not save edited recipe");
 
             var recipeModel = recipeEntity.Adapt<RecipeDetailDTO>();
             return recipeModel;
@@ -140,9 +141,9 @@ namespace SP2026.Business.Services
         {
             var recipeEntity = await _recipeRepository.GetByIdAsync(id);
 
-            if (recipeEntity is null) throw new Exception("Recipe does not exist");
+            if (recipeEntity is null) throw new ElementNotFoundException("Recipe does not exist");
             var isAdmin = _userInfoService.IsAdmin();
-            if (recipeEntity.UserId != _userInfoService.GetCurrentUserId() && !isAdmin) throw new UnauthorizedAccessException("Can not delete recipes you don't own");
+            if (recipeEntity.UserId != _userInfoService.GetCurrentUserId() && !isAdmin) throw new UnauthorizedException("Can not delete recipes you don't own");
 
             return await _recipeRepository.DeleteAsync(id);
         }

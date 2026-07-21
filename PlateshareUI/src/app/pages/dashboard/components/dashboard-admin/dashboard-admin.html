@@ -1,0 +1,63 @@
+<h1>Welcome, {{ authService.user()?.username }} 👋</h1>
+<span class="sub-title">See how the app is doing 📊</span>
+
+<div class="chart-area">
+  <div class="chart-container">
+    <span class="stat-title">Recipe Postings</span>
+    <div class="chart-control">
+      <input
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        placeholder="Enter number of days"
+        (input)="updateDays($event)"
+      />
+      <button (click)="updateChart()">Filter</button>
+    </div>
+
+    <app-dashboard-time-chart class="chart" [days]="confirmedDays"></app-dashboard-time-chart>
+  </div>
+  <div class="chart-container">
+    <span class="stat-title">General Statistics</span>
+    <div class="cards">
+      <mat-card class="card">
+        <mat-card-content>
+          <mat-icon>groups</mat-icon>
+          @if (users$ | async; as users) {
+            <p class="number-disp">{{ users.length }}</p>
+          } @else {
+            <p>Loading...</p>
+          }
+          <p class="title">Users</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="card">
+        <mat-card-content>
+          <mat-icon>food_bank</mat-icon>
+          @if (recipes$ | async; as recipes) {
+            <p class="number-disp">{{ recipes.length }}</p>
+          } @else {
+            <p>Loading...</p>
+          }
+          <p class="title">Recipes</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="card">
+        <mat-card-content>
+          <mat-icon>photo_library</mat-icon>
+
+          @if (users$ | async; as users) {
+            <p class="number-disp">{{ users.length }}</p>
+          } @else {
+            <p>Loading...</p>
+          }
+          <p class="title">Photos</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <span class="stat-title">Recipes by Category</span>
+    <app-dashboard-category-chart class="chart"></app-dashboard-category-chart>
+  </div>
+</div>

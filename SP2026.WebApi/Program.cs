@@ -100,6 +100,11 @@ public class Program
                 });
         });
 
+        builder.Services.AddAuthorizationBuilder()
+           .AddPolicy("RequireAdminRole", policy =>
+               policy.RequireRole("Admin"))
+           .AddPolicy("RequireAuthenticatedUser", policy =>
+               policy.RequireAuthenticatedUser());
 
         builder.Services.AddSwaggerGen(options =>
         {

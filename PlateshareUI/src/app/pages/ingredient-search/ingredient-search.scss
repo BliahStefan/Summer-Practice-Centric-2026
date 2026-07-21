@@ -111,4 +111,12 @@
     color: var(--muted-foreground);
     font-style: italic;
   }
+
+  &__error {
+    margin: 0;
+    padding: 4px 2px;
+    font-size: 13px;
+    color: var(--destructive);
+    font-weight: 500;
+  }
 }
