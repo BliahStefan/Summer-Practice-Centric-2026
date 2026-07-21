@@ -12,7 +12,7 @@ namespace SP2026.Business.Validations
         public EditRecipeValidator() 
         {
             RuleFor(x => x.Id)
-                .NotEmpty().WithMessage("Recipe id is required");
+                .NotEmpty().WithMessage("Recipe id is required.");
 
             RuleFor(x => x.RecipeName)
                .NotEmpty().WithMessage("Recipe name is required.")
@@ -28,7 +28,7 @@ namespace SP2026.Business.Validations
                     .InclusiveBetween(0, 2).WithMessage("Difficulty must be between 0 (Easy) and 2 (Hard).");
 
             RuleFor(x => x.Category)
-                    .InclusiveBetween(0, (int)Enum.GetValues(typeof(Category)).Cast<Category>().Max()).WithMessage("Invalid category value");
+                    .InclusiveBetween(0, (int)Enum.GetValues(typeof(Category)).Cast<Category>().Max()).WithMessage("Invalid category value.");
 
             RuleFor(x => x.Servings)
                     .GreaterThan(0).WithMessage("Servings must be at least 1.");
@@ -38,15 +38,15 @@ namespace SP2026.Business.Validations
                     .GreaterThan(0).WithMessage("Cook time must be greater than 0 minutes.");
 
             RuleFor(x => x.PrepTime)
-                    .GreaterThan(0).WithMessage("Cook time must be greater than 0 minutes");
+                    .GreaterThan(0).WithMessage("Prep time must be greater than 0 minutes.");
 
             RuleForEach(x => x.AddedIngredients)
-               .Must(i => i.MeasurementUnit <= (int)Enum.GetValues(typeof(Category)).Cast<Category>().Max() && i.MeasurementUnit >= 0)
-               .WithMessage("Invalid measurement unit number");
+               .Must(i => i.MeasurementUnit <= (int)Enum.GetValues(typeof(MeasurementUnit)).Cast<MeasurementUnit>().Max() && i.MeasurementUnit >= 0)
+               .WithMessage("Invalid measurement unit number.");
 
             RuleForEach(x => x.AddedIngredients)
                .Must(i => i.Quantity >= 0)
-               .WithMessage("Quantity must be a positive number");
+               .WithMessage("Quantity must be a positive number.");
 
         }
        
