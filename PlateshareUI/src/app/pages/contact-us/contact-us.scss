@@ -78,7 +78,7 @@
   max-width: 800px;
   background-color: #ffffff;
   border: 1px solid #e0e0e0;
-  border-radius: 12px 12px 0 0;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
@@ -116,13 +116,11 @@
 .browser-content {
   background-color: #ffffff;
   min-height: 500px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
+  padding: 0;
 
-.embed-placeholder {
-  color: #aaaaaa;
-  font-style: italic;
+  iframe {
+    display: block;
+    width: 100%;
+    border: none;
+  }
 }
