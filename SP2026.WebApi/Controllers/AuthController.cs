@@ -33,10 +33,6 @@ namespace SP2026.WebApi.Controllers
         public async Task<ActionResult<AuthResponse>> ResfreshAsync()
         {
             var result = await _authenticationService.RefreshAsync();
-            if (result is null)
-            {
-                return Conflict("Invalid refresh token.");
-            }
             return Ok(result);
         }
         [HttpPost("logout")]
