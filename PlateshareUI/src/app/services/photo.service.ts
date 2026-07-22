@@ -32,6 +32,10 @@ export class PhotoService {
     return this.http.get<{Id:string}[]>(`${this.apiUrl}?$select=Id`);
   }
 
+  deletePhoto(photoId:string){
+    return this.http.delete<boolean>(`${this.apiUrl}/${photoId}`);
+  }
+
 
   isValidImage(file: File, maxMb = 10): boolean {
     const isImage = file.type.startsWith('image/');

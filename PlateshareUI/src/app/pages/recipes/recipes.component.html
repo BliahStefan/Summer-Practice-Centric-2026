@@ -22,90 +22,148 @@
       </div>
     </div>
 
-    <!-- Filter bar (visual only) -->
     <div class="recipe-list__filters">
-      <div class="recipe-list__search-wrap">
-        <span class="recipe-list__search-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-        </span>
-        <input class="recipe-list__search" type="text" placeholder="Search recipes, ingredients, or authors..." />
+
+      <div class="recipe-list__filter-item">
+        <label class="recipe-list__filter-label">Search by</label>
+        <div class="recipe-list__select-wrap">
+          <select 
+            class="recipe-list__select" aria-label="Search by"
+            (change)="onSearchChange($event)">
+            <option value="recipeName">Recipe Name</option>
+            <option value="author">Author</option>
+          </select>
+          <span class="recipe-list__select-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </div>
       </div>
 
-      <div class="recipe-list__select-wrap">
-        <select class="recipe-list__select">
-          <option value="">All</option>
-          @for (c of categories; track c) {
-            <option [value]="c">{{ c }}</option>
-          }
-        </select>
-        <span class="recipe-list__select-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </span>
+      <div class="recipe-list__filter-item recipe-list__filter-item--grow">
+        <label class="recipe-list__filter-label">Search</label>
+        <div class="recipe-list__search-wrap">
+          <span class="recipe-list__search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </span>
+          <input
+            class="recipe-list__search"
+            type="text"
+            (input)="onSearchStringChange($event)"
+            placeholder="Type to search..." />
+        </div>
       </div>
 
-      <div class="recipe-list__select-wrap">
-        <select class="recipe-list__select">
-          <option value="">All</option>
-          <option value="Easy">Easy</option>
-          <option value="Medium">Medium</option>
-          <option value="Hard">Hard</option>
-        </select>
-        <span class="recipe-list__select-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </span>
+      <!-- Category -->
+      <div class="recipe-list__filter-item">
+        <label class="recipe-list__filter-label" (change)="onCategoryChange($event)">Category</label>
+        <div class="recipe-list__select-wrap">
+          <select class="recipe-list__select" (change)="onCategoryChange($event)">
+            <option value="">All</option>
+            @for (c of categories; track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+          <span class="recipe-list__select-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </div>
       </div>
 
-      <div class="recipe-list__select-wrap">
-        <select class="recipe-list__select">
-          <option value="newest">Newest first</option>
-          <option value="rating">Highest rated</option>
-          <option value="time">Quickest</option>
-          <option value="name">A-Z</option>
-        </select>
-        <span class="recipe-list__select-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </span>
+      <!-- Difficulty -->
+      <div class="recipe-list__filter-item">
+        <label class="recipe-list__filter-label">Difficulty</label>
+        <div class="recipe-list__select-wrap">
+          <select class="recipe-list__select" (change)="onDifficultyChange($event)">
+            <option value="">All</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+          <span class="recipe-list__select-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </div>
       </div>
 
-      <div class="recipe-list__view-toggle">
-        <button type="button" class="recipe-list__view-btn recipe-list__view-btn--active" aria-label="Grid view">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7" height="7"/>
-            <rect x="14" y="3" width="7" height="7"/>
-            <rect x="14" y="14" width="7" height="7"/>
-            <rect x="3" y="14" width="7" height="7"/>
-          </svg>
-        </button>
-        <button type="button" class="recipe-list__view-btn" aria-label="List view">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="8" y1="6" x2="21" y2="6"/>
-            <line x1="8" y1="12" x2="21" y2="12"/>
-            <line x1="8" y1="18" x2="21" y2="18"/>
-            <line x1="3" y1="6" x2="3.01" y2="6"/>
-            <line x1="3" y1="12" x2="3.01" y2="12"/>
-            <line x1="3" y1="18" x2="3.01" y2="18"/>
-          </svg>
-        </button>
+      <!-- Total time -->
+      <div class="recipe-list__filter-item">
+        <label class="recipe-list__filter-label">Total time</label>
+        <div class="recipe-list__select-wrap">
+          <select class="recipe-list__select" aria-label="Total time" (change)="onTotalTimeChange($event)">
+            <option value="">Any time</option>
+            <option value="under15">Under 15 min</option>
+            <option value="15to30">15-30 min</option>
+            <option value="30to60">30-60 min</option>
+            <option value="60to90">60-90 min</option>
+            <option value="90to120">90-120 min</option>
+            <option value="over120">Over 120 min</option>
+          </select>
+          <span class="recipe-list__select-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Sort -->
+      <div class="recipe-list__filter-item">
+        <label class="recipe-list__filter-label">Sort by</label>
+        <div class="recipe-list__select-wrap">
+          <select class="recipe-list__select" (change)="onSortChange($event)">
+            <option value="newest">Newest first</option>
+            <option value="quickest">Quickest</option>
+            <option value="name">A-Z</option>
+          </select>
+          <span class="recipe-list__select-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- View toggle -->
+      <div class="recipe-list__filter-item">
+        <label class="recipe-list__filter-label">View</label>
+        <div class="recipe-list__view-toggle">
+          <button type="button" class="recipe-list__view-btn recipe-list__view-btn--active" aria-label="Grid view">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </button>
+          <button type="button" class="recipe-list__view-btn" aria-label="List view">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Count / loading -->
     @if (loading()) {
       <span class="recipe-list__count">Loading recipes...</span>
     } @else {
       <span class="recipe-list__count">{{ totalRecipes() }} recipes found</span>
     }
 
-    <!-- Recipes grid -->
     <div class="recipe-list__grid">
       @for (recipe of recipes(); track recipe.id) {
         <a [routerLink]="['/recipes', recipe.id]" class="recipe-link">
@@ -113,11 +171,13 @@
             recipeName: recipe.recipeName,
             instructions: recipe.instructions,
             category: recipe.category,
+            createdAt: recipe.createdAt,
             difficulty: recipe.difficulty,
             prepTime: +recipe.prepTime,
             cookTime: +recipe.cookTime,
             servings: +recipe.servings,
-            imageUrl: recipe.photoUrl
+            imageUrl: recipe.photoUrl,
+            user:recipe.user
           }"></app-recipe-card>
         </a>
       }

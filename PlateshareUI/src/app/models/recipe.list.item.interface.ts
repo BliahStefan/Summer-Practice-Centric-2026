@@ -9,4 +9,5 @@ export interface RecipeListItem {
   servings: number;
   createdAt: string;
   photoUrl: string;
+  user:{id:string,username:string};
 }

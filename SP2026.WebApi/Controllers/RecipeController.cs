@@ -18,29 +18,49 @@ namespace SP2026.WebApi.Controllers
             _recipeService = recipeService;
         }
 
+        //[HttpGet]
+        //[EnableQuery(MaxExpansionDepth = 2)]
+        //[AllowAnonymous]
+        //public IQueryable<RecipeListDTO> GetAll()
+        //{
+        //    return _recipeService.GetAllRecipesQueryable();
+        //}
+
+
         [HttpGet]
-        [EnableQuery(MaxExpansionDepth = 2)]
         [AllowAnonymous]
-        public IQueryable<RecipeListDTO> GetAll()
+        public ActionResult GetAll(ODataQueryOptions<RecipeListDTO> options)
         {
-            return _recipeService.GetAllRecipesQueryable();
-        }
+            var baseQuery = _recipeService.GetAllRecipesQueryable();
 
+            IQueryable countQuery = baseQuery;
+            if (options.Filter != null)
+            {
+                countQuery = options.Filter.ApplyTo(baseQuery, new ODataQuerySettings());
+            }
+            var total = countQuery.Cast<object>().Count();
 
-        [HttpGet("paged")]
-        [AllowAnonymous]
-        public async Task<ActionResult> GetPagedAsync([FromQuery] int skip = 0, [FromQuery] int top = 6)
-        {
-            var items = _recipeService.GetAllRecipesQueryable()
-                .OrderByDescending(r => r.CreatedAt)
-                .Skip(skip)
-                .Take(top)
-                .ToList();
-
-            var total = _recipeService.GetAllRecipesQueryable().Count();
+            var pagedResult = options.ApplyTo(baseQuery);
+            var items = pagedResult.Cast<object>().ToList();
 
             return Ok(new { items, total });
         }
+
+
+        //[HttpGet("paged")]
+        //[AllowAnonymous]
+        //public async Task<ActionResult> GetPagedAsync([FromQuery] int skip = 0, [FromQuery] int top = 6)
+        //{
+        //    var items = _recipeService.GetAllRecipesQueryable()
+        //        .OrderByDescending(r => r.CreatedAt)
+        //        .Skip(skip)
+        //        .Take(top)
+        //        .ToList();
+
+        //    var total = _recipeService.GetAllRecipesQueryable().Count();
+
+        //    return Ok(new { items, total });
+        //}
 
         [HttpGet("{id}")]
         public async Task<ActionResult<RecipeDetailDTO?>> GetByIdAsync(Guid id)

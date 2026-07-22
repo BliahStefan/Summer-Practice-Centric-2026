@@ -49,7 +49,6 @@ export function mustContainElectronicsInName(control: AbstractControl): Validati
         return null;
     }
 
-    // This error key is used by the template to show a specific validation message.
     return {
         mustContainElectronicsInName: true
     };
@@ -119,3 +118,27 @@ export function mustSelectOption(label: string): ValidatorFn {
       : null;
   };
 }
+
+
+
+export function imageValidator(control: AbstractControl): ValidationErrors | null {
+  const file: File | null = control.value;
+
+  if (!file) {
+    return null; 
+  }
+
+  const allowedTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+  if (!allowedTypes.includes(file.type)) {
+    return { imageType: true };
+  }
+
+  const sizeMB = file.size / (1024 * 1024);
+  if (sizeMB > 5) {
+    return { imageSize: true };
+  }
+
+  return null;
+}
+
+
