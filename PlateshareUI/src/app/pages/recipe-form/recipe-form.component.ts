@@ -17,6 +17,7 @@ import {
   minLengthValidator,
   mustSelectOption
 } from '../../shared/validators/validators';
+import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
 
 @Component({
   selector: 'app-recipe-form',
@@ -35,7 +36,7 @@ export class RecipeFormComponent {
   protected readonly categoryOptions = Object.values(Category).filter(key => isNaN(Number(key)));
   protected readonly difficultyOptions = Object.values(Difficulty).filter(key => isNaN(Number(key)));
 
-  protected selectedIngredients: { ingredientId: string; name: string; quantity: number; unit: number }[] = [];
+  protected selectedIngredients: RecipeIngredient[] = [];
 
   protected imagePreview: string | null = null;
   protected imageFile: File | null = null;
@@ -67,7 +68,7 @@ export class RecipeFormComponent {
     private readonly recipeService: RecipeService,
     private readonly photoService: PhotoService,
     private readonly router: Router
-  ) {}
+  ) {} 
 
   get recipeName(): FormControl { return this.recipeForm.get('recipeName') as FormControl; }
   get category(): FormControl { return this.recipeForm.get('category') as FormControl; }
@@ -85,13 +86,14 @@ export class RecipeFormComponent {
     const existing = this.selectedIngredients.find(i => i.ingredientId === eventData.id);
     if (existing) {
       existing.quantity = eventData.quantity;
+      existing.measurementUnit = eventData.unit;
       return;
     }
     this.selectedIngredients.push({
       ingredientId: eventData.id,
       name: eventData.name,
       quantity: eventData.quantity,
-      unit: eventData.unit
+      measurementUnit: eventData.unit
     });
   }
 
@@ -253,7 +255,7 @@ export class RecipeFormComponent {
       recipeIngredients: this.selectedIngredients.map(i => ({
         ingredientId: i.ingredientId,
         quantity: i.quantity,
-        unit: i.unit
+        measurementUnit: i.measurementUnit
       }))
     };
 
