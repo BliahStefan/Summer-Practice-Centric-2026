@@ -9,13 +9,15 @@ namespace SP2026.WebApi.Validations
             
             RuleFor(x => x.Username)
                 .NotEmpty().WithMessage("Username is required.")
-                .Length(3,20).WithMessage("Username must be between 3 and 20 characters.");
+                .Length(3,20).WithMessage("Username must be between 3 and 20 characters.")
+                .Matches(@"^[a-zA-Z0-9!@#$%^&*,.?:|]+$").WithMessage("Username contains invalid characters.");
 
-           
+
             RuleFor(x => x.Email)
                 .Cascade(CascadeMode.Stop)
                 .NotEmpty().WithMessage("Email address is required.")
-                .EmailAddress().WithMessage("Invalid email format.");
+                .EmailAddress().WithMessage("Invalid email format.")
+                .Matches(@"^[a-zA-Z0-9!@#$%^&*,.?:|]+$").WithMessage("Email contains invalid characters."); 
 
 
             RuleFor(x => x.Password)

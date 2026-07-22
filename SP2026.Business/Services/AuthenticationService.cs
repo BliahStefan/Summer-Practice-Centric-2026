@@ -113,7 +113,8 @@ namespace SP2026.Business.Services
             if (user == null)
                 throw new UnauthorizedException("user not found");
 
-            return await GenerateResponseAsync(user.Adapt<User>());
+            var accessToken = GenerateNewAccessToken(user.Adapt<User>());
+            return new AuthResponse { AccessToken = accessToken };
 
         }
 
@@ -123,14 +124,14 @@ namespace SP2026.Business.Services
             {
                 HttpOnly = true,
                 Secure = true,
-                SameSite = SameSiteMode.Strict,
+                SameSite = SameSiteMode.None,
                 Expires = expiry
             };
 
             _httpContextAccessor.HttpContext?.Response.Cookies.Append(RefreshTokenCookieName, value, cookieOptions);
         }
 
-        private async Task<AuthResponse> GenerateResponseAsync(User user)
+        private string GenerateNewAccessToken(User user)
         {
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
             var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -144,13 +145,19 @@ namespace SP2026.Business.Services
             };
 
             var expirationMinutes = int.Parse(_configuration["Jwt:AccessTokenExpirationMinutes"]);
-            
+
             var token = new JwtSecurityToken(
                 issuer: _configuration["Jwt:Issuer"],
                 audience: _configuration["Jwt:Audience"],
                 claims: claims,
                 expires: DateTime.UtcNow.AddMinutes(expirationMinutes),
                 signingCredentials: credentials);
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+        private async Task<AuthResponse> GenerateResponseAsync(User user)
+        {
 
             var refreshTokenValue = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
             var refreshTokenExpirationDays = int.Parse(_configuration["Jwt:RefreshTokenExpirationDays"]);
@@ -168,7 +175,7 @@ namespace SP2026.Business.Services
 
             return new AuthResponse
             {
-                AccessToken = new JwtSecurityTokenHandler().WriteToken(token)
+                AccessToken = GenerateNewAccessToken(user)
             };
         }
 
