@@ -1,6 +1,6 @@
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ViewChild, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
 import { RecipeService } from '../../../../services/recipe.service';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { environment } from '../../../../../environments/environment.development';
@@ -8,7 +8,7 @@ import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-carousel',
-  imports: [AsyncPipe,MatCardModule],
+  imports: [AsyncPipe,MatCardModule,CommonModule],
   templateUrl: './carousel.html',
   styleUrl: './carousel.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
