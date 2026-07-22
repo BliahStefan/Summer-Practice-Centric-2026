@@ -52,7 +52,13 @@ export class IngredientSearch implements OnInit, OnDestroy {
     this.searched = true;
     this.searchResults = this.ingredients.filter((ingredient) => {
       if (ingredient) {
-        return ingredient.name.toLowerCase().startsWith(value.toLowerCase());
+        let ingredientComps = ingredient.name.split(" ")
+        for(let word of ingredientComps){
+          if(word.toLowerCase().startsWith(value.toLowerCase())){
+            return true;
+          }
+        }
+        return false
       }
       return false;
     });

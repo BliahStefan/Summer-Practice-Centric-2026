@@ -27,6 +27,7 @@ export class RecipeCard {
   @Input() recipe: RecipeCardData | null = null;
 
   protected apiUrl = environment.apiUrl;
+  protected currentDate = new Date().toISOString();
 
   constructor(protected authService:AuthService) {
     
