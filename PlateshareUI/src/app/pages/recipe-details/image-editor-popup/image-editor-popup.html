@@ -1,5 +1,9 @@
 <div>
      <app-image-editor></app-image-editor>
-     <button (click)="onUploadImage()">Upload Photo</button>
-     <button (click)="onCancel()">Cancel</button>
+     <div class="btn-container">
+        <button class="exit-btn" (click)="onExit()">Exit</button>
+         @if(isImageUploaded()){
+            <button class="upload-btn" (click)="onUploadImage()">Upload Photo</button>
+        }
+    </div> 
 </div>

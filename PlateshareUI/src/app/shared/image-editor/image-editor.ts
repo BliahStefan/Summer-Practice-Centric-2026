@@ -18,7 +18,7 @@ export class ImageEditor {
 
   protected imageError: string | null = null;
   private readonly allowedImageTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
-  private readonly maxImageSizeMB = 10;
+  private readonly maxImageSizeMB = 5;
 
   protected imageChangedEvent: Event | null = null;
   protected showCropper = false;
@@ -26,6 +26,8 @@ export class ImageEditor {
   protected scale = 1;
   protected transform = {};
   private croppedBlob: Blob | null = null;
+
+  private finishedUploading = false;
 
   constructor(
     private readonly photoService:PhotoService
@@ -141,6 +143,7 @@ export class ImageEditor {
         this.imageFile = new File([this.croppedBlob], 'recipe-image.png', { type: this.croppedBlob.type || 'image/png' });
       }
       this.showCropper = false;
+      this.finishedUploading = true;
     }
   
     cancelCrop(): void {
@@ -160,6 +163,10 @@ export class ImageEditor {
       }
 
       return this.photoService.uploadPhoto(this.imageFile,recipeId)
+    }
+
+    public isImageLoaded(){
+      return this.finishedUploading;
     }
 
 }
