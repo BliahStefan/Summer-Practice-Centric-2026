@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild,signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ImageCropperComponent, ImageCroppedEvent, LoadedImage } from 'ngx-image-cropper';
@@ -33,6 +33,8 @@ export class RecipeFormComponent {
     isNaN(Number(key)),
   );
 
+  protected readonly errorMessage = signal<string[] | null>(null);  
+
   protected selectedIngredients: RecipeIngredient[] = [];
 
   protected isSubmitting = false;
@@ -57,7 +59,7 @@ export class RecipeFormComponent {
     }),
     servings: new FormControl(0, {
       nonNullable: true,
-      validators: [Validators.required, minServings('Servings')],
+      validators: [Validators.required, minServings(1,'Servings')],
     }),
     cookTime: new FormControl(0, {
       nonNullable: true,

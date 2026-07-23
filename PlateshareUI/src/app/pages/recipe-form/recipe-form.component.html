@@ -1,16 +1,14 @@
 <div class="add-edit">
-  <!-- Page header -->
-  <div class="add-edit__header">
-    <div class="add-edit__header-inner">
-      <div class="add-edit__header-left">
-        <h1 class="add-edit__title heading">Add New Recipe</h1>
-        <p class="add-edit__subtitle">Share your culinary creation with the PlateShare community</p>
-      </div>
-    </div>
-  </div>
-
   <div class="add-edit__body">
     <div class="add-edit__body-inner">
+      @if (errorMessage()) {
+        <div class="error-list-container">
+          @for (msg of errorMessage(); track msg) {
+            <p class="error-line">{{ msg }}.</p>
+          }
+        </div>
+      }
+
       <form [formGroup]="recipeForm" class="add-edit__form" (ngSubmit)="onSubmit()">
         <!-- Main column -->
         <div class="add-edit__main">
@@ -133,6 +131,7 @@
               <span class="add-edit__error" *ngIf="recipeName.invalid && recipeName.touched">
                 <ng-container *ngIf="recipeName.errors?.['required']">Recipe title is required</ng-container>
                 <ng-container *ngIf="recipeName.errors?.['minLength']">{{ recipeName.errors?.['minLength']?.message }}</ng-container>
+                <ng-container *ngIf="recipeName.errors?.['maxLength']">{{ recipeName.errors?.['maxLength']?.message }}</ng-container>
               </span>
             </div>
 

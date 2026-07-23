@@ -4,7 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { signal } from '@angular/core';
-import { PasswordValidation } from '../../shared/validators/validators';
+import { confirmPasswordValidation, PasswordValidation } from '../../shared/validators/validators';
 
 @Component({
   selector: 'app-register',
@@ -17,11 +17,13 @@ export class RegisterComponent {
   protected readonly registerForm = new FormGroup({
     username: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(3), Validators.maxLength(20), Validators.pattern(/^[a-zA-Z0-9_-]+$/)] }),
     email:new FormControl('',{nonNullable:true,validators:[Validators.required,Validators.email]}),
-    password: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10), PasswordValidation] })
-  });
+    password: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10), PasswordValidation] }),
+    confirmPassword: new FormControl('', {nonNullable: true, validators: Validators.required})
+  }, {validators: confirmPasswordValidation});
 
   // Holds an error message to display when the API returns an error.
   protected readonly errorMessage = signal<string | null>(null);
+  protected isSubmitted = false;
 
   constructor(
     private readonly authService: AuthService,
@@ -40,8 +42,15 @@ export class RegisterComponent {
     return this.registerForm.get('password') as FormControl;
   }
 
+  get confirmPassword(): FormControl {
+    return this.registerForm.get('confirmPassword') as FormControl;
+  }
+
   protected onSubmit(): void {
+    this.isSubmitted = true;
+
     if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
       return;
     }
 

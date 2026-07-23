@@ -47,8 +47,11 @@
         @if (username.errors?.['minlength'] && username.touched) {
           <p class="error">Username must be at least 3 characters.</p>
         }
-        @if (username.errors?.['maxLength'] && username.touched) {
+        @if (username.errors?.['maxlength'] && username.touched) {
           <p class="error">Username must contain 20 maximum characters.</p>
+        }
+        @if (username.errors?.['pattern'] && username.touched) {
+          <p class="error">Username contains invalid characters.</p>
         }
       </div>
 
@@ -85,11 +88,22 @@
         }
       </div>
 
+      <div class="margin-bottom">
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="*********"/>
+        @if (confirmPassword.errors?.['required'] && confirmPassword.touched) {
+          <p class="error">Password confirmation is required.</p>
+        }
+        @if (registerForm.errors?.['confirmPassword'] && isSubmitted && confirmPassword.touched) {
+          <p class="error">{{registerForm.errors?.['confirmPassword'].message}}</p>
+        }
+      </div>
+
       @if ((errorMessage())) {
         <p class="error api-error">{{ errorMessage() }}</p>
       }
 
-      <button type="submit" [disabled]="registerForm.invalid">Create account</button>
+      <button type="submit">Create account</button>
 
       <p class="switch-link">
         Already have an account? <a routerLink="/login">Sign in</a>

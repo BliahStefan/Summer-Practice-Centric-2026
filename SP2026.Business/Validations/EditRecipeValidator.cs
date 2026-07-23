@@ -16,6 +16,7 @@ namespace SP2026.Business.Validations
 
             RuleFor(x => x.RecipeName)
                .NotEmpty().WithMessage("Recipe name is required.")
+               .MinimumLength(3).WithMessage("Recipe name must be at least 3 characters long.")
                .MaximumLength(30).WithMessage("Recipe name cannot exceed 30 characters.");
 
 
