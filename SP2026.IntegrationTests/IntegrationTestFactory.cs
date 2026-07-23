@@ -16,11 +16,15 @@ using System.Security.Claims;
 using Xunit;
 
 namespace SP2026.IntegrationTests;
-    public class IntegrationTestFactory : WebApplicationFactory<Program>, IAsyncLifetime
+public class UserId
+{
+    public static Guid userId = Guid.NewGuid();
+}
+public class IntegrationTestFactory : WebApplicationFactory<Program>, IAsyncLifetime
     {
     private DbConnection _dbConnection = null!;
     private Respawner _respawner = null!;
-    public string UserId { get; set; }
+    
 
     public string ConnectionString { get; set; } = "Server=(localdb)\\MSSQLLocalDB;Database=SP2026_Test;Trusted_Connection=True;TrustServerCertificate=True";
 
@@ -44,7 +48,7 @@ namespace SP2026.IntegrationTests;
             var ticket = new AuthenticationTicket(
                 new ClaimsPrincipal(new ClaimsIdentity(
                     [
-                        new Claim(ClaimTypes.NameIdentifier, UserId),
+                        new Claim(ClaimTypes.NameIdentifier, UserId.userId.ToString()),
                     new Claim(ClaimTypes.Role, "Admin")
                     ],
                     "Test")),
@@ -71,8 +75,6 @@ namespace SP2026.IntegrationTests;
             DbAdapter = DbAdapter.SqlServer,
             SchemasToInclude = ["dbo"]
         });
-
-        UserId = Guid.NewGuid().ToString();
     }
 
     public async Task ResetDatabaseAsync()

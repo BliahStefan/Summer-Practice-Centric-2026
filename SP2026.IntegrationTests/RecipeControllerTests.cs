@@ -18,7 +18,7 @@ namespace SP2026.IntegrationTests
         [Fact]
         public async Task CreateRecipe_WithValidData_ShouldReturnOkAndSaveToDatabase()
         {
-            var userId = Guid.NewGuid();
+            var userId = UserId.userId;
             var testEmail = "text@email.ro";
             var testPassword = "password";
 
@@ -35,23 +35,12 @@ namespace SP2026.IntegrationTests
             DbContext.Users.Add(user);
             await DbContext.SaveChangesAsync();
 
-            //var loginRequest = new LoginRequest
-            //{
-            //    Email = testEmail,
-            //    Password = testPassword,
-            //};
+            var loginRequest = new LoginRequest
+            {
+                Email = testEmail,
+                Password = testPassword,
+            };
 
-            //var loginRespone = await HttpClient.PostAsJsonAsync("api/Auth/login", loginRequest);
-            //loginRespone.IsSuccessStatusCode.Should().BeTrue($"Login response with status {loginRespone.StatusCode}");
-
-            //var authResponse = await loginRespone.Content.ReadFromJsonAsync<AuthResponse>();
-            //authResponse.Should().NotBeNull("AuthResponse is null");
-            //var token = authResponse?.AccessToken;
-            //token.Should().NotBeNullOrEmpty("Token is empty");
-
-            //HttpClient.DefaultRequestHeaders.Authorization =
-            //    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
-            // Arrange
             var ingredientId1 = Guid.NewGuid();
             var ingredientId2 = Guid.NewGuid();
 
@@ -103,7 +92,7 @@ namespace SP2026.IntegrationTests
             // Verifică că datele au fost salvate în baza de date
             var savedRecipe = DbContext.Recipes.FirstOrDefault(r => r.RecipeName == "Pasta Carbonara");
             savedRecipe.Should().NotBeNull();
-            savedRecipe!.Instructions.Should().Be("Classic Italian pasta dish");
+            savedRecipe!.Instructions.Should().Be(newRecipe.Instructions);
             savedRecipe.CookTime.Should().Be(15);
             savedRecipe.PrepTime.Should().Be(10);
             savedRecipe.Difficulty.Should().Be(Difficulty.Medium);
