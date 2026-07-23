@@ -1,10 +1,10 @@
 <h1>Welcome, {{ authService.user()?.username }} 👋</h1>
-<span class="sub-title">See how the app is doing 📊</span>
 
 <div class="chart-area">
   <div class="chart-container main-chart">
     <span class="stat-title">Recipe Postings</span>
     <div class="chart-control">
+      <label class="chart-control-label">Days for recipe date filtering:</label>
       <input type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter number of days"
         (input)="updateDays($event)" />
       <button (click)="updateChart()">Filter</button>
