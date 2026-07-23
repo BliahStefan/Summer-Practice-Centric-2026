@@ -29,46 +29,8 @@
 
               <h2 class="recipe-detail__hero-title">{{ recipe.recipeName | uppercase }}</h2>
             </div>
-
+            
             <div class="recipe-detail__hero-actions">
-              @if (isPopupOpen) {
-                <div class="modal-backdrop" (click)="closePopup()">
-                  <div class="modal-content" (click)="$event.stopPropagation()">
-                    <!-- Modal Header with Close Button -->
-                    <div class="modal-header">
-                      <h3>Recipe Photo</h3>
-                      <button class="close-btn" (click)="closePopup()">&times;</button>
-                    </div>
-                    <div
-                      class="dropzone"
-                      [class.dragover]="isDragging"
-                      (dragover)="onDragOver($event)"
-                      (dragleave)="onDragLeave($event)"
-                      (drop)="onDrop($event)"
-                      (click)="fileInput.click()"
-                    >
-                      <div class="upload-icon-circle">
-                        <mat-icon>cloud_upload</mat-icon>
-                      </div>
-                      <p class="upload-main-text">
-                        <strong>Drag & drop a photo</strong> or
-                        <span class="browse-text">click to browse</span>
-                      </p>
-                      <p class="upload-hint-text">
-                        PNG, JPG, WEBP · Max 5MB · Recommended 1200×800px
-                      </p>
-
-                      <input
-                        #fileInput
-                        type="file"
-                        style="display: none"
-                        accept="image/*"
-                        (change)="onFileSelected($event)"
-                      />
-                    </div>
-                  </div>
-                </div>
-              }
               
               @if (recipe.user.id === this.currentUserId() || isAdmin()) {
                 <button

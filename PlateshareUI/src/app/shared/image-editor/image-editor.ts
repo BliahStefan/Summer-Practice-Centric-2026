@@ -159,7 +159,7 @@ export class ImageEditor {
         return;
       }
 
-      this.photoService.uploadPhoto(this.imageFile,recipeId).subscribe();
+      return this.photoService.uploadPhoto(this.imageFile,recipeId)
     }
 
 }

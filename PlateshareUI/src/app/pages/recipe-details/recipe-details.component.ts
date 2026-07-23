@@ -14,6 +14,7 @@ import { PhotoService } from '../../services/photo.service';
 import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
 import { ErrorDialog } from '../../shared/error-dialog/error-dialog';
 import { DeletePopup } from './delete-popup/delete-popup';
+import { ImageEditorPopup } from './image-editor-popup/image-editor-popup';
 
 @Component({
   selector: 'app-recipe-details',
@@ -38,6 +39,7 @@ export class RecipeDetailsComponent {
     private readonly dialog: MatDialog,
     private readonly errorDialog: MatDialog,
     private readonly deleteDialog: MatDialog,
+    private readonly imageDialog:MatDialog
   ) {
     this.recipe$ = this.route.params.pipe(
       map((params) => `${params['id']}`),
@@ -61,83 +63,16 @@ export class RecipeDetailsComponent {
   }
 
   addPhoto(): void {
-    this.isPopupOpen = true;
-  }
-
-  closePopup(): void {
-    this.isPopupOpen = false;
-    this.isDragging = false;
-  }
-  onDragOver(event: DragEvent): void {
-    event.preventDefault();
-    this.isDragging = true;
-  }
-
-  onDragLeave(event: DragEvent): void {
-    event.preventDefault();
-    this.isDragging = false;
-  }
-
-  onDrop(event: DragEvent): void {
-    event.preventDefault();
-    this.isDragging = false;
-
-    if (event.dataTransfer?.files && event.dataTransfer.files.length > 0) {
-      const file = event.dataTransfer.files[0];
-      this.handleFile(file);
-    }
-  }
-
-  onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      const file = input.files[0];
-      this.handleFile(file);
-    }
-  }
-
-  private handleFile(file: File): void {
-    if (!this.photoService.isValidImage(file)) {
-      alert('The selected file is not a valid image or exceeds the 10MB limit.');
-      return;
-    }
-
-    if (this.currentRecipeId) {
-      this.uploadPhoto(file);
-    }
-  }
-
-  private uploadPhoto(file: File): void {
-    let extension = file.name.split('.')[1];
-
-    if (extension !== 'png' && extension !== 'jpg' && extension != 'jpeg') {
-      this.openErrorPopup({
-        title: 'Invalid Image Extension',
-        description: 'Accepted image formats png,jpg and jpeg',
+    if(this.currentRecipeId !== ''){
+      console.log(this.currentRecipeId);
+      this.imageDialog.open(ImageEditorPopup,{
+        data:this.currentRecipeId,
+        width: '500px',
+        maxHeight: '80vh',
       });
-      return;
     }
-
-    let fileSize = file.size;
-    if (fileSize > 5242880) {
-      this.openErrorPopup({
-        title: 'Invalid Image Size',
-        description: 'Image size must be under 5 MB',
-      });
-      return;
-    }
-
-    this.photoService.uploadPhoto(file, this.currentRecipeId).subscribe({
-      next: (response) => {
-        console.log('Image uploaded successfully:', response);
-        this.isPopupOpen = false;
-        window.location.reload();
-      },
-      error: (err: any) => {
-        console.error('Failed to upload image:', err);
-      },
-    });
   }
+
 
   goToEditRecipe(id: string): void {
     this.router.navigate(['edit-recipe', id]);
@@ -153,7 +88,7 @@ export class RecipeDetailsComponent {
           this.deleteDialog.closeAll();
           this.errorDialog.open(ErrorDialog, {
             data: { title: "Recipe deleted", description: "" },
-            width: '500px',
+            width: '300px',
             maxHeight: '80vh',
           });
         },
@@ -183,7 +118,7 @@ export class RecipeDetailsComponent {
           this.deletePhoto(photoId);
         },
       },
-      width: '500px',
+      width: '300px',
       maxHeight: '80vh',
     });
   }
@@ -214,7 +149,7 @@ export class RecipeDetailsComponent {
   openErrorPopup(message: { title: string; description: string }): void {
     this.errorDialog.open(ErrorDialog, {
       data: message,
-      width: '500px',
+      width: '300px',
       maxHeight: '80vh',
     });
   }
