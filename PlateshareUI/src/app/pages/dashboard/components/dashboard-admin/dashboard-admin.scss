@@ -27,17 +27,21 @@ h2 {
     align-self: flex-start; 
 }
 
+.cat-title{
+    margin-top: 20px;
+}
+
 .cards {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
     max-width: 300px; 
 }
 
 .card {
     width: 100%;
-    min-height: 90px;
+    height: 5rem;
     transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
     background-color: var(--secondary-foreground);
     color: var(--primary);
@@ -133,3 +137,8 @@ app-dashboard-category-chart {
     padding-bottom: 18px;
 }
 
+.icon{
+    font-size: 40px;
+    height: 40px;
+    width: 40px;
+}

@@ -17,48 +17,40 @@
     <span class="stat-title">General Statistics</span>
     <mat-card class="card">
       <mat-card-content>
-        <mat-icon>groups</mat-icon>
-        <div>
+        <mat-icon class="icon">groups</mat-icon>
           @if (users$ | async; as users) {
           <p class="number-disp">{{ users.length }}</p>
           } @else {
           <p>Loading...</p>
           }
           <span class="title">Users</span>
-        </div>
-
       </mat-card-content>
     </mat-card>
 
     <mat-card class="card">
       <mat-card-content>
-        <mat-icon>food_bank</mat-icon>
-        <div>
+        <mat-icon class="icon">food_bank</mat-icon>
           @if (recipes$ | async; as recipes) {
           <p class="number-disp">{{ recipes.items?.length}}</p>
           } @else {
           <p>Loading...</p>
           }
           <span class="title">Recipes</span>
-        </div>
       </mat-card-content>
     </mat-card>
 
     <mat-card class="card">
       <mat-card-content>
-        <mat-icon>photo_library</mat-icon>
-        <div>
+        <mat-icon class="icon">photo_library</mat-icon>
           @if (photos$ | async; as photos) {
           <p class="number-disp">{{ photos.length }}</p>
           } @else {
           <p>Loading...</p>
           }
           <span class="title">Photos</span>
-        </div>
-
       </mat-card-content>
     </mat-card>
-    <span class="stat-title">Recipes by Category</span>
+    <span class="stat-title cat-title">Recipes by Category</span>
     <app-dashboard-category-chart class="chart"></app-dashboard-category-chart>
   </div>
 </div>
