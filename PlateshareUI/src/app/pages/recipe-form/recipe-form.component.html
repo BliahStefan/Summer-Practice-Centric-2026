@@ -14,8 +14,10 @@
       <form [formGroup]="recipeForm" class="add-edit__form" (ngSubmit)="onSubmit()">
         <!-- Main column -->
         <div class="add-edit__main">
-
+          <app-image-editor></app-image-editor>
           <!-- Image upload zone -->
+
+          <!--
           <div class="add-edit__section">
             <h2 class="add-edit__section-title heading">Recipe Photo</h2>
 
@@ -114,7 +116,7 @@
               </div>
             </div>
           </div>
-
+          -->
           <div class="add-edit__section">
             <h2 class="add-edit__section-title heading">Basic Information</h2>
 
@@ -269,7 +271,7 @@
               prepTime: prepTime.value,
               cookTime: cookTime.value,
               servings: servings.value,
-              imageUrl: imagePreview
+              imageUrl: imagePreview()
             }"></app-recipe-card>
           </div>
         </aside>
