@@ -13,22 +13,21 @@ import { Popup } from '../popup/popup';
 import { PhotoService } from '../../services/photo.service';
 import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
 import { ErrorDialog } from '../../shared/error-dialog/error-dialog';
-
+import { DeletePopup } from './delete-popup/delete-popup';
 
 @Component({
   selector: 'app-recipe-details',
   imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule],
   templateUrl: './recipe-details.component.html',
-  styleUrl: './recipe-details.component.scss'
+  styleUrl: './recipe-details.component.scss',
 })
 export class RecipeDetailsComponent {
   protected readonly recipe$;
   protected isPopupOpen = false;
-  protected isDragging = false; 
+  protected isDragging = false;
   private currentRecipeId: string = '';
-  protected servings:number = 0;
-  protected ingredients?:RecipeIngredient[];
-  
+  protected servings: number = 0;
+  protected ingredients?: RecipeIngredient[];
 
   constructor(
     private readonly route: ActivatedRoute,
@@ -37,18 +36,19 @@ export class RecipeDetailsComponent {
     private readonly authService: AuthService,
     private readonly photoService: PhotoService,
     private readonly dialog: MatDialog,
-    private readonly errorDialog:MatDialog
+    private readonly errorDialog: MatDialog,
+    private readonly deleteDialog: MatDialog,
   ) {
     this.recipe$ = this.route.params.pipe(
-      map(params => `${params['id']}`),
-      switchMap(id => this.recipeService.getRecipeById(id)),
-      tap(recipe => {
+      map((params) => `${params['id']}`),
+      switchMap((id) => this.recipeService.getRecipeById(id)),
+      tap((recipe) => {
         if (recipe) {
           this.currentRecipeId = recipe.id;
           this.servings = recipe.servings;
           this.ingredients = recipe.recipeIngredients;
         }
-      })
+      }),
     );
   }
 
@@ -108,40 +108,34 @@ export class RecipeDetailsComponent {
   }
 
   private uploadPhoto(file: File): void {
-    let extension = file.name.split(".")[1];
+    let extension = file.name.split('.')[1];
 
-    if(extension !== 'png' && extension !== 'jpg' && extension != 'jpeg'){
-      this.openErrorPopup({title:"Invalid Image Extension", description:"Accepted image formats png,jpg and jpeg"});
+    if (extension !== 'png' && extension !== 'jpg' && extension != 'jpeg') {
+      this.openErrorPopup({
+        title: 'Invalid Image Extension',
+        description: 'Accepted image formats png,jpg and jpeg',
+      });
       return;
     }
 
     let fileSize = file.size;
-    if(fileSize > 5242880){
-      this.openErrorPopup({title:"Invalid Image Size",description:"Image size must be under 5 MB"});
+    if (fileSize > 5242880) {
+      this.openErrorPopup({
+        title: 'Invalid Image Size',
+        description: 'Image size must be under 5 MB',
+      });
       return;
-    } 
-    
+    }
+
     this.photoService.uploadPhoto(file, this.currentRecipeId).subscribe({
       next: (response) => {
         console.log('Image uploaded successfully:', response);
         this.isPopupOpen = false;
-        window.location.reload(); 
+        window.location.reload();
       },
       error: (err: any) => {
         console.error('Failed to upload image:', err);
-      }
-    });
-  }
-
-
-  deletePhoto(photoId:string){
-    this.photoService.deletePhoto(photoId).subscribe({
-      next: (isDeleted) =>{
-        this.reloadPage();
       },
-      error: (err) => {
-        console.error('Delete failed',err);
-      }
     });
   }
 
@@ -149,14 +143,59 @@ export class RecipeDetailsComponent {
     this.router.navigate(['edit-recipe', id]);
   }
 
-  deleteRecipe(recipeId:string){
+  onDeleteRecipe(recipeId: string) {
+    this.deleteDialog.open(DeletePopup, {
+      data: {
+        title: 'Recipe Deletion',
+        description: 'Are you sure you want to delete this recipe?',
+        onYesClick: () => {
+          this.deleteRecipe(recipeId);
+          this.deleteDialog.closeAll();
+          this.errorDialog.open(ErrorDialog, {
+            data: { title: "Recipe deleted", description: "" },
+            width: '500px',
+            maxHeight: '80vh',
+          });
+        },
+      },
+      width: '500px',
+      maxHeight: '80vh',
+    });
+  }
+
+  deleteRecipe(recipeId: string) {
     this.recipeService.deleteRecipe(recipeId).subscribe({
-      next: (isDeleted) =>{
+      next: (isDeleted) => {
         this.router.navigate(['recipes']);
       },
       error: (err) => {
-        console.error('Delete failed',err);
-      }
+        console.error('Delete failed', err);
+      },
+    });
+  }
+
+  onDeletePhoto(photoId: string) {
+    this.deleteDialog.open(DeletePopup, {
+      data: {
+        title: 'Photo Deletion',
+        description: 'Are you sure you want to delete this photo?',
+        onYesClick: () => {
+          this.deletePhoto(photoId);
+        },
+      },
+      width: '500px',
+      maxHeight: '80vh',
+    });
+  }
+
+  deletePhoto(photoId: string) {
+    this.photoService.deletePhoto(photoId).subscribe({
+      next: (isDeleted) => {
+        this.reloadPage();
+      },
+      error: (err) => {
+        console.error('Delete failed', err);
+      },
     });
   }
 
@@ -168,18 +207,17 @@ export class RecipeDetailsComponent {
     this.dialog.open(Popup, {
       data: { recipe },
       width: '500px',
-      maxHeight: '80vh'
+      maxHeight: '80vh',
     });
   }
 
-  openErrorPopup(message:{title:string,description:string}):void{
-    this.errorDialog.open(ErrorDialog,{
-      data:message,
+  openErrorPopup(message: { title: string; description: string }): void {
+    this.errorDialog.open(ErrorDialog, {
+      data: message,
       width: '500px',
-      maxHeight: '80vh'
-    })
+      maxHeight: '80vh',
+    });
   }
-  
 
   backToRecipes(): void {
     this.router.navigate(['recipes']);
@@ -187,12 +225,11 @@ export class RecipeDetailsComponent {
 
   //scale servings part
 
-  lessServings(){
-    if(this.servings > 1)
-      this.servings--;
+  lessServings() {
+    if (this.servings > 1) this.servings--;
   }
 
-  moreServings(){
+  moreServings() {
     this.servings++;
   }
 }

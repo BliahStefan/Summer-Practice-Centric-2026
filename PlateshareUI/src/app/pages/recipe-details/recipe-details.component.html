@@ -79,7 +79,7 @@
                   <mat-icon>edit</mat-icon>
                   <span>Edit</span>
                 </button>
-              }
+              } 
               <button class="recipe-detail__action-btn recipe-detail__action-btn--download"
                   type="button" (click)="openIngredientsPopup(recipe)">
                 <mat-icon>list</mat-icon>
@@ -89,7 +89,7 @@
                 <button
                   class="recipe-detail__action-btn recipe-detail__action-btn--delete"
                   type="button"
-                  (click)="deleteRecipe(recipe.id)"
+                  (click)="onDeleteRecipe(recipe.id)"
                 >
                   <mat-icon>delete</mat-icon>
                   <span>Delete</span>
@@ -189,7 +189,7 @@
                 <div class="gallery-item">
                   @if(isAdmin() || photo.user.id === currentUserId()){
                     <button class="photo-delete-btn"
-                            (click)="deletePhoto(photo.id)">
+                            (click)="onDeletePhoto(photo.id)">
                       <mat-icon>
                         delete
                       </mat-icon>

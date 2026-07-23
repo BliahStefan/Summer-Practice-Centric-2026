@@ -1,1 +1,12 @@
-<p>delete-popup works!</p>
+<div class="error-dialog">
+    <h2 mat-dialog-title> {{ data.title }}</h2>
+
+    <mat-dialog-content>
+        <p> {{ data.description }}</p>
+    </mat-dialog-content>
+
+    <div class="dialog-actions-custom">
+        <button class="btn-custom-cancel" type="button" (click)="onNoClick()">No</button>
+        <button class="btn-custom-yes" type="button" (click)="data.onYesClick()">Yes</button>
+    </div>
+</div>
