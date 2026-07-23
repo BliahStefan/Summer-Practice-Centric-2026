@@ -19,7 +19,7 @@
             "
             [alt]="recipe.recipeName"
           />
-
+          
           <div class="recipe-detail__hero-overlay">
             <div class="recipe-detail__hero-content">
               <div class="recipe-detail__hero-badges">
@@ -69,11 +69,7 @@
                   </div>
                 </div>
               }
-              <button class="recipe-detail__action-btn recipe-detail__action-btn--download"
-                  type="button" (click)="openIngredientsPopup(recipe)">
-                <mat-icon>list</mat-icon>
-                <span>View Ingredients & Download PDF</span>
-              </button>
+              
               @if (recipe.user.id === this.currentUserId() || isAdmin()) {
                 <button
                   class="recipe-detail__action-btn recipe-detail__action-btn--edit"
@@ -83,8 +79,15 @@
                   <mat-icon>edit</mat-icon>
                   <span>Edit</span>
                 </button>
+              }
+              <button class="recipe-detail__action-btn recipe-detail__action-btn--download"
+                  type="button" (click)="openIngredientsPopup(recipe)">
+                <mat-icon>list</mat-icon>
+                <span>View Ingredients & Download PDF</span>
+              </button>
+              @if (recipe.user.id === this.currentUserId() || isAdmin()) {
                 <button
-                  class="recipe-detail__action-btn recipe-detail__action-btn--edit"
+                  class="recipe-detail__action-btn recipe-detail__action-btn--delete"
                   type="button"
                   (click)="deleteRecipe(recipe.id)"
                 >
