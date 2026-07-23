@@ -2,7 +2,7 @@
 
 import { Component, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { map, switchMap, tap } from 'rxjs';
+import { map, switchMap, tap, Observable } from 'rxjs';
 import { RecipeService } from '../../services/recipe.service';
 import { CommonModule } from '@angular/common';
 import { Category, categoryNameToNumber } from '../../shared/enums/category.enum';
@@ -11,20 +11,32 @@ import { Measurement, measurementNameToNumber } from '../../shared/enums/measurm
 import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
 import { IngredientSearch } from '../ingredient-search/ingredient-search';
 import { EditRecipeRequest } from '../../models/edit-recipe-request.interface';
+import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { maxLengthValidator, minLengthValidator, minMinutes, minServings, mustSelectOption } from '../../shared/validators/validators';
 
 @Component({
   selector: 'app-edit-recipe',
-  imports: [CommonModule, IngredientSearch],
+  imports: [CommonModule, IngredientSearch, ReactiveFormsModule],
   templateUrl: './edit-recipe.html',
   styleUrl: './edit-recipe.scss',
 })
 export class EditRecipe {
-  protected readonly recipe$;
+  protected readonly recipe$: Observable<any>;
 
   protected readonly categories = Object.values(Category).filter(k => isNaN(Number(k)));
   protected readonly difficulties = Object.values(Difficulty).filter(k => isNaN(Number(k)));
   protected readonly unitOptions = Object.keys(Measurement).filter(k => isNaN(Number(k)));
   protected readonly errorMessage = signal<string | null>(null);  
+
+  protected readonly editRecipeForm = new FormGroup({
+    recipeName: new FormControl('', { nonNullable: true, validators: [Validators.required, maxLengthValidator(30, 'Recipe title'), minLengthValidator(3, 'Recipe Title')] }),
+    category: new FormControl('', { nonNullable: true, validators: [Validators.required, mustSelectOption('category')] }),
+    difficulty: new FormControl('', { nonNullable: true, validators: [Validators.required, mustSelectOption('difficulty')] }),
+    instructions: new FormControl('', { nonNullable: true, validators: [Validators.required, minLengthValidator(100, 'Instructions')] }),
+    servings: new FormControl(0, { nonNullable: true, validators: [Validators.required, minServings(1, 'Servings')] }),
+    cookTime: new FormControl(0, { nonNullable: true, validators: [Validators.required, minMinutes(1, 'Cook time')] }),
+    prepTime: new FormControl(0, { nonNullable: true, validators: [Validators.required, minMinutes(1, 'Prep time')] })
+  });
 
   protected selectedIngredients: RecipeIngredient[] = [];
   private originalIngredients: RecipeIngredient[] = [];
@@ -35,29 +47,45 @@ export class EditRecipe {
     private readonly router: Router,
     private readonly recipeService: RecipeService
   ) {
-    this.recipe$ = this.route.params.pipe(
-      map(params => `${params['id']}`),
-      switchMap(id => {
-        this.recipeId = id;
-        return this.recipeService.getRecipeById(id);
-      }),
-      tap(recipe => {
-        if (this.originalIngredients.length === 0 && recipe.recipeIngredients.length > 0) {
-          // Backend-ul trimite measurementUnit ca string (ex: "Gram") — convertim la număr,
-          // ca să fie consistent cu ce emite app-ingredient-search.
-          const normalized = recipe.recipeIngredients.map(ri => ({
-            ingredientId: ri.ingredientId,
-            name: ri.name,
-            quantity: ri.quantity,
-            measurementUnit: measurementNameToNumber(ri.measurementUnit as unknown as string)
-          }));
+      this.recipe$ = this.route.params.pipe(
+        map(params => `${params['id']}`),
+        switchMap(id => {
+          this.recipeId = id;
+          return this.recipeService.getRecipeById(id);
+        }),
+        tap((recipe: any) => {
+          this.editRecipeForm.patchValue({
+            recipeName: recipe.recipeName,
+            category: recipe.category, 
+            difficulty: recipe.difficulty,
+            instructions: recipe.instructions,
+            servings: recipe.servings,
+            cookTime: recipe.cookTime,
+            prepTime: recipe.prepTime
+          });
 
-          this.originalIngredients = [...normalized];
-          this.selectedIngredients = [...normalized];
-        }
-      })
-    );
-  }
+          if (this.originalIngredients.length === 0 && recipe.recipeIngredients?.length > 0) {
+            const normalized = recipe.recipeIngredients.map((ri: any) => ({
+              ingredientId: ri.ingredientId,
+              name: ri.name,
+              quantity: ri.quantity,
+              measurementUnit: measurementNameToNumber(ri.measurementUnit as unknown as string)
+            }));
+
+            this.originalIngredients = [...normalized];
+            this.selectedIngredients = [...normalized];
+          }
+        })
+      );
+    }
+
+  get recipeName(): FormControl { return this.editRecipeForm.get('recipeName') as FormControl; }
+  get category(): FormControl { return this.editRecipeForm.get('category') as FormControl; }
+  get difficulty(): FormControl { return this.editRecipeForm.get('difficulty') as FormControl; }
+  get instructions(): FormControl { return this.editRecipeForm.get('instructions') as FormControl; }
+  get servings(): FormControl { return this.editRecipeForm.get('servings') as FormControl; }
+  get cookTime(): FormControl { return this.editRecipeForm.get('cookTime') as FormControl; }
+  get prepTime(): FormControl { return this.editRecipeForm.get('prepTime') as FormControl; }
 
   //check if the selected ingredient already exists in the recipe
   handleSelection(event: { id: string; name: string; quantity: number; unit: number }): void {
@@ -89,15 +117,9 @@ export class EditRecipe {
     return Measurement[unit] ?? 'Unknown';
   }
 
-  onSubmit(form: HTMLFormElement): void {
+  onSubmit(): void {
   
-    const recipeName = (form.querySelector('#recipeTitle') as HTMLInputElement).value;
-    const categoryName = (form.querySelector('#category') as HTMLSelectElement).value;
-    const difficultyName = (form.querySelector('#difficulty') as HTMLSelectElement).value;
-    const prepTime = Number((form.querySelector('#prepTime') as HTMLInputElement).value);
-    const cookTime = Number((form.querySelector('#cookTime') as HTMLInputElement).value);
-    const servings = Number((form.querySelector('#servings') as HTMLInputElement).value);
-    const instructions = (form.querySelector('#instructions') as HTMLTextAreaElement).value;
+    const formValues = this.editRecipeForm.getRawValue();
 
     const currentIds = this.selectedIngredients.map(i => i.ingredientId);
     const removedIngredients = this.originalIngredients
@@ -112,13 +134,13 @@ export class EditRecipe {
 
     const editRequest: EditRecipeRequest = {
       id: this.recipeId,
-      recipeName,
-      category: categoryNameToNumber(categoryName),
-      difficulty: difficultyNameToNumber(difficultyName),
-      prepTime,
-      cookTime,
-      servings,
-      instructions,
+      recipeName: formValues.recipeName,
+      category: categoryNameToNumber(formValues.category),
+      difficulty: difficultyNameToNumber(formValues.difficulty),
+      prepTime: formValues.prepTime,
+      cookTime: formValues.cookTime,
+      servings: formValues.servings,
+      instructions: formValues.instructions,
       addedIngredients,
       removedIngredients
     };
@@ -134,6 +156,8 @@ export class EditRecipe {
         .filter((m: string) => m.length > 0);
 
         this.errorMessage.set(messages);
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
   }
