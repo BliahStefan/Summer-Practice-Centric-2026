@@ -1,26 +1,26 @@
-﻿using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using SP2026.Infrastructure;
-using System.Linq;
-using Xunit;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using Respawn;
+using SP2026.Infrastructure;
 using System.Data.Common;
 using System.Security.Claims;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
+using Xunit;
 
 namespace SP2026.IntegrationTests;
     public class IntegrationTestFactory : WebApplicationFactory<Program>, IAsyncLifetime
     {
     private DbConnection _dbConnection = null!;
     private Respawner _respawner = null!;
+    public string UserId { get; set; }
 
     public string ConnectionString { get; set; } = "Server=(localdb)\\MSSQLLocalDB;Database=SP2026_Test;Trusted_Connection=True;TrustServerCertificate=True";
 
@@ -42,11 +42,17 @@ namespace SP2026.IntegrationTests;
             var mockEvaluator = new Mock<IPolicyEvaluator>();
 
             var ticket = new AuthenticationTicket(
-                new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Role, "RequireAdminRole")], "Test")),
+                new ClaimsPrincipal(new ClaimsIdentity(
+                    [
+                        new Claim(ClaimTypes.NameIdentifier, UserId),
+                    new Claim(ClaimTypes.Role, "Admin")
+                    ],
+                    "Test")),
                 "TestScheme");
 
             mockEvaluator.Setup(x => x.AuthenticateAsync(It.IsAny<AuthorizationPolicy>(), It.IsAny<HttpContext>()))
                 .ReturnsAsync(AuthenticateResult.Success(ticket));
+
             mockEvaluator.Setup(x => x.AuthorizeAsync(It.IsAny<AuthorizationPolicy>(), It.IsAny<AuthenticateResult>(), It.IsAny<HttpContext>(), It.IsAny<object>()))
                 .ReturnsAsync(PolicyAuthorizationResult.Success());
 
@@ -65,6 +71,8 @@ namespace SP2026.IntegrationTests;
             DbAdapter = DbAdapter.SqlServer,
             SchemasToInclude = ["dbo"]
         });
+
+        UserId = Guid.NewGuid().ToString();
     }
 
     public async Task ResetDatabaseAsync()
