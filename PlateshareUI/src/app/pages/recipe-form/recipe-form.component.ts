@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ImageCropperComponent, ImageCroppedEvent, LoadedImage } from 'ngx-image-cropper';
@@ -15,7 +15,8 @@ import {
   minMinutes,
   minServings,
   minLengthValidator,
-  mustSelectOption
+  mustSelectOption,
+  maxLengthValidator
 } from '../../shared/validators/validators';
 import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
 
@@ -36,6 +37,8 @@ export class RecipeFormComponent {
   protected readonly categoryOptions = Object.values(Category).filter(key => isNaN(Number(key)));
   protected readonly difficultyOptions = Object.values(Difficulty).filter(key => isNaN(Number(key)));
 
+  protected readonly errorMessage = signal<string[] | null>(null);  
+
   protected selectedIngredients: RecipeIngredient[] = [];
 
   protected imagePreview: string | null = null;
@@ -45,7 +48,7 @@ export class RecipeFormComponent {
 
   protected imageError: string | null = null;
   private readonly allowedImageTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
-  private readonly maxImageSizeMB = 10;
+  private readonly maxImageSizeMB = 5;
 
   protected imageChangedEvent: Event | null = null;
   protected showCropper = false;
@@ -55,13 +58,13 @@ export class RecipeFormComponent {
   private croppedBlob: Blob | null = null;
 
   protected readonly recipeForm = new FormGroup({
-    recipeName: new FormControl('', { nonNullable: true, validators: [Validators.required, minLengthValidator(3, 'Recipe title')] }),
+    recipeName: new FormControl('', { nonNullable: true, validators: [Validators.required, maxLengthValidator(30, 'Recipe title'), minLengthValidator(3, 'Recipe Title')] }),
     category: new FormControl('', { nonNullable: true, validators: [mustSelectOption('category')] }),
     difficulty: new FormControl('', { nonNullable: true, validators: [mustSelectOption('difficulty')] }),
     instructions: new FormControl('', { nonNullable: true, validators: [Validators.required, minLengthValidator(100, 'Instructions')] }),
-    servings: new FormControl(0, { nonNullable: true, validators: [Validators.required, minServings('Servings')] }),
-    cookTime: new FormControl(0, { nonNullable: true, validators: [Validators.required, minMinutes(10, 'Cook time')] }),
-    prepTime: new FormControl(0, { nonNullable: true, validators: [Validators.required, minMinutes(10, 'Prep time')] })
+    servings: new FormControl(0, { nonNullable: true, validators: [Validators.required, minServings(1, 'Servings')] }),
+    cookTime: new FormControl(0, { nonNullable: true, validators: [Validators.required, minMinutes(1, 'Cook time')] }),
+    prepTime: new FormControl(0, { nonNullable: true, validators: [Validators.required, minMinutes(1, 'Prep time')] })
   });
 
   constructor(
@@ -233,11 +236,8 @@ export class RecipeFormComponent {
 
     if (this.recipeForm.invalid || this.selectedIngredients.length === 0 || !this.imageFile) {
       this.recipeForm.markAllAsTouched();
-      return;
-    }
-    
-    if (this.recipeForm.invalid || this.selectedIngredients.length === 0) {
-      this.recipeForm.markAllAsTouched();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -259,11 +259,29 @@ export class RecipeFormComponent {
       }))
     };
 
-    this.recipeService.createRecipe(recipe as unknown as Recipe).subscribe(created => {
-      if (this.imageFile) {
-        this.photoService.uploadPhoto(this.imageFile, created.id).subscribe();
+    this.recipeService.createRecipe(recipe as unknown as Recipe).subscribe({
+      next: (created) => {
+
+        if (this.imageFile) {
+          this.photoService.uploadPhoto(this.imageFile, created.id).subscribe();
+        }
+
+        this.router.navigate(['/recipes', created.id]);
+      },
+      error: (err) => {
+        this.isSubmitting = false;
+
+        const message = err?.error?.error || "There was an error. Try again later";
+
+        const messages = message
+          .split('.')
+          .map((m: string) => m.trim())
+          .filter((m: string) => m.length > 0);
+
+        this.errorMessage.set(messages);
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      this.router.navigate(['/recipes', created.id]);
     });
   }
 
