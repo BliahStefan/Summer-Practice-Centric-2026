@@ -17,7 +17,7 @@ export class ImageEditor {
   protected isSubmitting = false;
 
   protected imageError: string | null = null;
-  private readonly allowedImageTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+  private readonly allowedImageTypes = ['image/png', 'image/jpeg', 'image/jpg'];
   private readonly maxImageSizeMB = 5;
 
   protected imageChangedEvent: Event | null = null;
