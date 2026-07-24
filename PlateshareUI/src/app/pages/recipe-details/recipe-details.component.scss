@@ -609,7 +609,7 @@
 .recipe-detail__servings button{
   color:var(--background);
   font-size: medium;
-  font-weight: 500;
+  font-weight: 600;
   background-color: var(--primary);
   border-radius: 6px;
   cursor: pointer;
@@ -618,4 +618,15 @@
     box-shadow: 0 8px 20px rgba(190, 77, 37, 0.12);
     border-color: #be4d25;
   }
+}
+
+.comment-section{
+  margin-top: 1rem;
+  padding: 2rem;
+  border: 1px solid #e4b8a0;
+  border-radius: 14px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }

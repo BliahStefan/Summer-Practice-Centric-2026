@@ -15,10 +15,11 @@ import { ErrorDialog } from '../../shared/error-dialog/error-dialog';
 import { DeletePopup } from './delete-popup/delete-popup';
 import { ImageEditorPopup } from './image-editor-popup/image-editor-popup';
 import { RecipePhoto } from '../../models/recipe.photo.interface';
+import { CommentSection } from './comment-section/comment-section';
 
 @Component({
   selector: 'app-recipe-details',
-  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule],
+  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule,CommentSection],
   templateUrl: './recipe-details.component.html',
   styleUrl: './recipe-details.component.scss',
 })
@@ -171,7 +172,6 @@ export class RecipeDetailsComponent implements OnInit {
   }
 
   //scale servings part
-
   lessServings() {
     if (this.servings > 1) this.servings--;
   }

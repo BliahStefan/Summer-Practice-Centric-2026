@@ -1,0 +1,33 @@
+import { Component, input, OnInit } from '@angular/core';
+import { AuthService } from '../../../services/auth.service';
+import { CommentService } from '../../../services/comment.service';
+import { BehaviorSubject, Observable, shareReplay, switchMap } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
+
+@Component({
+  selector: 'app-comment-section',
+  imports: [AsyncPipe],
+  templateUrl: './comment-section.html',
+  styleUrl: './comment-section.scss',
+})
+export class CommentSection implements OnInit {
+  //signals
+  recipeId = input<string>('');
+  userId = input<string>('');
+
+  //observables
+  protected comments$?: Observable<Comment[]>;
+  private refreshComments$ = new BehaviorSubject<void>(undefined);
+
+  ngOnInit(): void {
+    this.comments$ = this.refreshComments$.pipe(
+      switchMap(() => this.commentService.getRecipeComments(this.recipeId())),
+      shareReplay(1),
+    );
+  }
+
+  constructor(
+    protected authService: AuthService,
+    protected commentService: CommentService,
+  ) {}
+}

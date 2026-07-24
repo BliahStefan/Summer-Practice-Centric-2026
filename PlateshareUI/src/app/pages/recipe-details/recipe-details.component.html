@@ -2,7 +2,7 @@
   <mat-card-content>
     @if (recipe$ | async; as recipe) {
     <div class="recipe-detail">
-      <div class="recipe-detail__back-bar">
+      <div class="recipe-detail__back-bar"> 
         <button class="recipe-detail__back-btn" type="button" (click)="backToRecipes()">
           <mat-icon>arrow_back</mat-icon>
           <span>Back to Recipes</span>
@@ -164,5 +164,9 @@
     } @else {
     <p class="empty-state">Loading recipe details...</p>
     }
+    <div class="comment-section">
+        <app-comment-section></app-comment-section>
+    </div>
   </mat-card-content>
 </mat-card>
+
