@@ -69,7 +69,9 @@
               </div>
               <div>
                 <div class="recipe-detail__author-name">
-                  {{ recipe.user?.username || 'Unknown author' }}
+                  <a class="recipe-detail__author-name" [routerLink]="['/profile', recipe.user?.username]">
+  {{ recipe.user?.username || 'Unknown author' }}
+</a>
                 </div>
                 <div class="recipe-detail__author-label">Recipe author</div>
               </div>

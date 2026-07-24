@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { RecipeCard } from '../../shared/recipe-card/recipe-card';
 import { RecipeService } from '../../services/recipe.service';
 import { AuthService } from '../../services/auth.service';
 import { RecipeListItem } from '../../models/recipe.list.item.interface';
 import { UserService } from '../../services/user.service';
+
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -18,8 +19,12 @@ export class Profile implements OnInit {
   private readonly recipeService = inject(RecipeService);
   private readonly authService = inject(AuthService);
   private readonly userService = inject(UserService);
+  private readonly route = inject(ActivatedRoute);
 
-  protected readonly user = this.authService.user;
+  protected readonly loggedInUser = this.authService.user;
+
+  protected readonly viewedUsername = signal<string>('');
+  protected readonly isOwnProfile = signal(true);
 
   protected isEditingName = false;
   protected editedName = '';
@@ -33,12 +38,27 @@ export class Profile implements OnInit {
   protected readonly pageSizeOptions = [3, 6, 9];
 
   ngOnInit(): void {
-    this.loadMyRecipes();
+    this.route.paramMap.subscribe(params => {
+      const usernameParam = params.get('username');
+      const currentUser = this.loggedInUser();
+
+      this.pageIndex.set(0);
+
+      if (!usernameParam || usernameParam === currentUser?.username) {
+        this.isOwnProfile.set(true);
+        this.viewedUsername.set(currentUser?.username ?? '');
+      } else {
+        this.isOwnProfile.set(false);
+        this.viewedUsername.set(usernameParam);
+      }
+
+      this.loadRecipes();
+    });
   }
 
-
   startEditName(): void {
-    this.editedName = this.user()?.username ?? '';
+    if (!this.isOwnProfile()) return;
+    this.editedName = this.loggedInUser()?.username ?? '';
     this.isEditingName = true;
   }
 
@@ -48,7 +68,7 @@ export class Profile implements OnInit {
 
   saveName(): void {
     const newName = this.editedName.trim();
-    const current = this.user();
+    const current = this.loggedInUser();
     if (newName === '' || !current) {
       return;
     }
@@ -56,7 +76,10 @@ export class Profile implements OnInit {
     this.userService.updateUser(current.id, newName).subscribe({
       next: () => {
         this.authService.refreshToken().subscribe({
-          next: () => this.isEditingName = false,
+          next: () => {
+            this.isEditingName = false;
+            this.viewedUsername.set(this.loggedInUser()?.username ?? '');
+          },
           error: () => this.isEditingName = false
         });
       },
@@ -71,35 +94,34 @@ export class Profile implements OnInit {
     this.editedName = '';
   }
 
+  private loadRecipes(): void {
+    const username = this.viewedUsername();
+    if (!username) return;
 
- private loadMyRecipes(): void {
-  this.loading.set(true);
-  const skip = this.pageIndex() * this.pageSize();
-  console.log('LOADING skip:', skip, 'top:', this.pageSize());
+    this.loading.set(true);
+    const skip = this.pageIndex() * this.pageSize();
 
-  this.recipeService.getRecipesFiltered({
-    searchBy: 'author',
-    search: this.user()?.username ?? '',
-    skip: skip,
-    top: this.pageSize()
-  }).subscribe({
-    next: (result) => {
-      console.log('RESULT items:', result.items.length, 'total:', result.total);
-      this.recipes.set(result.items);
-      this.totalRecipes.set(result.total);
-      this.loading.set(false);
-    },
-    error: (err) => {
-      console.error('LOAD FAILED:', err);
-      this.loading.set(false);
-    }
-  });
-}
+    this.recipeService.getRecipesFiltered({
+      searchBy: 'author',
+      search: username,
+      skip: skip,
+      top: this.pageSize()
+    }).subscribe({
+      next: (result) => {
+        this.recipes.set(result.items);
+        this.totalRecipes.set(result.total);
+        this.loading.set(false);
+      },
+      error: (err) => {
+        console.error('LOAD FAILED:', err);
+        this.loading.set(false);
+      }
+    });
+  }
 
   onPageChange(event: PageEvent): void {
-  console.log('PAGE:', event.pageIndex, event.pageSize);
-  this.pageIndex.set(event.pageIndex);
-  this.pageSize.set(event.pageSize);
-  this.loadMyRecipes();
-}
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+    this.loadRecipes();
+  }
 }

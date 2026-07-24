@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { environment } from '../../../environments/environment.development';
 import { AuthService } from '../../services/auth.service';
+import { RouterLink } from '@angular/router';
 
 export interface RecipeCardData {
   recipeName?: string;
@@ -19,7 +20,7 @@ export interface RecipeCardData {
 
 @Component({
   selector: 'app-recipe-card',
-  imports: [CommonModule, MatCardModule],
+  imports: [CommonModule, MatCardModule,RouterLink],
   templateUrl: './recipe-card.html',
   styleUrl: './recipe-card.scss',
 })

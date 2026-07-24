@@ -30,10 +30,12 @@
     <span class="recipe-card__title">{{ recipe?.recipeName || 'Recipe title will appear here' }}</span>
     <span class="recipe-card__meta-item">
       @let username = recipe?.user?.username || authService.user()?.username;
-      <div class="user-pfp">
-        {{ username?.charAt(0) }}
-      </div>
-      {{ username }}
+      <a class="recipe-card__author-link" [routerLink]="['/profile', username]" (click)="$event.stopPropagation()">
+        <div class="user-pfp">
+          {{ username?.charAt(0) }}
+        </div>
+        {{ username }}
+      </a>
     </span>
 
     <p class="recipe-card__desc">{{ recipe?.instructions || 'Your description will appear here...' }}</p>
