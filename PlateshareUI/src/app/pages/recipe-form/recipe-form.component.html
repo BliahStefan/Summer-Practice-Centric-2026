@@ -149,7 +149,7 @@
 
           <div class="add-edit__form-actions">
             <button type="button" class="btn-outline" (click)="onCancel()">Cancel</button>
-            <button type="submit" class="btn-primary" [disabled]="isSubmitting">
+            <button type="submit" class="btn-primary" [disabled]="isSubmitting || recipeForm.invalid">
               <svg *ngIf="!isSubmitting" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="20 6 9 17 4 12"/>
               </svg>

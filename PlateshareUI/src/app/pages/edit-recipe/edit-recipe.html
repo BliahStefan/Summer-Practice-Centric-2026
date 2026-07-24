@@ -158,7 +158,7 @@
 
           <div class="add-edit__form-actions">
             <button type="button" class="btn-outline" (click)="onCancel(recipe.id)">Cancel</button>
-            <button type="button" class="btn-primary" (click)="onSubmit()" >
+            <button type="button" class="btn-primary" (click)="onSubmit()" [disabled]="isSubmitting || editRecipeForm.invalid" >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
                 <polyline points="17 21 17 13 7 13 7 21"></polyline>
@@ -167,6 +167,12 @@
               <span>Edit recipe</span>
             </button>
           </div>
+
+          <pre>{{ editRecipeForm.value | json }}</pre>
+<pre>Invalid: {{ editRecipeForm.invalid }}</pre>
+<pre>Errors: {{ editRecipeForm.errors | json }}</pre>
+<p>category errors: {{ category.errors | json }}</p>
+<p>difficulty errors: {{ difficulty.errors | json }}</p>
 
         </form>
       </div>

@@ -26,7 +26,7 @@ export class EditRecipe {
   protected readonly categories = Object.values(Category).filter(k => isNaN(Number(k)));
   protected readonly difficulties = Object.values(Difficulty).filter(k => isNaN(Number(k)));
   protected readonly unitOptions = Object.keys(Measurement).filter(k => isNaN(Number(k)));
-  protected readonly errorMessage = signal<string | null>(null);  
+  protected readonly errorMessage = signal<string[] | null>(null);  
 
   protected readonly editRecipeForm = new FormGroup({
     recipeName: new FormControl('', { nonNullable: true, validators: [Validators.required, maxLengthValidator(30, 'Recipe title'), minLengthValidator(3, 'Recipe Title')] }),
@@ -41,6 +41,7 @@ export class EditRecipe {
   protected selectedIngredients: RecipeIngredient[] = [];
   private originalIngredients: RecipeIngredient[] = [];
   private recipeId!: string;
+  protected isSubmitting = false;
 
   constructor(
     private readonly route: ActivatedRoute,
@@ -118,6 +119,14 @@ export class EditRecipe {
   }
 
   onSubmit(): void {
+
+    if(this.editRecipeForm.invalid)
+    {
+      this.editRecipeForm.markAllAsTouched();
+      return;
+    }
+
+    this.isSubmitting = true;
   
     const formValues = this.editRecipeForm.getRawValue();
 
@@ -148,6 +157,7 @@ export class EditRecipe {
     this.recipeService.updateRecipe(editRequest).subscribe({
       next: () => this.router.navigate(['/recipes', this.recipeId]),
       error: (err) => {
+        this.isSubmitting = false;
         const message = err?.error?.error || "There was an error. Try again later"
 
         const messages = message
