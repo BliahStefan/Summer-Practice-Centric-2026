@@ -4,18 +4,20 @@
     <div class="add-comment__user-area">
         @let username = authService.user()?.username;
         <div class="add-comment__author-avatar">
-              {{ username?.charAt(0) }}
-        </div> 
+            {{ username?.charAt(0) }}
+        </div>
         <span class="add-comment__username">{{ username }}</span>
     </div>
     <div class="add-comment-input">
         <textarea></textarea>
-        <button class="add-comment-input__btn">Post</button>
+        <button class="add-comment-input__btn" (click)="postComment()">Post</button>
     </div>
 </div>
 
 @if(comments$ | async;as comments){
 <div class="comments">
-    
+    @for(comment of comments; track comment.id){
+        
+    }
 </div>
 }

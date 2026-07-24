@@ -3,6 +3,7 @@ import { AuthService } from '../../../services/auth.service';
 import { CommentService } from '../../../services/comment.service';
 import { BehaviorSubject, Observable, shareReplay, switchMap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { RecipeComment } from '../../../models/recipe.comment.interface';
 
 @Component({
   selector: 'app-comment-section',
@@ -16,7 +17,7 @@ export class CommentSection implements OnInit {
   userId = input<string>('');
 
   //observables
-  protected comments$?: Observable<Comment[]>;
+  protected comments$?: Observable<RecipeComment[]>;
   private refreshComments$ = new BehaviorSubject<void>(undefined);
 
   ngOnInit(): void {
@@ -24,10 +25,14 @@ export class CommentSection implements OnInit {
       switchMap(() => this.commentService.getRecipeComments(this.recipeId())),
       shareReplay(1),
     );
-  }
+  } 
 
   constructor(
     protected authService: AuthService,
     protected commentService: CommentService,
   ) {}
+
+  postComment(){
+    
+  }
 }
