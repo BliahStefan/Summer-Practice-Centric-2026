@@ -5,6 +5,7 @@
   font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+
 .error-dialog{
     display: flex;
     flex-direction: column;
@@ -33,12 +34,12 @@ mat-dialog-content {
   border: none;
   color: #be4d25;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
   padding: 0.75rem 1.5rem;
   border-radius: 999px;
   cursor: pointer;
   transition: background-color 0.2s ease;
-
+  margin-bottom: 10px;
   &:hover {
     background-color: #f5ece5;
   }

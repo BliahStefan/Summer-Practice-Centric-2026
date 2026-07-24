@@ -9,7 +9,7 @@ interface ErrorData{
 
 @Component({
   selector: 'app-error-dialog',
-  imports: [
+  imports: [ 
     MatButtonModule,
     MatDialogModule
   ],

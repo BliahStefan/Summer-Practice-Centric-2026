@@ -19,7 +19,7 @@
             "
             [alt]="recipe.recipeName"
           />
-
+          
           <div class="recipe-detail__hero-overlay">
             <div class="recipe-detail__hero-content">
               <div class="recipe-detail__hero-badges">
@@ -29,51 +29,9 @@
 
               <h2 class="recipe-detail__hero-title">{{ recipe.recipeName | uppercase }}</h2>
             </div>
-
+            
             <div class="recipe-detail__hero-actions">
-              @if (isPopupOpen) {
-                <div class="modal-backdrop" (click)="closePopup()">
-                  <div class="modal-content" (click)="$event.stopPropagation()">
-                    <!-- Modal Header with Close Button -->
-                    <div class="modal-header">
-                      <h3>Recipe Photo</h3>
-                      <button class="close-btn" (click)="closePopup()">&times;</button>
-                    </div>
-                    <div
-                      class="dropzone"
-                      [class.dragover]="isDragging"
-                      (dragover)="onDragOver($event)"
-                      (dragleave)="onDragLeave($event)"
-                      (drop)="onDrop($event)"
-                      (click)="fileInput.click()"
-                    >
-                      <div class="upload-icon-circle">
-                        <mat-icon>cloud_upload</mat-icon>
-                      </div>
-                      <p class="upload-main-text">
-                        <strong>Drag & drop a photo</strong> or
-                        <span class="browse-text">click to browse</span>
-                      </p>
-                      <p class="upload-hint-text">
-                        PNG, JPG, WEBP · Max 5MB · Recommended 1200×800px
-                      </p>
-
-                      <input
-                        #fileInput
-                        type="file"
-                        style="display: none"
-                        accept="image/*"
-                        (change)="onFileSelected($event)"
-                      />
-                    </div>
-                  </div>
-                </div>
-              }
-              <button class="recipe-detail__action-btn recipe-detail__action-btn--download"
-                  type="button" (click)="openIngredientsPopup(recipe)">
-                <mat-icon>list</mat-icon>
-                <span>View Ingredients & Download PDF</span>
-              </button>
+              
               @if (recipe.user.id === this.currentUserId() || isAdmin()) {
                 <button
                   class="recipe-detail__action-btn recipe-detail__action-btn--edit"
@@ -83,10 +41,17 @@
                   <mat-icon>edit</mat-icon>
                   <span>Edit</span>
                 </button>
+              } 
+              <button class="recipe-detail__action-btn recipe-detail__action-btn--download"
+                  type="button" (click)="openIngredientsPopup(recipe)">
+                <mat-icon>list</mat-icon>
+                <span>View Ingredients & Download PDF</span>
+              </button>
+              @if (recipe.user.id === this.currentUserId() || isAdmin()) {
                 <button
-                  class="recipe-detail__action-btn recipe-detail__action-btn--edit"
+                  class="recipe-detail__action-btn recipe-detail__action-btn--delete"
                   type="button"
-                  (click)="deleteRecipe(recipe.id)"
+                  (click)="onDeleteRecipe(recipe.id)"
                 >
                   <mat-icon>delete</mat-icon>
                   <span>Delete</span>
@@ -186,7 +151,7 @@
                 <div class="gallery-item">
                   @if(isAdmin() || photo.user.id === currentUserId()){
                     <button class="photo-delete-btn"
-                            (click)="deletePhoto(photo.id)">
+                            (click)="onDeletePhoto(photo.id)">
                       <mat-icon>
                         delete
                       </mat-icon>

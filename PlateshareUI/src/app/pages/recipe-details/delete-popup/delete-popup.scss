@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  background-color: #fbf9f6;
+  color: #4f2e20;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.error-dialog{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h2[mat-dialog-title] {
+  margin: 0;
+  padding: 32px 32px 16px 32px !important; 
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #73391f;
+  line-height: 1.2;
+}
+
+mat-dialog-content {
+  padding: 0 32px 20px 32px !important; 
+  margin: 0;
+  color: #4f2e20;
+  line-height: 1.6;
+  font-size: 1.5rem;  
+}
+
+.dialog-actions-custom{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap:60px;
+}
+
+button{
+  border:none;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-custom-cancel {
+  background-color:#be4d25;
+  color: white;
+}
+
+.btn-custom-yes{
+  background-color:var(--switch-background);
+  color: white;
+}
+
+

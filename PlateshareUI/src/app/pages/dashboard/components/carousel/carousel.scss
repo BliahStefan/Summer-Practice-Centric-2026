@@ -30,5 +30,52 @@ img{
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
+.user-pfp{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--secondary);
+  background-color: var(--primary);
+  color:var(--background);
+  font-family: sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+mat-card-content{
+  margin-top: 10px;
+}
+
+.recipe-data{
+   margin-top: auto;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.recipe-meta-item{
+   display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+
+    svg { width: 15px; height: 15px; flex-shrink: 0; }
+}
+
+.recipe-title{
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.user-area{
+  margin:5px;
+}
 
 
