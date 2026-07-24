@@ -24,6 +24,7 @@ import { ImageEditorPopup } from './image-editor-popup/image-editor-popup';
 })
 export class RecipeDetailsComponent {
   protected readonly recipe$;
+  protected readonly photos$;
   protected isPopupOpen = false;
   protected isDragging = false;
   private currentRecipeId: string = '';
@@ -49,6 +50,16 @@ export class RecipeDetailsComponent {
           this.currentRecipeId = recipe.id;
           this.servings = recipe.servings;
           this.ingredients = recipe.recipeIngredients;
+        }
+      }),
+    );
+
+    this.photos$ = this.route.params.pipe(
+      map((params) => `${params['id']}`),
+      switchMap((id) => this.photoService.getRecipePhotos(id)),
+      tap((received) => {
+        if (received) {
+          
         }
       }),
     );

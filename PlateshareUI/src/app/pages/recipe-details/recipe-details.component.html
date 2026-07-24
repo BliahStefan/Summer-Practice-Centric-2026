@@ -1,183 +1,168 @@
 <mat-card class="example-card">
   <mat-card-content>
     @if (recipe$ | async; as recipe) {
-      <div class="recipe-detail">
-        <div class="recipe-detail__back-bar">
-          <button class="recipe-detail__back-btn" type="button" (click)="backToRecipes()">
-            <mat-icon>arrow_back</mat-icon>
-            <span>Back to Recipes</span>
-          </button>
-        </div>
+    <div class="recipe-detail">
+      <div class="recipe-detail__back-bar">
+        <button class="recipe-detail__back-btn" type="button" (click)="backToRecipes()">
+          <mat-icon>arrow_back</mat-icon>
+          <span>Back to Recipes</span>
+        </button>
+      </div>
 
-        <div class="recipe-detail__hero">
-          <img
-            class="recipe-detail__hero-img"
-            [src]="
-              recipe.photos?.length
-                ? 'https://localhost:7294/' + recipe.photos[0].imgPath
+      <div class="recipe-detail__hero">
+        @if(photos$ | async; as photos){
+        <img class="recipe-detail__hero-img" [src]="
+              photos?.length
+                ? 'https://localhost:7294/' + photos[0].imgPath
                 : 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80'
-            "
-            [alt]="recipe.recipeName"
-          />
-          
-          <div class="recipe-detail__hero-overlay">
-            <div class="recipe-detail__hero-content">
-              <div class="recipe-detail__hero-badges">
-                <span class="recipe-detail__badge">{{ recipe.category | uppercase }}</span>
-                <span class="recipe-detail__badge">{{ recipe.difficulty | uppercase }}</span>
-              </div>
-
-              <h2 class="recipe-detail__hero-title">{{ recipe.recipeName | uppercase }}</h2>
-            </div>
-            
-            <div class="recipe-detail__hero-actions">
-              
-              @if (recipe.user.id === this.currentUserId() || isAdmin()) {
-                <button
-                  class="recipe-detail__action-btn recipe-detail__action-btn--edit"
-                  type="button"
-                  (click)="goToEditRecipe(recipe.id)"
-                >
-                  <mat-icon>edit</mat-icon>
-                  <span>Edit</span>
-                </button>
-              } 
-              <button class="recipe-detail__action-btn recipe-detail__action-btn--download"
-                  type="button" (click)="openIngredientsPopup(recipe)">
-                <mat-icon>list</mat-icon>
-                <span>View Ingredients & Download PDF</span>
-              </button>
-              @if (recipe.user.id === this.currentUserId() || isAdmin()) {
-                <button
-                  class="recipe-detail__action-btn recipe-detail__action-btn--delete"
-                  type="button"
-                  (click)="onDeleteRecipe(recipe.id)"
-                >
-                  <mat-icon>delete</mat-icon>
-                  <span>Delete</span>
-                </button>
-              }
-            </div>
-          </div>
-        </div>
-
-        <div class="recipe-detail__body">
-          <div class="recipe-detail__meta">
-            <div class="recipe-detail__author">
-              <div class="recipe-detail__author-avatar">
-                {{ recipe.user?.username?.charAt(0) || 'U' }}
-              </div>
-              <div>
-                <div class="recipe-detail__author-name">
-                  {{ recipe.user?.username || 'Unknown author' }}
-                </div>
-                <div class="recipe-detail__author-label">Recipe author</div>
-              </div>
+            " [alt]="recipe.recipeName" />
+        }
+        <div class="recipe-detail__hero-overlay">
+          <div class="recipe-detail__hero-content">
+            <div class="recipe-detail__hero-badges">
+              <span class="recipe-detail__badge">{{ recipe.category | uppercase }}</span>
+              <span class="recipe-detail__badge">{{ recipe.difficulty | uppercase }}</span>
             </div>
 
-            
-            
-            <div class="recipe-detail__meta-pills">
-              <div class="recipe-detail__meta-pill">
-                <mat-icon>calendar_today</mat-icon>
-                <span class="recipe-detail__meta-pill-value">{{ recipe?.createdAt | date:'d MMMM y'}}</span>
-              </div>
-              <div class="recipe-detail__meta-pill">
-                <mat-icon>timer</mat-icon>
-                <span class="recipe-detail__meta-pill-label">Prep:</span>
-                <span class="recipe-detail__meta-pill-value">{{ recipe.prepTime }} min</span>
-              </div>
-
-              <div class="recipe-detail__meta-pill">
-                <mat-icon>schedule</mat-icon>
-                <span class="recipe-detail__meta-pill-label">Cook:</span>
-                <span class="recipe-detail__meta-pill-value">{{ recipe.cookTime }} min</span>
-              </div>
-
-              <div class="recipe-detail__meta-pill">
-                <mat-icon>dinner_dining</mat-icon>
-                <span class="recipe-detail__meta-pill-label">Serves:</span>
-                <div class="recipe-detail__servings">
-                  <button (click)="lessServings()" >-</button>
-                  <span class="recipe-detail__meta-pill-value">{{ servings }}</span>
-                  <button (click)="moreServings()">+</button>
-                </div>
-              </div>
-            </div>
+            <h2 class="recipe-detail__hero-title">{{ recipe.recipeName | uppercase }}</h2>
           </div>
 
-          <div class="recipe-detail__content-grid">
-            <div class="recipe-detail__steps">
-              <h3 class="recipe-detail__section-title">Instructions</h3>
-              <p class="recipe-detail__step-text">{{ recipe.instructions }}</p>
-            </div>
+          <div class="recipe-detail__hero-actions">
 
-            <div class="recipe-detail__sidebar">
-              <div class="recipe-detail__card">
-                <h3 class="recipe-detail__card-title">Ingredients</h3>
-                <ul class="recipe-detail__ingredients">
-                  @for (item of recipe.recipeIngredients ?? []; track item.ingredientId) {
-                    <li class="recipe-detail__ingredient">
-                      @let scaledQuantity = (item.quantity*servings)/recipe.servings;
-                      <span class="recipe-detail__ingredient-text">
-                        {{ item.name }} — {{ scaledQuantity | number:'1.1-1' }} {{ item.measurementUnit }}
-                      </span>
-                    </li>
-                  }
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="community-gallery">
-            <div class="gallery-header-row">
-              <div class="gallery-header-text">
-                <h2 class="gallery-title-compact">Community Photos</h2>
-                <p class="gallery-subtitle-compact">See how this recipe turned out for others!</p>
-              </div>
-
-              @if (currentUserId()) {
-                <button
-                  class="recipe-detail__action-btn recipe-detail__action-btn--upload"
-                  (click)="addPhoto()"
-                >
-                  <mat-icon>add_a_photo</mat-icon>
-                  <span>Upload your photo</span>
-                </button>
-              }
-            </div>
-            <div class="gallery-grid">
-              @for (photo of recipe.photos; track photo.id) {
-                <div class="gallery-item">
-                  @if(isAdmin() || photo.user.id === currentUserId()){
-                    <button class="photo-delete-btn"
-                            (click)="onDeletePhoto(photo.id)">
-                      <mat-icon>
-                        delete
-                      </mat-icon>
-                    </button>
-                  }
-                  <img
-                    [src]="'https://localhost:7294/' + photo.imgPath"
-                    alt="User creation"
-                    class="gallery-img"
-                  />
-                  <div class="gallery-user-info">
-                    <mat-icon>account_circle</mat-icon>
-                    <span>Made by {{ photo.user?.username || 'Anonymous Chef' }}</span>
-                  </div>
-                </div>
-              } @empty {
-                <div class="no-photos">
-                  <p>No community photos yet. Be the first to share yours!</p>
-                </div>
-              }
-            </div>
+            @if (recipe.user.id === this.currentUserId() || isAdmin()) {
+            <button class="recipe-detail__action-btn recipe-detail__action-btn--edit" type="button"
+              (click)="goToEditRecipe(recipe.id)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
+            }
+            <button class="recipe-detail__action-btn recipe-detail__action-btn--download" type="button"
+              (click)="openIngredientsPopup(recipe)">
+              <mat-icon>list</mat-icon>
+              <span>View Ingredients & Download PDF</span>
+            </button>
+            @if (recipe.user.id === this.currentUserId() || isAdmin()) {
+            <button class="recipe-detail__action-btn recipe-detail__action-btn--delete" type="button"
+              (click)="onDeleteRecipe(recipe.id)">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+            }
           </div>
         </div>
       </div>
+
+      <div class="recipe-detail__body">
+        <div class="recipe-detail__meta">
+          <div class="recipe-detail__author">
+            <div class="recipe-detail__author-avatar">
+              {{ recipe.user?.username?.charAt(0) || 'U' }}
+            </div>
+            <div>
+              <div class="recipe-detail__author-name">
+                {{ recipe.user?.username || 'Unknown author' }}
+              </div>
+              <div class="recipe-detail__author-label">Recipe author</div>
+            </div>
+          </div>
+
+
+
+          <div class="recipe-detail__meta-pills">
+            <div class="recipe-detail__meta-pill">
+              <mat-icon>calendar_today</mat-icon>
+              <span class="recipe-detail__meta-pill-value">{{ recipe?.createdAt | date:'d MMMM y'}}</span>
+            </div>
+            <div class="recipe-detail__meta-pill">
+              <mat-icon>timer</mat-icon>
+              <span class="recipe-detail__meta-pill-label">Prep:</span>
+              <span class="recipe-detail__meta-pill-value">{{ recipe.prepTime }} min</span>
+            </div>
+
+            <div class="recipe-detail__meta-pill">
+              <mat-icon>schedule</mat-icon>
+              <span class="recipe-detail__meta-pill-label">Cook:</span>
+              <span class="recipe-detail__meta-pill-value">{{ recipe.cookTime }} min</span>
+            </div>
+
+            <div class="recipe-detail__meta-pill">
+              <mat-icon>dinner_dining</mat-icon>
+              <span class="recipe-detail__meta-pill-label">Serves:</span>
+              <div class="recipe-detail__servings">
+                <button (click)="lessServings()">-</button>
+                <span class="recipe-detail__meta-pill-value">{{ servings }}</span>
+                <button (click)="moreServings()">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="recipe-detail__content-grid">
+          <div class="recipe-detail__steps">
+            <h3 class="recipe-detail__section-title">Instructions</h3>
+            <p class="recipe-detail__step-text">{{ recipe.instructions }}</p>
+          </div>
+
+          <div class="recipe-detail__sidebar">
+            <div class="recipe-detail__card">
+              <h3 class="recipe-detail__card-title">Ingredients</h3>
+              <ul class="recipe-detail__ingredients">
+                @for (item of recipe.recipeIngredients ?? []; track item.ingredientId) {
+                <li class="recipe-detail__ingredient">
+                  @let scaledQuantity = (item.quantity*servings)/recipe.servings;
+                  <span class="recipe-detail__ingredient-text">
+                    {{ item.name }} — {{ scaledQuantity | number:'1.1-1' }} {{ item.measurementUnit }}
+                  </span>
+                </li>
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="community-gallery">
+          <div class="gallery-header-row">
+            <div class="gallery-header-text">
+              <h2 class="gallery-title-compact">Community Photos</h2>
+              <p class="gallery-subtitle-compact">See how this recipe turned out for others!</p>
+            </div>
+
+            @if (currentUserId()) {
+            <button class="recipe-detail__action-btn recipe-detail__action-btn--upload" (click)="addPhoto()">
+              <mat-icon>add_a_photo</mat-icon>
+              <span>Upload your photo</span>
+            </button>
+            }
+          </div>
+          <div class="gallery-grid">
+            @if(photos$ | async; as photos){
+            @for (photo of photos; track photo.id) {
+            <div class="gallery-item">
+              @if(isAdmin() || photo.user.id === currentUserId()){
+              <button class="photo-delete-btn" (click)="onDeletePhoto(photo.id)">
+                <mat-icon>
+                  delete
+                </mat-icon>
+              </button>
+              }
+              <img [src]="'https://localhost:7294/' + photo.imgPath" alt="User creation" class="gallery-img" />
+              <div class="gallery-user-info">
+                <mat-icon>account_circle</mat-icon>
+                <span>Made by {{ photo.user?.username || 'Anonymous Chef' }}</span>
+              </div>
+            </div>
+              }
+            }@else {
+            <div class="no-photos">
+              <p>No community photos yet. Be the first to share yours!</p>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
     } @else {
-      <p class="empty-state">Loading recipe details...</p>
+    <p class="empty-state">Loading recipe details...</p>
     }
   </mat-card-content>
 </mat-card>

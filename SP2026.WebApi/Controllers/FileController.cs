@@ -18,7 +18,6 @@ namespace SP2026.WebApi.Controllers
             _filesService = filesService;
         }
 
-        [AllowAnonymous]
         [HttpGet("recipe/{recipeId}")]
         public async Task<ActionResult<List<RecipePhoto>>> GetRecipePhotosAsync(Guid recipeId)
         {
