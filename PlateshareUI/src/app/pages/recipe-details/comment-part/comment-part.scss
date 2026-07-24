@@ -1,0 +1,43 @@
+.username{
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.author-avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #be4d25;
+  color: white;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.user-area{
+    margin-top: 10px;
+    display: flex;
+    gap:10px;
+    align-items: center;
+    margin-left: 10px;
+}
+
+.comment-body{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.comment-content{
+    flex:1;
+    font-size: 1.2rem;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+}
+
+.action-buttons{
+    display: flex;
+    flex-direction: column;
+    gap:30px;
+}

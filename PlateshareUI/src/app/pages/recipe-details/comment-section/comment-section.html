@@ -17,7 +17,7 @@
 @if(comments$ | async;as comments){
 <div class="comments">
     @for(comment of comments; track comment.id){
-        
+        <app-comment-part [comment]=comment></app-comment-part>
     }
 </div>
 }

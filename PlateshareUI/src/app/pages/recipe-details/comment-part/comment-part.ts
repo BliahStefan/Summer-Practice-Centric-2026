@@ -1,17 +1,17 @@
 import { Component, Input } from '@angular/core';
 import { RecipeComment } from '../../../models/recipe.comment.interface';
 import { AuthService } from '../../../services/auth.service';
-import { FormGroup } from '@angular/forms';
 import { CommentService } from '../../../services/comment.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-comment-part',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './comment-part.html',
   styleUrl: './comment-part.scss',
 })
 export class CommentPart {
-  @Input() comment:RecipeComment | null = null;
+  @Input() comment!:RecipeComment;
   isEditing = false;
   editText = '';
 
@@ -20,13 +20,9 @@ export class CommentPart {
     protected commentService:CommentService
   ){}
 
-  
-
-
-
-  
-
-
-
+  startEditing(){
+    this.isEditing = true;
+    this.editText = this.comment?.content;
+  }
 
 }

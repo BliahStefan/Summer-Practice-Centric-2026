@@ -4,10 +4,11 @@ import { CommentService } from '../../../services/comment.service';
 import { BehaviorSubject, Observable, shareReplay, switchMap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { RecipeComment } from '../../../models/recipe.comment.interface';
+import { CommentPart } from '../comment-part/comment-part';
 
 @Component({
   selector: 'app-comment-section',
-  imports: [AsyncPipe],
+  imports: [AsyncPipe,CommentPart],
   templateUrl: './comment-section.html',
   styleUrl: './comment-section.scss',
 })

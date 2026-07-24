@@ -1,1 +1,25 @@
-<p>comment-part works!</p>
+<div class="comment">
+    <div class="user-area">
+        @let username = authService.user()?.username;
+        <div class="author-avatar">
+            {{ username?.charAt(0) }}
+        </div>
+        <span class="username">{{ username }}</span>
+    </div>
+    <div class="comment-body">
+    @if(!isEditing){
+        <textarea class="comment-content" [(ngModel)]="editText"></textarea>
+        <div class="action-buttons">
+            <button>Save</button>
+            <button>Delete</button>
+        </div>
+        }@else{
+        <div class="comment-body">
+            <p> {{ comment?.content }} </p>
+        </div>
+        @if(authService.user()?.id === comment?.user?.id || authService.isAdmin()){
+            <button (click)="startEditing()">Edit</button>
+        }
+    }
+    </div>
+</div>
