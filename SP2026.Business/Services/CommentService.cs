@@ -28,6 +28,12 @@ namespace SP2026.Business.Services
             _editCommentValidator = editCommentValidator;
         }
 
+        public async Task<List<Comment>> GetRecipeCommentsAsync(Guid recipeId)
+        {
+            var commentEntities = await _commentRepository.GetRecipeCommentsAsync(recipeId);
+            return commentEntities.Adapt<List<Comment>>();
+        }
+
         public async Task<Comment> PostCommentAsync(CreateCommentRequest createComment)
         {
             _createCommentValidator.ValidateAndThrow(createComment);
@@ -83,5 +89,7 @@ namespace SP2026.Business.Services
 
             await _commentRepository.DeleteAsync(commentId);
         }
+
+       
     }
 }

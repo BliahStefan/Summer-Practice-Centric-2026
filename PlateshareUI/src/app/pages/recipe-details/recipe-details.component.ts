@@ -7,7 +7,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { BehaviorSubject, map, Observable, shareReplay, switchMap, tap } from 'rxjs';
 import { RecipeService } from '../../services/recipe.service';
 import { AuthService } from '../../services/auth.service';
-import { Recipe } from '../../models/recipe.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { Popup } from '../popup/popup';
 import { PhotoService } from '../../services/photo.service';

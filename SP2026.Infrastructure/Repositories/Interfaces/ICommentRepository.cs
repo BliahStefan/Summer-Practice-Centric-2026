@@ -7,5 +7,6 @@ namespace SP2026.Infrastructure.Repositories.Interfaces
 {
     public interface ICommentRepository : IRepositoryBase<RecipeCommentEntity>
     {
+        Task<List<RecipeCommentEntity>> GetRecipeCommentsAsync(Guid recipeId);
     }
 }
