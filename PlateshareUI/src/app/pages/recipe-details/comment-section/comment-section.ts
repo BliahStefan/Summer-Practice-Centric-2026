@@ -5,10 +5,11 @@ import { BehaviorSubject, Observable, shareReplay, switchMap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { RecipeComment } from '../../../models/recipe.comment.interface';
 import { CommentPart } from '../comment-part/comment-part';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-comment-section',
-  imports: [AsyncPipe,CommentPart],
+  imports: [AsyncPipe,CommentPart,ReactiveFormsModule],
   templateUrl: './comment-section.html',
   styleUrl: './comment-section.scss',
 })
@@ -20,6 +21,9 @@ export class CommentSection implements OnInit {
   //observables
   protected comments$?: Observable<RecipeComment[]>;
   private refreshComments$ = new BehaviorSubject<void>(undefined);
+
+  //form
+  commentControl = new FormControl('Type your comment here');
 
   ngOnInit(): void {
     this.comments$ = this.refreshComments$.pipe(
@@ -33,7 +37,5 @@ export class CommentSection implements OnInit {
     protected commentService: CommentService,
   ) {}
 
-  postComment(){
-    
-  }
+ 
 }

@@ -15,11 +15,12 @@ import { ErrorDialog } from '../../shared/error-dialog/error-dialog';
 import { DeletePopup } from './delete-popup/delete-popup';
 import { ImageEditorPopup } from './image-editor-popup/image-editor-popup';
 import { RecipePhoto } from '../../models/recipe.photo.interface';
+import { CommentAdd } from './comment-add/comment-add';
 import { CommentSection } from './comment-section/comment-section';
 
 @Component({
   selector: 'app-recipe-details',
-  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule,CommentSection],
+  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule,CommentSection,CommentAdd],
   templateUrl: './recipe-details.component.html',
   styleUrl: './recipe-details.component.scss',
 })

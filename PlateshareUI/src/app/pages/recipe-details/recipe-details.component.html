@@ -161,11 +161,15 @@
         </div>
       </div>
     </div>
+    <div class="comment-section">
+      <app-comment-add [recipeId]="recipe.id"></app-comment-add>
+    </div>
+    <div class="comment-section">
+      <app-comment-section [recipeId]="recipe.id"></app-comment-section>
+    </div>
     } @else {
     <p class="empty-state">Loading recipe details...</p>
     }
-    <div class="comment-section">
-      <app-comment-section></app-comment-section>
-    </div>
+    
   </mat-card-content>
 </mat-card>

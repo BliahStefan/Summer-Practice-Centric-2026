@@ -7,15 +7,15 @@
         <span class="username">{{ username }}</span>
     </div>
     <div class="comment-body">
-    @if(!isEditing){
+    @if(isEditing){
         <textarea class="comment-content" [(ngModel)]="editText"></textarea>
         <div class="action-buttons">
             <button>Save</button>
             <button>Delete</button>
         </div>
         }@else{
-        <div class="comment-body">
-            <p> {{ comment?.content }} </p>
+        <div class="comment-content">  
+            {{ comment?.content }}
         </div>
         @if(authService.user()?.id === comment?.user?.id || authService.isAdmin()){
             <button (click)="startEditing()">Edit</button>

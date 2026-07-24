@@ -18,7 +18,9 @@ export class CommentPart {
   constructor(
     protected authService:AuthService,
     protected commentService:CommentService
-  ){}
+  ){
+    
+  }
 
   startEditing(){
     this.isEditing = true;
