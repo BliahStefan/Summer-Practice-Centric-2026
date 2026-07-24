@@ -80,14 +80,11 @@ namespace SP2026.Business.Services
                 RecipeId = recipeEntity.Id,
                 ImgPath = imgPath,
             };
-            recipeEntity.Photos.Add(photoEntity);
-            recipeEntity = await _recipeRepository.UpdateAsync(recipeEntity);
-            if (recipeEntity == null) throw new DBUpdateException("Could not update recipe photo");
+            
+            var savedPhoto = await _photoRepository.AddAsync(photoEntity);
+            if (savedPhoto == null) throw new DBUpdateException("Could not update recipe photo");
 
-            photoEntity = recipeEntity.Photos.FirstOrDefault(pe => pe.ImgPath == imgPath);
-            if (photoEntity is null) throw new DBUpdateException("Error saving photo");
-
-            return photoEntity.Adapt<RecipePhoto>();
+            return savedPhoto.Adapt<RecipePhoto>();
         }
 
         

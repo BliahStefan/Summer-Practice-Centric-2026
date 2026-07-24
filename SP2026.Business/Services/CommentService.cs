@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Text;
 using SP2026.Infrastructure.Entities;
 using Mapster;
+using FluentValidation;
 
 namespace SP2026.Business.Services
 {
@@ -15,16 +16,22 @@ namespace SP2026.Business.Services
         private readonly ICommentRepository _commentRepository;
         private readonly IRecipeRepository _recipeRepository;
         private readonly IUserInfoService _userInfoService;
+        private readonly IValidator<CreateCommentRequest> _createCommentValidator;
+        private readonly IValidator<EditCommentRequest> _editCommentValidator;
 
-        public CommentService(ICommentRepository commentRepository, IRecipeRepository recipeRepository, IUserInfoService userInfoService)
+        public CommentService(ICommentRepository commentRepository, IRecipeRepository recipeRepository, IUserInfoService userInfoService, IValidator<CreateCommentRequest> createCommentValidator, IValidator<EditCommentRequest> editCommentValidator)
         {
             _commentRepository = commentRepository;
             _recipeRepository = recipeRepository;
             _userInfoService = userInfoService;
+            _createCommentValidator = createCommentValidator;
+            _editCommentValidator = editCommentValidator;
         }
 
         public async Task<Comment> PostCommentAsync(CreateCommentRequest createComment)
         {
+            _createCommentValidator.ValidateAndThrow(createComment);
+
             var userId = _userInfoService.GetCurrentUserId();
 
             var recipeEntity = await _recipeRepository.GetByIdAsync(createComment.RecipeId);
@@ -39,28 +46,42 @@ namespace SP2026.Business.Services
                 UpdatedAt = DateTime.UtcNow,
             };
 
-            var savedComment = await _commentRepository.UpdateAsync(commentEntity);
-            if (savedComment is null) throw new DBUpdateException($"Could not save recipe");
+            var savedComment = await _commentRepository.AddAsync(commentEntity);
+            if (savedComment is null) throw new DBUpdateException("Could not save comment");
 
             return savedComment.Adapt<Comment>();
         }
 
         public async Task<Comment> EditCommentAsync(EditCommentRequest editComment)
         {
+            _editCommentValidator.ValidateAndThrow(editComment);
+
             var commentEntity = await _commentRepository.GetByIdAsync(editComment.CommentId);
             if (commentEntity is null) throw new ElementNotFoundException($"Could not find comment with id {editComment.CommentId}");
 
             var userId = _userInfoService.GetCurrentUserId();
             if (userId != commentEntity.UserId || !_userInfoService.IsAdmin()) throw new UnauthorizedAccessException("You can not edit comments of other users");
 
-            var 
+            commentEntity.Content = editComment.Content;
+            commentEntity.UpdatedAt = DateTime.UtcNow;
+
+            var updatedComment = await _commentRepository.UpdateAsync(commentEntity);
+            if (updatedComment is null) throw new DBUpdateException("Could not update comment");
+
+            return updatedComment.Adapt<Comment>();
         }
 
         
 
-        public Task DeleteCommentAsync(Guid photoId)
+        public async Task DeleteCommentAsync(Guid commentId)
         {
-            throw new NotImplementedException();
+            var commentEntity = await _commentRepository.GetByIdAsync(commentId);
+            if (commentEntity is null) throw new ElementNotFoundException($"Could not find comment with id {commentId}");
+
+            var userId = _userInfoService.GetCurrentUserId();
+            if (userId != commentEntity.UserId || !_userInfoService.IsAdmin()) throw new UnauthorizedAccessException("You can not delete comments of other users");
+
+            await _commentRepository.DeleteAsync(commentId);
         }
     }
 }

@@ -9,6 +9,6 @@ namespace SP2026.Business.Services.Interfaces
     {
         Task<Comment> PostCommentAsync(CreateCommentRequest createComment);
         Task<Comment> EditCommentAsync(EditCommentRequest commentRequest);
-        Task DeleteCommentAsync(Guid photoId);
+        Task DeleteCommentAsync(Guid commentId);
     }
 }
