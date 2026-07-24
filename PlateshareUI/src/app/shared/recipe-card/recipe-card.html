@@ -9,30 +9,40 @@
       <span>No photo yet</span>
     </div>
     <div class="recipe-card__badges" *ngIf="recipe?.category || recipe?.difficulty">
-      <span class="recipe-card__badge recipe-card__badge--category" *ngIf="recipe?.category">{{ recipe?.category
-        }}</span>
-      <span class="recipe-card__badge recipe-card__badge--difficulty" *ngIf="recipe?.difficulty">{{ recipe?.difficulty
-        }}</span>
+      <span class="recipe-card__badge recipe-card__badge--category" *ngIf="recipe?.category">{{ recipe?.category }}</span>
+      <span
+        class="recipe-card__badge recipe-card__badge--difficulty"
+        [class.recipe-card__badge--easy]="recipe?.difficulty === 'Easy'"
+        [class.recipe-card__badge--medium]="recipe?.difficulty === 'Medium'"
+        [class.recipe-card__badge--hard]="recipe?.difficulty === 'Hard'"
+        *ngIf="recipe?.difficulty">
+        <span class="recipe-card__bars">
+          <span class="recipe-card__bar"></span>
+          <span class="recipe-card__bar"></span>
+          <span class="recipe-card__bar"></span>
+        </span>
+        {{ recipe?.difficulty }}
+      </span>
     </div>
   </div>
 
   <mat-card-content class="recipe-card__body">
     <span class="recipe-card__title">{{ recipe?.recipeName || 'Recipe title will appear here' }}</span>
     <span class="recipe-card__meta-item">
-        @let username = recipe?.user?.username || authService.user()?.username;
-        <div class="user-pfp">
-          {{ username?.charAt(0)  }}
-        </div>
-        {{ username }}
+      @let username = recipe?.user?.username || authService.user()?.username;
+      <div class="user-pfp">
+        {{ username?.charAt(0) }}
+      </div>
+      {{ username }}
     </span>
-    
+
     <p class="recipe-card__desc">{{ recipe?.instructions || 'Your description will appear here...' }}</p>
 
     <div class="recipe-card__meta" *ngIf="totalTime > 0 || recipe?.servings">
       <span class="recipe-card__meta-item" *ngIf="totalTime > 0">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10" />
-          <polyline points="12 6 12 12 16 14" /> 
+          <polyline points="12 6 12 12 16 14" />
         </svg>
         {{ totalTime }} min
       </span>
@@ -53,7 +63,7 @@
           <line x1="3" y1="10" x2="21" y2="10" />
         </svg>
         @let date = recipe?.createdAt || currentDate;
-        {{ date | date:'d MMMM y'}}
+        {{ date | date:'d MMMM y' }}
       </span>
     </div>
   </mat-card-content>
