@@ -37,6 +37,12 @@ namespace SP2026.Business.Services
             Directory.CreateDirectory(Path.Join(_uploadsBasePath,"uploads"));
         }
 
+        public async Task<List<RecipePhoto>> GetPhotosByRecipeIdAsync(Guid recipeId)
+        {
+            var photoEntities = await _photoRepository.GetRecipePhotosAsync(recipeId);
+            return photoEntities.Adapt<List<RecipePhoto>>();
+        }
+
         public IQueryable<RecipePhoto> GetPhotosQueryable()
         {
            return _photoRepository.GetAllQueryable().ProjectToType<RecipePhoto>();

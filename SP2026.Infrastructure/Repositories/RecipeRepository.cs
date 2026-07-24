@@ -19,6 +19,8 @@ namespace SP2026.Infrastructure.Repositories
                 .Include(r => r.User)
                 .Include(r => r.Photos)
                     .ThenInclude(p => p.User)
+                .Include(r => r.Comments)
+                    .ThenInclude(c => c.User)
                 .Include(r => r.RecipeIngredients)
                     .ThenInclude(ri => ri.Ingredient)
                 .FirstOrDefault(r => r.Id == id);
