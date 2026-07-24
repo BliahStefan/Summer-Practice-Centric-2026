@@ -1,10 +1,11 @@
-﻿using System;
+﻿using SP2026.Infrastructure.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace SP2026.Infrastructure.Repositories.Interfaces
 {
-    internal class ICommentRepository
+    public interface ICommentRepository : IRepositoryBase<RecipeCommentEntity>
     {
     }
 }
