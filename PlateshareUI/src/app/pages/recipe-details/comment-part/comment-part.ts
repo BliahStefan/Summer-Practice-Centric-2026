@@ -27,4 +27,8 @@ export class CommentPart {
     this.editText = this.comment?.content;
   }
 
+  cancelEditing(){
+    this.isEditing = false;
+  }
+
 }

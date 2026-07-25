@@ -165,7 +165,11 @@
       <app-comment-add [recipeId]="recipe.id"></app-comment-add>
     </div>
     <div class="comment-section">
-      <app-comment-section [recipeId]="recipe.id"></app-comment-section>
+      @if(comments$ | async; as comments){
+        @for (comment of comments; track comment.id) {
+          <app-comment-part [comment]="comment"></app-comment-part>
+        }
+      }
     </div>
     } @else {
     <p class="empty-state">Loading recipe details...</p>

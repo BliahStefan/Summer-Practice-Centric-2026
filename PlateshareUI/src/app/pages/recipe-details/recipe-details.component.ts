@@ -16,18 +16,24 @@ import { DeletePopup } from './delete-popup/delete-popup';
 import { ImageEditorPopup } from './image-editor-popup/image-editor-popup';
 import { RecipePhoto } from '../../models/recipe.photo.interface';
 import { CommentAdd } from './comment-add/comment-add';
-import { CommentSection } from './comment-section/comment-section';
+import { CommentPart } from './comment-part/comment-part';
+import { RecipeComment } from '../../models/recipe.comment.interface';
+import { CommentService } from '../../services/comment.service';
 
 @Component({
   selector: 'app-recipe-details',
-  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule,CommentSection,CommentAdd],
+  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule,CommentPart,CommentAdd],
   templateUrl: './recipe-details.component.html',
   styleUrl: './recipe-details.component.scss',
 })
 export class RecipeDetailsComponent implements OnInit {
   protected recipe$;
+
   protected photos$?:Observable<RecipePhoto[]>;
   private refreshPhotos$ = new BehaviorSubject<void>(undefined);
+
+  protected comments$?:Observable<RecipeComment[]>;
+  private refreshComments$ = new BehaviorSubject<void>(undefined);
 
   protected isPopupOpen = false;
   protected isDragging = false;
@@ -40,6 +46,12 @@ export class RecipeDetailsComponent implements OnInit {
       switchMap(() => this.photoService.getRecipePhotos(this.currentRecipeId)),
       shareReplay(1) 
     );
+
+    this.comments$ = this.refreshComments$.pipe(
+      switchMap(() => this.commentService.getRecipeComments(this.currentRecipeId)),
+      shareReplay(1)
+    )
+    
   }
 
   constructor(
@@ -48,6 +60,7 @@ export class RecipeDetailsComponent implements OnInit {
     private readonly recipeService: RecipeService,
     private readonly authService: AuthService,
     private readonly photoService: PhotoService,
+    private readonly commentService:CommentService,
     private readonly dialog: MatDialog,
     private readonly errorDialog: MatDialog,
     private readonly deleteDialog: MatDialog,
