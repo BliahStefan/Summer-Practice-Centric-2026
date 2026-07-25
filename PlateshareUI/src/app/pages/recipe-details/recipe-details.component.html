@@ -161,19 +161,21 @@
         </div>
       </div>
     </div>
-    <div class="comment-section">
-      <app-comment-add [recipeId]="recipe.id"></app-comment-add>
-    </div>
-    <div class="comment-section">
-      @if(comments$ | async; as comments){
+    <div class="comment-wrapper">
+      <div class="comment-section">
+        <app-comment-add [recipeId]="recipe.id" (commentPosted)="reloadComments()"></app-comment-add>
+      </div>
+      <div class="comment-section">
+        @if(comments$ | async; as comments){
         @for (comment of comments; track comment.id) {
-          <app-comment-part [comment]="comment"></app-comment-part>
+        <app-comment-part [comment]="comment"></app-comment-part>
         }
-      }
+        }
+      </div>
     </div>
     } @else {
     <p class="empty-state">Loading recipe details...</p>
     }
-    
+
   </mat-card-content>
 </mat-card>

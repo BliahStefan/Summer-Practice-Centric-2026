@@ -1,4 +1,4 @@
-import { Component, input, OnInit } from '@angular/core';
+import { Component, input, OnInit, output } from '@angular/core';
 import { AuthService } from '../../../services/auth.service';
 import { CommentService } from '../../../services/comment.service';
 import { BehaviorSubject, Observable, shareReplay, switchMap } from 'rxjs';
@@ -16,12 +16,13 @@ export class CommentAdd{
   recipeId = input<string>('');
   userId = input<string>('');
 
+  commentPosted = output<void>();
+  
   //observables
   protected comments$?: Observable<RecipeComment[]>;
-  private refreshComments$ = new BehaviorSubject<void>(undefined);
 
   //form
-  commentControl = new FormControl('Type your comment here');
+  commentControl = new FormControl();
 
   constructor(
     protected authService: AuthService,
@@ -35,6 +36,7 @@ export class CommentAdd{
         (received) => {
           if(received){
             console.log(`[DEBUG]: Comment ${received}`);
+            this.commentPosted.emit();
           }
         }
       )

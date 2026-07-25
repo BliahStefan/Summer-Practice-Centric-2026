@@ -17,10 +17,11 @@
         }
         
 
-        @if(!isEditing && (authService.user()?.id === comment?.user?.id || authService.isAdmin())){
-        <button (click)="startEditing()">Edit</button>
-        }
+        
     </div>
+    @if(!isEditing && (authService.user()?.id === comment?.user?.id || authService.isAdmin())){
+        <button (click)="startEditing()" class="edit-btn">Edit</button>
+        }
     @if(isEditing){
         <div class="action-buttons">
             <button>Save</button>

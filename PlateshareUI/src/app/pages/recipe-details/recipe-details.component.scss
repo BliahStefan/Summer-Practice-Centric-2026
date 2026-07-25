@@ -620,6 +620,13 @@
   }
 }
 
+.comment-wrapper{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+}
+
 .comment-section{
   margin-top: 1rem;
   padding: 2rem;
@@ -628,5 +635,6 @@
   background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  width: 90%;
 }
+

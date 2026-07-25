@@ -51,7 +51,7 @@ export class RecipeDetailsComponent implements OnInit {
       switchMap(() => this.commentService.getRecipeComments(this.currentRecipeId)),
       shareReplay(1)
     )
-    
+
   }
 
   constructor(
@@ -151,7 +151,6 @@ export class RecipeDetailsComponent implements OnInit {
   deletePhoto(photoId: string) {
     this.photoService.deletePhoto(photoId).subscribe({
       next: (isDeleted) => {
-        //this.reloadPage();
         this.refreshPhotos$.next();
         this.deleteDialog.closeAll();
       },
@@ -192,5 +191,10 @@ export class RecipeDetailsComponent implements OnInit {
 
   moreServings() {
     this.servings++;
+  }
+
+  //comment part
+  reloadComments(){
+    this.refreshComments$.next();
   }
 }

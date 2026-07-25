@@ -9,7 +9,7 @@
         <span class="add-comment__username">{{ username }}</span>
     </div>
     <div class="add-comment-input">
-        <textarea [formControl]="commentControl"></textarea>
+        <textarea [formControl]="commentControl" placeholder="Enter your comment here"></textarea>
         <button class="add-comment-input__btn" (click)="postComment()">Post</button>
     </div>
 </div>

@@ -20,7 +20,7 @@
     display: flex;
     gap:10px;
     align-items: center;
-    margin-left: 10px;
+    margin-left: 20px;
 }
 
 .comment{
@@ -36,13 +36,14 @@
     align-items: center;
     margin-top: 10px;
     margin-bottom: 10px;
+    margin-right: 20px;
 }
 
 .comment-content{
     flex:1;
     font-size: 1.2rem;
     min-height: 2rem;
-    margin-left: 10px;
+    margin-left: 20px;
 
 }
 
@@ -56,6 +57,7 @@
 }
 
 button{
+    cursor: pointer;
     border: none;
     background: var(--primary);
     color: white;
@@ -68,4 +70,8 @@ button{
         box-shadow: 0 8px 20px rgba(190, 77, 37, 0.12);
         border-color: #be4d25;
     }
+}
+
+.edit-btn{
+    margin-left: 20px;
 }
