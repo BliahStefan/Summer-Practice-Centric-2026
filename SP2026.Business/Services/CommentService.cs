@@ -31,7 +31,9 @@ namespace SP2026.Business.Services
         public async Task<List<Comment>> GetRecipeCommentsAsync(Guid recipeId)
         {
             var commentEntities = await _commentRepository.GetRecipeCommentsAsync(recipeId);
-            return commentEntities.Adapt<List<Comment>>();
+            return commentEntities
+                .OrderByDescending(c => c.UpdatedAt)
+                .Adapt<List<Comment>>();
         }
 
         public async Task<Comment> PostCommentAsync(CreateCommentRequest createComment)
@@ -66,7 +68,8 @@ namespace SP2026.Business.Services
             if (commentEntity is null) throw new ElementNotFoundException($"Could not find comment with id {editComment.CommentId}");
 
             var userId = _userInfoService.GetCurrentUserId();
-            if (userId != commentEntity.UserId || !_userInfoService.IsAdmin()) throw new UnauthorizedAccessException("You can not edit comments of other users");
+            var isAdmin = _userInfoService.IsAdmin();
+            if (commentEntity.UserId != userId && !isAdmin) throw new UnauthorizedException("You can not edit comments of other users");
 
             commentEntity.Content = editComment.Content;
             commentEntity.UpdatedAt = DateTime.UtcNow;
@@ -85,7 +88,7 @@ namespace SP2026.Business.Services
             if (commentEntity is null) throw new ElementNotFoundException($"Could not find comment with id {commentId}");
 
             var userId = _userInfoService.GetCurrentUserId();
-            if (userId != commentEntity.UserId || !_userInfoService.IsAdmin()) throw new UnauthorizedAccessException("You can not delete comments of other users");
+            if (userId != commentEntity.UserId && !_userInfoService.IsAdmin()) throw new UnauthorizedAccessException("You can not delete comments of other users");
 
             await _commentRepository.DeleteAsync(commentId);
         }
