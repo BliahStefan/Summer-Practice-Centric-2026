@@ -44,14 +44,18 @@
 }
 
 .add-comment-input__btn{
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap:5px;
     border: none;
     background: var(--primary);
     color: white;
     font-size: 1.2rem;
+    font-weight: 500;
     padding: 10px 20px 10px 20px;
-    border-radius: 10px;
+    border-radius: 5px;
     &:hover{
-        transform: scale(1.05);
         box-shadow: 0 8px 20px rgba(190, 77, 37, 0.12);
         border-color: #be4d25;
     }

@@ -38,7 +38,7 @@ namespace SP2026.WebApi.Controllers
             return Ok(comment);
         }
 
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteCommentAsync(Guid id)
         {
             await _commentService.DeleteCommentAsync(id);

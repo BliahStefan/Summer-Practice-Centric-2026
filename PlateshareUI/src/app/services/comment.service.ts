@@ -20,7 +20,7 @@ export class CommentService {
   }
 
   editComment(commentId:string,content:string){
-    return this.http.post<RecipeComment>(`${this.apiUrl}`, {commentId:commentId,content:content}, { withCredentials: true })
+    return this.http.put<RecipeComment>(`${this.apiUrl}`, {commentId:commentId,content:content}, { withCredentials: true })
   }
 
   deleteComment(commentId:string){

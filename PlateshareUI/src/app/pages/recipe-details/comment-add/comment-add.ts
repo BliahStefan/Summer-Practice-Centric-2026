@@ -1,13 +1,14 @@
 import { Component, input, OnInit, output } from '@angular/core';
 import { AuthService } from '../../../services/auth.service';
 import { CommentService } from '../../../services/comment.service';
-import { BehaviorSubject, Observable, shareReplay, switchMap } from 'rxjs';
+import {  Observable, } from 'rxjs';
 import { RecipeComment } from '../../../models/recipe.comment.interface';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-comment-add',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,MatIconModule],
   templateUrl: './comment-add.html',
   styleUrl: './comment-add.scss',
 })
@@ -16,7 +17,7 @@ export class CommentAdd{
   recipeId = input<string>('');
   userId = input<string>('');
 
-  commentPosted = output<void>();
+  refreshComments = output<void>();
   
   //observables
   protected comments$?: Observable<RecipeComment[]>;
@@ -36,7 +37,8 @@ export class CommentAdd{
         (received) => {
           if(received){
             console.log(`[DEBUG]: Comment ${received}`);
-            this.commentPosted.emit();
+            this.refreshComments.emit();
+            this.commentControl.reset();
           }
         }
       )
