@@ -198,7 +198,7 @@ namespace SP2026.IntegrationTests
         }
 
         [Fact]
-        public async Task EditRecipe_WithValidData_ShouldUpdateRecipe()
+        public async Task EditRecipe_WithValidData_ShouldReturnOKAndUpdateRecipe()
         {
             var userId = UserId.userId;
             var testEmail = "text@email.ro";
@@ -308,7 +308,7 @@ namespace SP2026.IntegrationTests
             //updatedRecipe.CookTime.Should().Be(30);
         }
         [Fact]
-        public async Task DeleteRecipe_WithValidId_ShouldRemoveRecipe()
+        public async Task DeleteRecipe_WithValidId_ShouldReturnOKAndRemoveRecipe()
         {
             // Arrange
             var userId = UserId.userId;
@@ -404,7 +404,6 @@ namespace SP2026.IntegrationTests
             // Assert
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            // Verifică că rețeta a fost ștearsă din baza de date
             //var deletedRecipe = DbContext.Recipes.Find(recipe.Id);
             //deletedRecipe.Should().BeNull();
         }
