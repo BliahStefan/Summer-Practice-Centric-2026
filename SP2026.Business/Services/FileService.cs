@@ -37,6 +37,12 @@ namespace SP2026.Business.Services
             Directory.CreateDirectory(Path.Join(_uploadsBasePath,"uploads"));
         }
 
+        public async Task<List<RecipePhoto>> GetPhotosByRecipeIdAsync(Guid recipeId)
+        {
+            var photoEntities = await _photoRepository.GetRecipePhotosAsync(recipeId);
+            return photoEntities.Adapt<List<RecipePhoto>>();
+        }
+
         public IQueryable<RecipePhoto> GetPhotosQueryable()
         {
            return _photoRepository.GetAllQueryable().ProjectToType<RecipePhoto>();
@@ -80,14 +86,11 @@ namespace SP2026.Business.Services
                 RecipeId = recipeEntity.Id,
                 ImgPath = imgPath,
             };
-            recipeEntity.Photos.Add(photoEntity);
-            recipeEntity = await _recipeRepository.UpdateAsync(recipeEntity);
-            if (recipeEntity == null) throw new DBUpdateException("Could not update recipe photo");
+            
+            var savedPhoto = await _photoRepository.AddAsync(photoEntity);
+            if (savedPhoto == null) throw new DBUpdateException("Could not update recipe photo");
 
-            photoEntity = recipeEntity.Photos.FirstOrDefault(pe => pe.ImgPath == imgPath);
-            if (photoEntity is null) throw new DBUpdateException("Error saving photo");
-
-            return photoEntity.Adapt<RecipePhoto>();
+            return savedPhoto.Adapt<RecipePhoto>();
         }
 
         
@@ -100,7 +103,7 @@ namespace SP2026.Business.Services
             var photoPath = Path.Join(_uploadsBasePath,recipePhotoEntity.ImgPath);
 
             var userId = _userInfoService.GetCurrentUserId();
-            if (recipePhotoEntity.UserId != userId && !_userInfoService.IsAdmin()) throw new DBUpdateException("Can not delete photos you don't own");
+            if (recipePhotoEntity.UserId != userId && !_userInfoService.IsAdmin()) throw new UnauthorizedException("Can not delete photos you don't own");
 
             await _photoRepository.DeleteAsync(photoId);
 

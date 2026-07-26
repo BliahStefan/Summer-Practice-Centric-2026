@@ -2,28 +2,18 @@
   <h1>Welcome, {{ authService.user()?.username }} 👋</h1>
 </div>
 
- 
+
 <div class="cards">
   <mat-card class="card" (click)="goToRecipes()">
     <mat-card-content>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="36"
-        height="36"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="lucide lucide-book-open w-6 h-6"
-        data-fg-d3bl196=":0:/src/app/App.tsx:884:15:33447:33:e:card.icon"
-        data-fgid-d3bl196=":r1rg:"
-      >
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-book-open w-6 h-6" data-fg-d3bl196=":0:/src/app/App.tsx:884:15:33447:33:e:card.icon"
+        data-fgid-d3bl196=":r1rg:">
         <path d="M12 7v14"></path>
         <path
-          d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-        ></path>
+          d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z">
+        </path>
       </svg>
       <p class="title">Browse Recipes</p>
       <p class="sub-title">Discover our community collection</p>
@@ -32,20 +22,10 @@
 
   <mat-card class="card" (click)="goToAdd()">
     <mat-card-content>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="36"
-        height="36"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="lucide lucide-plus w-6 h-6"
-        data-fg-d3bl196=":0:/src/app/App.tsx:884:15:33447:33:e:card.icon"
-        data-fgid-d3bl196=":r1rl:"
-      >
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-plus w-6 h-6" data-fg-d3bl196=":0:/src/app/App.tsx:884:15:33447:33:e:card.icon"
+        data-fgid-d3bl196=":r1rl:">
         <path d="M5 12h14"></path>
         <path d="M12 5v14"></path>
       </svg>
@@ -54,26 +34,28 @@
     </mat-card-content>
   </mat-card>
 
+  <mat-card class="card" (click)="goToMyProfile()">
+    <mat-card-content>
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-user w-6 h-6">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <p class="title">My Profile</p>
+      <p class="sub-title">See what you shared with the community</p>
+    </mat-card-content>
+  </mat-card>
+
   <mat-card class="card" (click)="goToRandomRecipe()">
     <mat-card-content>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="36"
-        height="36"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="lucide lucide-users w-6 h-6"
-        data-fg-d3bl196=":0:/src/app/App.tsx:884:15:33447:33:e:card.icon"
-        data-fgid-d3bl196=":r32:"
-      >
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-        <circle cx="9" cy="7" r="4"></circle>
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        class="lucide lucide-cooking-pot w-6 h-6">
+        <path d="M2 12h20"></path>
+        <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path>
+        <path d="m4 8 16-4"></path>
+        <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.42l1.94-.48a2 2 0 0 1 2.42 1.45l.45 1.81"></path>
       </svg>
       <p class="title">Random Recipe</p>
       <p class="sub-title">Let yourself be surprised by our selection</p>

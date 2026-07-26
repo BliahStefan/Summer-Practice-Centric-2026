@@ -1,13 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { map, switchMap, tap } from 'rxjs';
+import { BehaviorSubject, map, Observable, shareReplay, switchMap, tap } from 'rxjs';
 import { RecipeService } from '../../services/recipe.service';
 import { AuthService } from '../../services/auth.service';
-import { Recipe } from '../../models/recipe.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { Popup } from '../popup/popup';
 import { PhotoService } from '../../services/photo.service';
@@ -15,20 +14,46 @@ import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
 import { ErrorDialog } from '../../shared/error-dialog/error-dialog';
 import { DeletePopup } from './delete-popup/delete-popup';
 import { ImageEditorPopup } from './image-editor-popup/image-editor-popup';
+import { RecipePhoto } from '../../models/recipe.photo.interface';
+import { CommentAdd } from './comment-add/comment-add';
+import { CommentPart } from './comment-part/comment-part';
+import { RecipeComment } from '../../models/recipe.comment.interface';
+import { CommentService } from '../../services/comment.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-recipe-details',
-  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule],
+  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule,CommentPart,CommentAdd,RouterLink],
   templateUrl: './recipe-details.component.html',
   styleUrl: './recipe-details.component.scss',
 })
-export class RecipeDetailsComponent {
-  protected readonly recipe$;
+export class RecipeDetailsComponent implements OnInit {
+  protected recipe$;
+
+  protected photos$?:Observable<RecipePhoto[]>;
+  private refreshPhotos$ = new BehaviorSubject<void>(undefined);
+
+  protected comments$?:Observable<RecipeComment[]>;
+  private refreshComments$ = new BehaviorSubject<void>(undefined);
+
   protected isPopupOpen = false;
   protected isDragging = false;
   private currentRecipeId: string = '';
   protected servings: number = 0;
   protected ingredients?: RecipeIngredient[];
+
+  ngOnInit(): void {
+    this.photos$ = this.refreshPhotos$.pipe(
+      switchMap(() => this.photoService.getRecipePhotos(this.currentRecipeId)),
+      shareReplay(1) 
+    );
+
+    this.comments$ = this.refreshComments$.pipe(
+      switchMap(() => this.commentService.getRecipeComments(this.currentRecipeId)),
+      shareReplay(1)
+    )
+
+  }
 
   constructor(
     private readonly route: ActivatedRoute,
@@ -36,6 +61,7 @@ export class RecipeDetailsComponent {
     private readonly recipeService: RecipeService,
     private readonly authService: AuthService,
     private readonly photoService: PhotoService,
+    private readonly commentService:CommentService,
     private readonly dialog: MatDialog,
     private readonly errorDialog: MatDialog,
     private readonly deleteDialog: MatDialog,
@@ -64,9 +90,13 @@ export class RecipeDetailsComponent {
 
   addPhoto(): void {
     if(this.currentRecipeId !== ''){
-      console.log(this.currentRecipeId);
       this.imageDialog.open(ImageEditorPopup,{
-        data:this.currentRecipeId,
+        data:{
+          recipeId:this.currentRecipeId,
+          refresh:() => {
+            this.refreshPhotos$.next();
+          }
+        },
         width: '500px',
         maxHeight: '80vh',
       });
@@ -126,7 +156,8 @@ export class RecipeDetailsComponent {
   deletePhoto(photoId: string) {
     this.photoService.deletePhoto(photoId).subscribe({
       next: (isDeleted) => {
-        this.reloadPage();
+        this.refreshPhotos$.next();
+        this.deleteDialog.closeAll();
       },
       error: (err) => {
         console.error('Delete failed', err);
@@ -134,9 +165,6 @@ export class RecipeDetailsComponent {
     });
   }
 
-  reloadPage() {
-    window.location.reload();
-  }
 
   openIngredientsPopup(recipe: any): void {
     this.dialog.open(Popup, {
@@ -159,12 +187,16 @@ export class RecipeDetailsComponent {
   }
 
   //scale servings part
-
   lessServings() {
     if (this.servings > 1) this.servings--;
   }
 
   moreServings() {
     this.servings++;
+  }
+
+  //comment part
+  reloadComments(){
+    this.refreshComments$.next();
   }
 }

@@ -12,7 +12,10 @@ namespace SP2026.Infrastructure.Repositories
 
         public async Task<List<RecipePhotoEntity>> GetRecipePhotosAsync(Guid recipeId)
         {
-            return await _context.RecipePhotos.Where(p => p.RecipeId == recipeId).ToListAsync();
+            return await _context.RecipePhotos
+                .Where(p => p.RecipeId == recipeId)
+                .Include(p => p.User)
+                .ToListAsync();
         }
     }
 }

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="Code Coverage" uri="datacollector://Microsoft/CodeCoverage/2.0" assemblyQualifiedName="Microsoft.VisualStudio.Coverage.DynamicCoverageDataCollector, Microsoft.VisualStudio.TraceCollector, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+        <Configuration>
+          <CodeCoverage>
+            
+            <!-- 1. Excluderea proiectului de Teste -->
+            <ModulePaths>
+              <Exclude>
+                <!-- Ignoră orice DLL (proiect) care conține cuvântul "UnitTest" -->
+                <ModulePath>.*unittests.*\.dll$</ModulePath>
+                <!-- Ignoră framework-urile de testare (ca să fii 100% sigur) -->
+                <ModulePath>.*moq.*\.dll$</ModulePath>
+                <ModulePath>.*xunit.*\.dll$</ModulePath>
+              </Exclude>
+            </ModulePaths>
+
+            <!-- 2. Excluderea fișierului Program.cs -->
+            <Sources>
+              <Exclude>
+                <!-- Ignoră orice fișier care se termină în \Program.cs -->
+                <Source>.*\\Program\.cs$</Source>
+              </Exclude>
+            </Sources>
+
+          </CodeCoverage>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

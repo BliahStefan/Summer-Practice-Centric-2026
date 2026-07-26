@@ -50,7 +50,6 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   }
 
-  /* fiecare filtru: label deasupra + control dedesubt */
   &__filter-item {
     display: flex;
     flex-direction: column;
@@ -58,7 +57,6 @@
     flex-shrink: 0;
   }
 
-  /* search-ul se întinde să umple spațiul */
   &__filter-item--grow {
     flex: 1;
     min-width: 220px;

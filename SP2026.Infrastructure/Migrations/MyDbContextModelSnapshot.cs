@@ -37,6 +37,37 @@ namespace SP2026.Infrastructure.Migrations
                     b.ToTable("Ingredients");
                 });
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.RecipeCommentEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("RecipeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RecipeComments");
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.RecipeEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -198,6 +229,25 @@ namespace SP2026.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.RecipeCommentEntity", b =>
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.RecipeEntity", "Recipe")
+                        .WithMany("Comments")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
+                        .WithMany("Comments")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.RecipeEntity", b =>
                 {
                     b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
@@ -276,6 +326,8 @@ namespace SP2026.Infrastructure.Migrations
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.RecipeEntity", b =>
                 {
+                    b.Navigation("Comments");
+
                     b.Navigation("Photos");
 
                     b.Navigation("RecipeIngredients");
@@ -283,6 +335,8 @@ namespace SP2026.Infrastructure.Migrations
 
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
                 {
+                    b.Navigation("Comments");
+
                     b.Navigation("RecipePhotos");
 
                     b.Navigation("Recipes");

@@ -1,0 +1,50 @@
+<div class="comment">
+    <div class="user-area">
+        @let username = comment.user?.username;
+        <div class="author-avatar">
+            {{ username?.charAt(0) }}
+        </div>
+        <span class="username">{{ username }}</span>
+        <div class="comment-dates">
+            <span>Posted  {{ comment.createdAt | timeago }}</span>
+            <span>Updated {{ comment.updatedAt | timeago }}</span>
+        </div>
+    </div>
+    <div class="comment-body">
+        @if(isEditing){
+        <textarea class="comment-content" [(ngModel)]="editText"></textarea>
+        }@else{
+        <div class="comment-content">
+            <p> {{ comment?.content }}</p>
+        </div>
+        }
+    </div>
+    @if(!isEditing && (authService.user()?.id === comment?.user?.id || authService.isAdmin())){
+    <div class="edit-delete-btns">
+        <button (click)="startEditing()" class="edit-btn">
+            <mat-icon>
+                edit
+            </mat-icon>
+            Edit
+        </button>
+        <button (click)="deleteComment()" class="delete-btn">
+            <mat-icon>delete</mat-icon>
+            Delete
+        </button>
+    </div>
+
+    }
+    @if(isEditing){
+    <div class="action-buttons">
+        <button (click)="saveEditedComment()" class="save-btn">
+            <mat-icon>comment_bank</mat-icon>
+            Save
+        </button>
+        <button (click)="cancelEditing()" class="cancel-btn">
+            <mat-icon>cancel</mat-icon>
+            Cancel
+        </button>
+
+    </div>
+    }
+</div>

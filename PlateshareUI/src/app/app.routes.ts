@@ -10,6 +10,7 @@ import { Dashboard } from './pages/dashboard/dashboard';
 import { ContactUs } from './pages/contact-us/contact-us';
 import { AboutUs } from './pages/about-us/about-us';
 import { EditRecipe } from './pages/edit-recipe/edit-recipe';
+import { Profile } from './pages/profile/profile';
 import { ForgotPassword } from './pages/forgot-password/forgot-password';
 import { ResetPassword } from './pages/reset-password/reset-password';
 
@@ -67,6 +68,16 @@ export const routes: Routes = [
   {
     path:'edit-recipe/:id',
     component:EditRecipe
+  },
+  {
+    path: 'profile',
+    component: Profile,
+    canActivate: [authGuard]
+  },
+  {
+  path: 'profile/:username',
+  component: Profile,
+  canActivate: [authGuard]
   },
 
   {

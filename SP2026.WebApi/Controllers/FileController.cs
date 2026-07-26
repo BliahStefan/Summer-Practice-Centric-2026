@@ -18,6 +18,17 @@ namespace SP2026.WebApi.Controllers
             _filesService = filesService;
         }
 
+        [HttpGet("recipe/{recipeId}")]
+        public async Task<ActionResult<List<RecipePhoto>>> GetRecipePhotosAsync(Guid recipeId)
+        {
+            var photos = await _filesService.GetPhotosByRecipeIdAsync(recipeId);
+            if(photos is null)
+            {
+                return NotFound();
+            }
+            return Ok(photos);
+        }
+
         [HttpPost("upload")]
         public async Task<ActionResult<RecipePhoto>> UploadAsync([FromForm] PhotoUploadRequest request)
         {

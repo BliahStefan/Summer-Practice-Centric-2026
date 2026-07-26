@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using SP2026.Business.Mappings;
 using SP2026.Business.Models.Auth;
+using SP2026.Business.Models.Comments;
 using SP2026.Business.Models.Files;
 using SP2026.Business.Models.Models;
 using SP2026.Business.Services;
@@ -49,6 +50,7 @@ public class Program
         builder.Services.AddScoped(typeof(IIngredientRepository), typeof(IngredientRepository));
         builder.Services.AddScoped(typeof(IRefreshTokenRepository), typeof(RefreshTokenRepository));
         builder.Services.AddScoped(typeof(IIngredientRepository), typeof(IngredientRepository));
+        builder.Services.AddScoped(typeof(ICommentRepository),typeof(CommentRepository));
         builder.Services.AddScoped(typeof(IResetPasswordTokenRepository), typeof(ResetPasswordTokenRepository));
 
         builder.Services.AddScoped<IRecipeService, RecipeService>();
@@ -57,6 +59,7 @@ public class Program
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<IUserInfoService, UserService>();
+        builder.Services.AddScoped<ICommentService,CommentService>();
         builder.Services.AddScoped<IEmailService, EmailService>();
         builder.Services.AddScoped<IValidator<CreateRecipeRequest>, CreateRecipeValidator>();
         builder.Services.AddScoped<IValidator<EditRecipeRequest>, EditRecipeValidator>();
@@ -65,6 +68,8 @@ public class Program
         builder.Services.AddScoped<IValidator<UpdateUserRequest>, UpdateUserValidator>();
         builder.Services.AddScoped<IValidator<EditRecipeRequest>, EditRecipeValidator>();
         builder.Services.AddScoped<IValidator<PhotoUploadRequest>, PhotoUploadValidator>();
+        builder.Services.AddScoped<IValidator<CreateCommentRequest>, CreateCommentValidator>();
+        builder.Services.AddScoped<IValidator<EditCommentRequest>, EditCommentValidator>();
         builder.Services.AddScoped<IValidator<ResetPasswordRequest>, ResetPasswordValidator>();
         builder.Services.AddScoped<IValidator<ForgotPasswordRequest>, ForgotPasswordValidator>();
 

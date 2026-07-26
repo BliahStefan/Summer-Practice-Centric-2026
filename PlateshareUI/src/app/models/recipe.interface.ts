@@ -13,6 +13,6 @@ export interface Recipe {
   cookTime: number;
   servings: number;
   createdAt:string;
-  photos:RecipePhoto[]
+  //photos:RecipePhoto[]
   recipeIngredients:RecipeIngredient[]
 }

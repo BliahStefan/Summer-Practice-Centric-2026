@@ -46,6 +46,10 @@ export class DashboardUser implements OnInit,OnDestroy{
     this.router.navigate(["/recipe-form"])
   }
 
+  goToMyProfile(){
+    this.router.navigate(["profile"]);
+  }
+
   goToRandomRecipe(){
     if(this.randomId !== null)
       this.router.navigate(["/recipes",this.randomId]);
