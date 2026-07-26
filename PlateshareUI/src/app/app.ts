@@ -27,7 +27,9 @@ export class App {
   toggleDropdown(){
     this.isOpen = !this.isOpen;
   }
-
+  closeDropdown(): void {
+    this.isOpen = false;
+  }
   // Called when the user clicks the Logout button in the navbar.
   protected logout(): void {
     this.isOpen = false;

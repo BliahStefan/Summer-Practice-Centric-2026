@@ -18,4 +18,7 @@ export class UserService{
         return this.http.get<{Id:string}[]>(`${this.apiUrl}?$select=id`);
     }
 
+    updateUser(userId: string, username: string): Observable<any> {
+        return this.http.put<any>(this.apiUrl, { userId, username });
+    }
 }
