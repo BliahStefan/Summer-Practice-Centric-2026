@@ -1,0 +1,18 @@
+<div class="add-comment">
+    <span class="title">Add a comment</span>
+    <span class="subtitle">Share your thoughts with the PlateShare community</span>
+    <div class="add-comment__user-area">
+        @let username = authService.user()?.username;
+        <div class="add-comment__author-avatar">
+            {{ username?.charAt(0) }}
+        </div>
+        <span class="add-comment__username">{{ username }}</span>
+    </div>
+    <div class="add-comment-input">
+        <textarea [formControl]="commentControl" placeholder="Enter your comment here"></textarea>
+        <button class="add-comment-input__btn" (click)="postComment()">
+            <mat-icon>add_comment</mat-icon>
+            Post
+        </button>
+    </div>
+</div>

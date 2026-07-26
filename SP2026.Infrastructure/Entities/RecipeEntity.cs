@@ -21,5 +21,6 @@ namespace SP2026.Infrastructure.Entities
         public UserEntity User { get; set; } = null!;
         public ICollection<RecipeIngredientEntity> RecipeIngredients { get; set; } = new List<RecipeIngredientEntity>();
         public ICollection<RecipePhotoEntity> Photos { get; set; } = new List<RecipePhotoEntity>();
+        public ICollection<RecipeCommentEntity> Comments { get; set; } = new List<RecipeCommentEntity>();
     }
 }

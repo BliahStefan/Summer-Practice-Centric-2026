@@ -1,4 +1,5 @@
 ﻿using SP2026.Business.Models.Auth;
+using SP2026.Business.Models.Comments;
 using SP2026.Business.Models.Files;
 using SP2026.Infrastructure.Enums;
 using System;
@@ -19,7 +20,6 @@ namespace SP2026.Business.Models.Recipe
         public int Servings { get; set; }
         public int CookTime { get; set; }
         public DateTime CreatedAt { get; set; }
-        public List<RecipePhoto> Photos { get; set; } = new();
         public List<RecipeIngredient> RecipeIngredients { get; set; } = new();
     }
 }

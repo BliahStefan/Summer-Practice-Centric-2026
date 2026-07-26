@@ -24,7 +24,7 @@ export interface RecipeCardData {
   styleUrl: './recipe-card.scss',
 })
 export class RecipeCard {
-  @Input() recipe: RecipeCardData | null = null;
+  @Input() recipe: RecipeCardData | null = null; 
 
   protected apiUrl = environment.apiUrl;
   protected currentDate = new Date().toISOString();

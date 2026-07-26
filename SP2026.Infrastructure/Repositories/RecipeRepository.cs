@@ -17,8 +17,6 @@ namespace SP2026.Infrastructure.Repositories
         {
             return _context.Recipes
                 .Include(r => r.User)
-                .Include(r => r.Photos)
-                    .ThenInclude(p => p.User)
                 .Include(r => r.RecipeIngredients)
                     .ThenInclude(ri => ri.Ingredient)
                 .FirstOrDefault(r => r.Id == id);

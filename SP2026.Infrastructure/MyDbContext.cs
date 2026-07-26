@@ -13,6 +13,7 @@ public class MyDbContext : DbContext
     public DbSet<IngredientEntity> Ingredients { get; set; } = null!;
     public DbSet<RecipeIngredientEntity> RecipeIngredients { get; set; } = null!;
     public DbSet<RecipePhotoEntity> RecipePhotos { get; set; } = null!;
+    public DbSet<RecipeCommentEntity> RecipeComments { get; set; } = null!; 
     public DbSet<UserEntity> Users { get; set; } = null!;
 
     public DbSet<RefreshTokenEntity> RefreshTokens { get; set; } = null!;
@@ -45,6 +46,17 @@ public class MyDbContext : DbContext
             .HasOne(rp => rp.User)
             .WithMany(u => u.RecipePhotos)
             .HasForeignKey(rp => rp.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<RecipeCommentEntity>()
+           .HasOne(rc => rc.Recipe)
+           .WithMany(c => c.Comments)
+           .HasForeignKey(rc => rc.RecipeId);
+
+        builder.Entity<RecipeCommentEntity>()
+            .HasOne(rc => rc.User)
+            .WithMany(u => u.Comments)
+            .HasForeignKey(rc => rc.UserId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.Entity<RecipeEntity>()

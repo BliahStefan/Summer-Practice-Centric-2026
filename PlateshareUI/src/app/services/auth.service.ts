@@ -84,7 +84,6 @@ export class AuthService {
 
     try {
       const payload = JSON.parse(atob(token.split('.')[1]));
-      console.log(`[DEBUG] payload is ${JSON.stringify(payload)}`)
 
       const id = payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
       const email = payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'];

@@ -24,6 +24,10 @@ export class PhotoService {
     });
   }
 
+  getRecipePhotos(recipeId:string){
+    return this.http.get<RecipePhoto[]>(`${this.apiUrl}/recipe/${recipeId}`);
+  }
+
   getPhotos(): Observable<RecipePhoto[]> {
     return this.http.get<RecipePhoto[]>(this.apiUrl);
   }
