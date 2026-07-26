@@ -47,19 +47,26 @@ namespace SP2026.WebApi.Middleware
             }
             catch (Exception ex)
             {
-
                 _logger.LogError(ex, "An unexpected error occurred in PlateShare.");
 
-                context.Response.StatusCode = 500;
-                context.Response.ContentType = "application/json";
-
-
-                var errorResponse = new
+                if (!context.Response.HasStarted)
                 {
-                    error = $"Error occured : {ex.Message}"
-                };
+                    context.Response.StatusCode = 500;
+                    context.Response.ContentType = "application/json";
 
-                await context.Response.WriteAsJsonAsync(errorResponse);
+                    var errorResponse = new { error = $"Error occured : {ex.Message}" };
+
+                    try
+                    {
+                        await context.Response.WriteAsJsonAsync(errorResponse);
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        // Fallback if PipeWriter doesn't support required operations
+                        context.Response.ContentType = "text/plain";
+                        await context.Response.WriteAsync($"Error occured : {ex.Message}");
+                    }
+                }
             }
         }
     }

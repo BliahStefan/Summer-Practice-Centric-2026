@@ -72,7 +72,6 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(recipe);
         }
-
         [HttpPost("upload")]
         public async Task<ActionResult<bool>> UploadAsync([FromBody] CreateRecipeRequest createRecipe)
         {
