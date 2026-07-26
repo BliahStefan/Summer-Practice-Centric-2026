@@ -71,7 +71,11 @@ export const routes: Routes = [
     component: Profile,
     canActivate: [authGuard]
   },
-
+  {
+  path: 'profile/:username',
+  component: Profile,
+  canActivate: [authGuard]
+},
   // Any unknown path -> NotFoundComponent
   {
     path: '**',

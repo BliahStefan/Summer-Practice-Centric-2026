@@ -54,7 +54,7 @@
 
       <div class="recipe-detail__body">
         <div class="recipe-detail__meta">
-          <div class="recipe-detail__author">
+          <a class="recipe-detail__author" [routerLink]="['/profile', recipe.user?.username]">
             <div class="recipe-detail__author-avatar">
               {{ recipe.user?.username?.charAt(0) || 'U' }}
             </div>
@@ -64,7 +64,7 @@
               </div>
               <div class="recipe-detail__author-label">Recipe author</div>
             </div>
-          </div>
+          </a>
 
 
 

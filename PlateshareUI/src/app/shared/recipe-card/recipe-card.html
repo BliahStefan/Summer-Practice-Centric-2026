@@ -28,13 +28,19 @@
 
   <mat-card-content class="recipe-card__body">
     <span class="recipe-card__title">{{ recipe?.recipeName || 'Recipe title will appear here' }}</span>
-    <span class="recipe-card__meta-item">
-      @let username = recipe?.user?.username || authService.user()?.username;
-      <div class="user-pfp">
-        {{ username?.charAt(0) }}
-      </div>
-      {{ username }}
-    </span>
+
+    @let username = recipe?.user?.username;
+    @if (username) {
+      <a
+        class="recipe-card__author"
+        [routerLink]="['/profile', username]"
+        (click)="$event.stopPropagation()">
+        <div class="user-pfp">
+          {{ username.charAt(0) }}
+        </div>
+        {{ username }}
+      </a>
+    }
 
     <p class="recipe-card__desc">{{ recipe?.instructions || 'Your description will appear here...' }}</p>
 

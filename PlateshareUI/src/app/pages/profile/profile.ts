@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { RecipeCard } from '../../shared/recipe-card/recipe-card';
 import { RecipeService } from '../../services/recipe.service';
 import { AuthService } from '../../services/auth.service';
-import { RecipeListItem } from '../../models/recipe.list.item.interface';
 import { UserService } from '../../services/user.service';
+import { RecipeListItem } from '../../models/recipe.list.item.interface';
+
 @Component({
   selector: 'app-profile',
   standalone: true,
@@ -18,8 +19,23 @@ export class Profile implements OnInit {
   private readonly recipeService = inject(RecipeService);
   private readonly authService = inject(AuthService);
   private readonly userService = inject(UserService);
+  private readonly route = inject(ActivatedRoute);
 
-  protected readonly user = this.authService.user;
+  protected readonly loggedUser = this.authService.user;
+
+  // username din URL (dacă e profil public) sau null (profilul meu)
+  protected readonly profileUsername = signal<string | null>(null);
+
+  // numele afișat: din URL dacă e profil străin, altfel al meu
+  protected displayName(): string {
+    return this.profileUsername() ?? this.loggedUser()?.username ?? '';
+  }
+
+  // e profilul meu? (dacă nu există username în URL, sau coincide cu al meu)
+  protected isOwnProfile(): boolean {
+    const urlName = this.profileUsername();
+    return !urlName || urlName === this.loggedUser()?.username;
+  }
 
   protected isEditingName = false;
   protected editedName = '';
@@ -33,12 +49,16 @@ export class Profile implements OnInit {
   protected readonly pageSizeOptions = [3, 6, 9];
 
   ngOnInit(): void {
-    this.loadMyRecipes();
+    this.route.paramMap.subscribe(params => {
+      const username = params.get('username');
+      this.profileUsername.set(username);
+      this.pageIndex.set(0);
+      this.loadRecipes();
+    });
   }
 
-
   startEditName(): void {
-    this.editedName = this.user()?.username ?? '';
+    this.editedName = this.displayName();
     this.isEditingName = true;
   }
 
@@ -48,7 +68,7 @@ export class Profile implements OnInit {
 
   saveName(): void {
     const newName = this.editedName.trim();
-    const current = this.user();
+    const current = this.loggedUser();
     if (newName === '' || !current) {
       return;
     }
@@ -71,35 +91,28 @@ export class Profile implements OnInit {
     this.editedName = '';
   }
 
+  private loadRecipes(): void {
+    this.loading.set(true);
 
- private loadMyRecipes(): void {
-  this.loading.set(true);
-  const skip = this.pageIndex() * this.pageSize();
-  console.log('LOADING skip:', skip, 'top:', this.pageSize());
-
-  this.recipeService.getRecipesFiltered({
-    searchBy: 'author',
-    search: this.user()?.username ?? '',
-    skip: skip,
-    top: this.pageSize()
-  }).subscribe({
-    next: (result) => {
-      console.log('RESULT items:', result.items.length, 'total:', result.total);
-      this.recipes.set(result.items);
-      this.totalRecipes.set(result.total);
-      this.loading.set(false);
-    },
-    error: (err) => {
-      console.error('LOAD FAILED:', err);
-      this.loading.set(false);
-    }
-  });
-}
+    this.recipeService.getRecipesFiltered({
+      username: this.displayName(),
+      skip: this.pageIndex() * this.pageSize(),
+      top: this.pageSize()
+    }).subscribe({
+      next: (result) => {
+        this.recipes.set(result.items);
+        this.totalRecipes.set(result.total);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loading.set(false);
+      }
+    });
+  }
 
   onPageChange(event: PageEvent): void {
-  console.log('PAGE:', event.pageIndex, event.pageSize);
-  this.pageIndex.set(event.pageIndex);
-  this.pageSize.set(event.pageSize);
-  this.loadMyRecipes();
-}
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+    this.loadRecipes();
+  }
 }
