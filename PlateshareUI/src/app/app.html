@@ -59,6 +59,11 @@
 
             <hr class="divider" />
 
+            <a class="dropdown-item" routerLink="/profile" (click)="closeDropdown()">
+              <mat-icon>person</mat-icon>
+              My Profile
+            </a>
+
             <button class="dropdown-item logout-item" (click)="logout()">
               <mat-icon>
                 logout

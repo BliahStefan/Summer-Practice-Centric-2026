@@ -10,7 +10,7 @@ import { Dashboard } from './pages/dashboard/dashboard';
 import { ContactUs } from './pages/contact-us/contact-us';
 import { AboutUs } from './pages/about-us/about-us';
 import { EditRecipe } from './pages/edit-recipe/edit-recipe';
-
+import { Profile } from './pages/profile/profile';
 export const routes: Routes = [
   {
     path: '',
@@ -65,6 +65,11 @@ export const routes: Routes = [
   {
     path:'edit-recipe/:id',
     component:EditRecipe
+  },
+  {
+    path: 'profile',
+    component: Profile,
+    canActivate: [authGuard]
   },
 
   // Any unknown path -> NotFoundComponent

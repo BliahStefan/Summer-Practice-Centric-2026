@@ -38,7 +38,7 @@ export class AboutUs {
       color: '#7C6D9E'
     },
     {
-      name: 'Bogdan Mihăieș',
+      name: 'Bogdan Mihăeș',
       initials: 'BM',
       role: 'Full-Stack Developer',
       bio: 'Bogdan is a skilled full stack developer with experience in Angular and .NET. He is committed to delivering innovative solutions and contributing to the success of the team.',

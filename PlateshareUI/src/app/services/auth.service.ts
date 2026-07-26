@@ -112,5 +112,12 @@ export class AuthService {
       })
     );
   }
+
+  updateUsername(username: string): void {
+  const current = this._user();
+  if (current) {
+    this._user.set({ ...current, username });
+  }
+}
   
 }

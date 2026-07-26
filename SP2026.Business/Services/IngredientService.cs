@@ -22,7 +22,7 @@ namespace SP2026.Business.Services
 
         public async Task<Ingredient> AddIngredientAsync(string ingredientName)
         {
-            var exists = _ingredientRepository.GetByNameAsync(ingredientName);
+            var exists = await _ingredientRepository.GetByNameAsync(ingredientName);
             if (exists != null) throw new ElementAlreadyExists("Ingredient with this name already exists");
 
             var ingredientEntity = new IngredientEntity { Name = ingredientName };

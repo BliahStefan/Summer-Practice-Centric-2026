@@ -21,6 +21,7 @@
 
 .recipe-card {
   background: white;
+
   &__img-wrap {
     position: relative;
     height: 180px;
@@ -75,6 +76,51 @@
   &__badge--difficulty {
     background: #fff;
     color: var(--foreground);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+
+  &__bar {
+    width: 3px;
+    border-radius: 1px;
+    background: rgba(0, 0, 0, 0.15);
+
+    &:nth-child(1) { height: 5px; }
+    &:nth-child(2) { height: 8px; }
+    &:nth-child(3) { height: 11px; }
+  }
+
+  &__badge--easy {
+    color: #2e7d32;
+
+    .recipe-card__bar:nth-child(1) {
+      background: #2e7d32;
+    }
+  }
+
+  &__badge--medium {
+    color: #d99a2b;
+
+    .recipe-card__bar:nth-child(1),
+    .recipe-card__bar:nth-child(2) {
+      background: #d99a2b;
+    }
+  }
+
+  &__badge--hard {
+    color: #c62828;
+
+    .recipe-card__bar {
+      background: #c62828;
+    }
   }
 
   &__body {
@@ -137,7 +183,7 @@
   }
 }
 
-.user-pfp{
+.user-pfp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -146,7 +192,7 @@
   border-radius: 50%;
   border: 2px solid var(--secondary);
   background-color: var(--primary);
-  color:var(--background);
+  color: var(--background);
   font-family: sans-serif;
   font-weight: 500;
   font-size: 0.75rem;
