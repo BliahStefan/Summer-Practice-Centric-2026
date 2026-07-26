@@ -10,9 +10,9 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Http;
 using Mapster;
-using SP2026.WebApi.Validations;
 using FluentValidation;
 using SP2026.Business.Exceptions;
+using SP2026.Business.Validations;
 
 namespace SP2026.Business.Services
 {
@@ -20,23 +20,36 @@ namespace SP2026.Business.Services
     {
         private const string RefreshTokenCookieName = "refreshToken";
 
+        private readonly IResetPasswordTokenRepository _resetPasswordTokenRepository;
+        private readonly IEmailService _emailService;
         private readonly IConfiguration _configuration;
         private readonly IUserRepository _userRepository;
         private readonly IRefreshTokenRepository _refreshTokenRepository;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IValidator<RegisterRequest> _registerValidator;
         private readonly IValidator<LoginRequest> _loginValidator;
+        private readonly IValidator<ResetPasswordRequest> _resetPasswordValidator;
+        private readonly IValidator<ForgotPasswordRequest> _forgotPasswordValidator;
+
+
 
         public AuthenticationService(IConfiguration configuration, IUserRepository userRepo, 
             IRefreshTokenRepository refreshTokenRepository, IHttpContextAccessor httpContextAccessor,
-            IValidator<RegisterRequest> registerValidator, IValidator<LoginRequest> loginValidator)
+            IResetPasswordTokenRepository resetPasswordTokenRepository, IEmailService emailService,
+            IValidator<RegisterRequest> registerValidator, IValidator<LoginRequest> loginValidator,
+            IValidator<ResetPasswordRequest> resetPasswordValidator, IValidator<ForgotPasswordRequest> forgotPasswordValidator)
         {
             _configuration = configuration;
             _userRepository = userRepo;
             _httpContextAccessor = httpContextAccessor;
             _refreshTokenRepository = refreshTokenRepository;
+            _resetPasswordTokenRepository = resetPasswordTokenRepository;
+            _emailService = emailService;
             _registerValidator = registerValidator;
             _loginValidator = loginValidator;
+            _forgotPasswordValidator = forgotPasswordValidator;
+            _resetPasswordValidator = resetPasswordValidator;
+
         }
 
         private static string GetHash(string password)
@@ -177,6 +190,59 @@ namespace SP2026.Business.Services
             {
                 AccessToken = GenerateNewAccessToken(user)
             };
+        }
+
+
+        public async Task ForgotPasswordAsync(ForgotPasswordRequest request)
+        {
+            _forgotPasswordValidator.ValidateAndThrow(request);
+
+            var user = await _userRepository.GetByEmailAsync(request.Email);
+
+            if (user == null)
+                return;
+
+            await _resetPasswordTokenRepository.DeleteByUserIdAsync(user.Id);
+
+            var tokenValue = Convert.ToBase64String(RandomNumberGenerator.GetBytes(48));
+            var tokenHash = GetHash(tokenValue);
+
+            var resetToken = new ResetPasswordTokenEntity
+            {
+                UserId = user.Id,
+                Hash = tokenHash,
+                TokenExpiry = DateTime.UtcNow.AddMinutes(30),
+            };
+
+            await _resetPasswordTokenRepository.AddAsync(resetToken);
+
+            var frontendUrl = _configuration["Frontend:BaseUrl"]; 
+            var resetLink = $"{frontendUrl}/reset-password?token={Uri.EscapeDataString(tokenValue)}";
+
+            await _emailService.SendPasswordResetEmailAsync(user.Email, resetLink);
+        }
+
+        public async Task ResetPasswordAsync(ResetPasswordRequest request)
+        {
+            _resetPasswordValidator.ValidateAndThrow(request);
+
+            var tokenHash = GetHash(request.ResetToken);
+            var resetToken = await _resetPasswordTokenRepository.GetByHashAsync(tokenHash);
+
+            if (resetToken == null || resetToken.TokenExpiry < DateTime.UtcNow)
+                throw new UnauthorizedException("Invalid or expired reset token");
+
+            var user = await _userRepository.GetByIdAsync(resetToken.UserId);
+            if (user == null)
+                throw new UnauthorizedException("User not found");
+
+            user.PasswordHash = GetHash(request.NewPassword);
+            await _userRepository.UpdateAsync(user);
+
+            await _resetPasswordTokenRepository.DeleteByUserIdAsync(user.Id);
+            
+            //delogare dupa ce resetezi parola
+            await _refreshTokenRepository.DeleteByUserIdAsync(user.Id);
         }
 
     }

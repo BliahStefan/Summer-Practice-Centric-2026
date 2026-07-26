@@ -179,6 +179,30 @@ namespace SP2026.Infrastructure.Migrations
                     b.ToTable("RefreshTokens");
                 });
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.ResetPasswordTokenEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Hash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("TokenExpiry")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("ResetPasswordTokens");
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.UserEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -284,6 +308,17 @@ namespace SP2026.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SP2026.Infrastructure.Entities.ResetPasswordTokenEntity", b =>
+                {
+                    b.HasOne("SP2026.Infrastructure.Entities.UserEntity", "User")
+                        .WithOne("ResetPasswordToken")
+                        .HasForeignKey("SP2026.Infrastructure.Entities.ResetPasswordTokenEntity", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("SP2026.Infrastructure.Entities.IngredientEntity", b =>
                 {
                     b.Navigation("RecipeIngredients");
@@ -307,6 +342,9 @@ namespace SP2026.Infrastructure.Migrations
                     b.Navigation("Recipes");
 
                     b.Navigation("RefreshTokens");
+
+                    b.Navigation("ResetPasswordToken")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

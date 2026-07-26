@@ -11,6 +11,9 @@ import { ContactUs } from './pages/contact-us/contact-us';
 import { AboutUs } from './pages/about-us/about-us';
 import { EditRecipe } from './pages/edit-recipe/edit-recipe';
 import { Profile } from './pages/profile/profile';
+import { ForgotPassword } from './pages/forgot-password/forgot-password';
+import { ResetPassword } from './pages/reset-password/reset-password';
+
 export const routes: Routes = [
   {
     path: '',
@@ -75,7 +78,18 @@ export const routes: Routes = [
   path: 'profile/:username',
   component: Profile,
   canActivate: [authGuard]
-},
+  },
+
+  {
+  path: 'forgot-password',
+  component: ForgotPassword
+  },
+  
+  {
+    path: 'reset-password',
+    component: ResetPassword
+  },
+
   // Any unknown path -> NotFoundComponent
   {
     path: '**',

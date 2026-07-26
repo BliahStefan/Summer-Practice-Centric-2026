@@ -119,4 +119,13 @@ export class AuthService {
   }
 }
   
+
+  forgotPassword(email: string) {
+    return this.http.post<{ message: string }>(`${this.apiUrl}/forgot-password`, { email });
+  }
+
+  resetPassword(resetToken: string, newPassword: string) {
+    return this.http.post<{ message: string }>(`${this.apiUrl}/reset-password`, { resetToken, newPassword });
+  }
+  
 }

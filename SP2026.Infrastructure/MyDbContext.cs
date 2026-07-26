@@ -18,6 +18,8 @@ public class MyDbContext : DbContext
 
     public DbSet<RefreshTokenEntity> RefreshTokens { get; set; } = null!;
 
+    public DbSet<ResetPasswordTokenEntity> ResetPasswordTokens { get; set; } = null;
+
 
 
     protected override void OnModelCreating(ModelBuilder builder)

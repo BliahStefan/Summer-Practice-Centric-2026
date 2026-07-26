@@ -46,6 +46,7 @@
         @if (password.errors?.['required'] && password.touched) {
           <p class="error">Password is required.</p>
         }
+        <a routerLink="/forgot-password" class="forgot-password-link">Forgot password?</a>
       </div>
 
       <!-- API error shown when login fails -->

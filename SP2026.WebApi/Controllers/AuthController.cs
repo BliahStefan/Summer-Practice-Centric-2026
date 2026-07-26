@@ -45,5 +45,18 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(result);
         }
+        [HttpPost("forgot-password")]
+        public async Task<ActionResult> ForgotPasswordAsync(ForgotPasswordRequest request)
+        {
+            await _authenticationService.ForgotPasswordAsync(request);
+            return Ok(new { message = "If that email exists, a reset link has been sent." });
+        }
+
+        [HttpPost("reset-password")]
+        public async Task<ActionResult> ResetPasswordAsync(ResetPasswordRequest request)
+        {
+            await _authenticationService.ResetPasswordAsync(request);
+            return Ok(new { message = "Password has been reset successfully." });
+        }
     }
 }

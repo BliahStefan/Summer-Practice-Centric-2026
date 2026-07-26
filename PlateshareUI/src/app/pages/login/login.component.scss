@@ -234,3 +234,15 @@ button {
         transform: scale(1.4); 
     }
 }
+
+.forgot-password-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--primary, #ea580c);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

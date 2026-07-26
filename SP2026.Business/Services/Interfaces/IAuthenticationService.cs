@@ -12,5 +12,8 @@ namespace SP2026.Business.Services.Interfaces
         public Task<AuthResponse?> LoginAsync(LoginRequest request);
         public Task<AuthResponse?> RefreshAsync();
         public Task<bool> LogoutAsync(string username);
+
+        Task ForgotPasswordAsync(ForgotPasswordRequest request);
+        Task ResetPasswordAsync(ResetPasswordRequest request);
     }
 }
