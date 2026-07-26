@@ -9,7 +9,7 @@ namespace SP2026.WebApi.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-
+    [Authorize]
     public class RecipeController : ControllerBase
     {
         private readonly IRecipeService _recipeService;
@@ -72,7 +72,6 @@ namespace SP2026.WebApi.Controllers
             }
             return Ok(recipe);
         }
-        [Authorize(Policy = "RequireAdminRole")]
         [HttpPost("upload")]
         public async Task<ActionResult<bool>> UploadAsync([FromBody] CreateRecipeRequest createRecipe)
         {
