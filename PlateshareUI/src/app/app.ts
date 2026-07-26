@@ -1,30 +1,55 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { AuthService } from './services/auth.service';
-import { Router } from '@angular/router';
-import {MatMenuModule} from '@angular/material/menu';
+import {
+  Router,
+  NavigationStart,
+  NavigationEnd,
+  NavigationError,
+  NavigationCancel,
+} from '@angular/router';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatIcon } from '@angular/material/icon';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink,MatMenuModule,MatIcon],
+  imports: [RouterOutlet, RouterLink, MatMenuModule, MatIcon],
   templateUrl: './app.html',
-  styleUrl: './app.scss' 
+  styleUrl: './app.scss',
 })
-export class App {
+export class App implements OnInit {
   // Expose authService to the template so the navbar can read username and isLoggedIn.
   protected readonly authService;
   protected isOpen = false;
 
-  constructor(authService: AuthService, public router: Router) {
+  constructor(
+    authService: AuthService,
+    public router: Router,
+  ) {
     this.authService = authService;
   }
 
-  goToDashboard(){
+  ngOnInit() {
+    this.router.events
+      .pipe(
+        filter(
+          (event) =>
+            event instanceof NavigationStart
+        ),
+      )
+      .subscribe((event) => {
+        if (event instanceof NavigationStart) {
+          this.isOpen = false;
+        }
+      });
+  }
+
+  goToDashboard() {
     this.router.navigate(['/dashboard']);
   }
 
-  toggleDropdown(){
+  toggleDropdown() {
     this.isOpen = !this.isOpen;
   }
   closeDropdown(): void {
@@ -36,7 +61,7 @@ export class App {
     this.authService.logout().subscribe({
       next: () => this.router.navigate(['/login']),
       // Even if the API call fails, clear the local token and redirect.
-      error: () => this.router.navigate(['/login'])
+      error: () => this.router.navigate(['/login']),
     });
   }
 }

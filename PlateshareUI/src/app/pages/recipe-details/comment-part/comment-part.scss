@@ -1,5 +1,5 @@
 .username{
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-weight: 500;
 }
 
@@ -50,6 +50,15 @@
 
 .comment-content p {
     margin-top: 5px;
+}
+
+.comment-dates{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:10px;
+    font-size: 0.8rem;
+    font-weight: 400;
 }
 
 .action-buttons{

@@ -36,7 +36,6 @@ export class CommentAdd{
       this.commentService.postComment(this.recipeId(),content).subscribe(
         (received) => {
           if(received){
-            console.log(`[DEBUG]: Comment ${received}`);
             this.refreshComments.emit();
             this.commentControl.reset();
           }

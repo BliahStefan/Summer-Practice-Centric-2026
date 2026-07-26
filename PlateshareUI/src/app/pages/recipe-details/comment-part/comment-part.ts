@@ -4,10 +4,11 @@ import { AuthService } from '../../../services/auth.service';
 import { CommentService } from '../../../services/comment.service';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { TimeagoPipe } from 'ngx-timeago'
 
 @Component({
   selector: 'app-comment-part',
-  imports: [FormsModule,MatIconModule],
+  imports: [FormsModule,MatIconModule,TimeagoPipe],
   templateUrl: './comment-part.html',
   styleUrl: './comment-part.scss',
 })
@@ -23,7 +24,6 @@ export class CommentPart {
     protected authService:AuthService,
     protected commentService:CommentService
   ){
-    
   }
 
   startEditing(){
@@ -38,7 +38,6 @@ export class CommentPart {
   saveEditedComment(){
     this.commentService.editComment(this.comment.id,this.editText).subscribe(
       (received) => {
-        console.log('[DEBUG] Edit comment ',received);
         this.isEditing = false;
         this.refreshComments.emit();
       }
@@ -48,7 +47,6 @@ export class CommentPart {
   deleteComment(){
     this.commentService.deleteComment(this.comment.id).subscribe(
       () => {
-        console.log('Deleted comment');
         this.refreshComments.emit();
       }
     )

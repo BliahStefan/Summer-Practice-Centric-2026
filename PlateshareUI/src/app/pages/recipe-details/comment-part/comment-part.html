@@ -5,6 +5,10 @@
             {{ username?.charAt(0) }}
         </div>
         <span class="username">{{ username }}</span>
+        <div class="comment-dates">
+            <span>Posted  {{ comment.createdAt | timeago }}</span>
+            <span>Updated {{ comment.updatedAt | timeago }}</span>
+        </div>
     </div>
     <div class="comment-body">
         @if(isEditing){

@@ -2,6 +2,6 @@ export interface RecipeComment{
     id:string;
     user:{id:string,username:string}
     content:string;
-    createadAt:string;
+    createdAt:string;
     updatedAt:string;
 }

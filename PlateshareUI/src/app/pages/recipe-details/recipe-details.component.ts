@@ -89,9 +89,13 @@ export class RecipeDetailsComponent implements OnInit {
 
   addPhoto(): void {
     if(this.currentRecipeId !== ''){
-      console.log(this.currentRecipeId);
       this.imageDialog.open(ImageEditorPopup,{
-        data:this.currentRecipeId,
+        data:{
+          recipeId:this.currentRecipeId,
+          refresh:() => {
+            this.refreshPhotos$.next();
+          }
+        },
         width: '500px',
         maxHeight: '80vh',
       });
@@ -160,9 +164,6 @@ export class RecipeDetailsComponent implements OnInit {
     });
   }
 
-  reloadPage() {
-    window.location.reload();
-  }
 
   openIngredientsPopup(recipe: any): void {
     this.dialog.open(Popup, {
