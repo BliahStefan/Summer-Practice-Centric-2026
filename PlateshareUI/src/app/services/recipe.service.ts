@@ -64,100 +64,100 @@ export class RecipeService {
       tap(() => this.RecipesChanged.next())
     );
   }
-private readonly sortMap = new Map<string, string>([
-  ['newest', 'createdAt desc'],
-  ['name', 'recipeName asc'],
-  ['quickest', 'cookTime asc'],
-]);
 
-private readonly timeMap = new Map<string, string>([
-  ['under15', 'CookTime add PrepTime lt 15'],
-  ['15to30', 'CookTime add PrepTime ge 15 and CookTime add PrepTime lt 30'],
-  ['30to60', 'CookTime add PrepTime ge 30 and CookTime add PrepTime lt 60'],
-  ['60to90', 'CookTime add PrepTime ge 60 and CookTime add PrepTime lt 90'],
-  ['90to120', 'CookTime add PrepTime ge 90 and CookTime add PrepTime lt 120'],
-  ['over120', 'CookTime add PrepTime ge 120'],
-]);
+  private readonly sortMap = new Map<string, string>([
+    ['newest', 'createdAt desc'],
+    ['name', 'recipeName asc'],
+    ['quickest', 'cookTime asc'],
+  ]);
 
-getRecipesFiltered(query: RecipeQuery): Observable<PagedResult<RecipeListItem>> {
-  const params = this.buildParams(query);
-  
+  private readonly timeMap = new Map<string, string>([
+    ['under15', 'CookTime add PrepTime lt 15'],
+    ['15to30', 'CookTime add PrepTime ge 15 and CookTime add PrepTime lt 30'],
+    ['30to60', 'CookTime add PrepTime ge 30 and CookTime add PrepTime lt 60'],
+    ['60to90', 'CookTime add PrepTime ge 60 and CookTime add PrepTime lt 90'],
+    ['90to120', 'CookTime add PrepTime ge 90 and CookTime add PrepTime lt 120'],
+    ['over120', 'CookTime add PrepTime ge 120'],
+  ]);
 
-  return this.http.get<any>(this.apiUrl, { params }).pipe(
-    map(response => this.toPagedResult(response))
-  );
-}
+  getRecipesFiltered(query: RecipeQuery): Observable<PagedResult<RecipeListItem>> {
+    const params = this.buildParams(query);
 
-
-private buildParams(query: RecipeQuery): HttpParams {
-  const filter = this.buildFilter(query);
-
-  let params = new HttpParams();
-  if (filter) {
-    params = params.set('$filter', filter);
+    return this.http.get<any>(this.apiUrl, { params }).pipe(
+      map(response => this.toPagedResult(response))
+    );
   }
-  params = params.set('$orderby', this.buildOrderBy(query.sortBy));
-  params = params.set('$skip', query.skip.toString());
-  params = params.set('$top', query.top.toString());
-  params = params.set('$count', 'true');
 
-  return params;
-}
+  private buildParams(query: RecipeQuery): HttpParams {
+    const filter = this.buildFilter(query);
 
-private buildFilter(query: RecipeQuery): string {
-  const conditions = [
-    this.containsCondition(this.searchField(query.searchBy), query.search),
-    this.equalsCondition('category', query.category),
-    this.equalsCondition('difficulty', query.difficulty),
-    this.mappedCondition(this.timeMap, query.totalTime),
-  ];
+    let params = new HttpParams();
+    if (filter) {
+      params = params.set('$filter', filter);
+    }
+    params = params.set('$orderby', this.buildOrderBy(query.sortBy));
+    params = params.set('$skip', query.skip.toString());
+    params = params.set('$top', query.top.toString());
+    params = params.set('$count', 'true');
 
-  return conditions.filter(Boolean).join(' and ');
-}
-
-private buildOrderBy(sortBy?: string): string {
-  return this.sortMap.get(sortBy ?? 'newest') ?? 'createdAt desc';
-}
-
-private searchField(searchBy?: string): string {
-  return searchBy === 'author' ? 'User/Username' : 'recipeName';
-}
-
-private containsCondition(field: string, value?: string): string {
-  if (!this.isFilled(value)) {
-    return '';
+    return params;
   }
-  return `contains(${field}, '${this.escape(value!)}')`;
-}
 
-private equalsCondition(field: string, value?: string): string {
-  if (!this.isFilled(value)) {
-    return '';
+  private buildFilter(query: RecipeQuery): string {
+    const conditions = [
+      this.containsCondition(this.searchField(query.searchBy), query.search),
+      this.equalsCondition('User/Username', query.username),
+      this.equalsCondition('category', query.category),
+      this.equalsCondition('difficulty', query.difficulty),
+      this.mappedCondition(this.timeMap, query.totalTime),
+    ];
+
+    return conditions.filter(Boolean).join(' and ');
   }
-  return `${field} eq '${this.escape(value!)}'`;
-}
 
-private mappedCondition(map: Map<string, string>, key?: string): string {
-  if (!this.isFilled(key)) {
-    return '';
+  private buildOrderBy(sortBy?: string): string {
+    return this.sortMap.get(sortBy ?? 'newest') ?? 'createdAt desc';
   }
-  const condition = map.get(key!);
-  return condition ? `(${condition})` : '';
-}
 
-private isFilled(value?: string): boolean {
-  return !!value && value.trim() !== '';
-}
+  private searchField(searchBy?: string): string {
+    return searchBy === 'author' ? 'User/Username' : 'recipeName';
+  }
 
-private escape(value: string): string {
-  return value.trim().replace(/'/g, "''");
-}
+  private containsCondition(field: string, value?: string): string {
+    if (!this.isFilled(value)) {
+      return '';
+    }
+    return `contains(${field}, '${this.escape(value!)}')`;
+  }
 
-private toPagedResult(response: any): PagedResult<RecipeListItem> {
-  return {
-    items: response.items ?? [],
-    total: response.total ?? 0
-  };
-}
+  private equalsCondition(field: string, value?: string): string {
+    if (!this.isFilled(value)) {
+      return '';
+    }
+    return `${field} eq '${this.escape(value!)}'`;
+  }
+
+  private mappedCondition(map: Map<string, string>, key?: string): string {
+    if (!this.isFilled(key)) {
+      return '';
+    }
+    const condition = map.get(key!);
+    return condition ? `(${condition})` : '';
+  }
+
+  private isFilled(value?: string): boolean {
+    return !!value && value.trim() !== '';
+  }
+
+  private escape(value: string): string {
+    return value.trim().replace(/'/g, "''");
+  }
+
+  private toPagedResult(response: any): PagedResult<RecipeListItem> {
+    return {
+      items: response.items ?? [],
+      total: response.total ?? 0
+    };
+  }
 
 }

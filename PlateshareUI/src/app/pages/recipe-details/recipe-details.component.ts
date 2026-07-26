@@ -19,10 +19,11 @@ import { CommentAdd } from './comment-add/comment-add';
 import { CommentPart } from './comment-part/comment-part';
 import { RecipeComment } from '../../models/recipe.comment.interface';
 import { CommentService } from '../../services/comment.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-recipe-details',
-  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule,CommentPart,CommentAdd],
+  imports: [CommonModule, MatButtonModule, MatCardModule, MatIconModule,CommentPart,CommentAdd,RouterLink],
   templateUrl: './recipe-details.component.html',
   styleUrl: './recipe-details.component.scss',
 })

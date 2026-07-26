@@ -5,6 +5,7 @@ export interface RecipeQuery {
   difficulty?: string;
   totalTime?: string;    
   sortBy?: string;
+  username?: string;
   skip: number;
   top: number;
 }

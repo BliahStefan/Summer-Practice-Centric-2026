@@ -1,25 +1,21 @@
 <div class="profile__header-card">
-  <div class="profile__cover"></div>
-
-  <div class="profile__header-body">
-    <div class="profile__avatar">
-      {{ user()?.username?.charAt(0) }}
-    </div>
-
-    <div class="profile__identity">
+  <div class="profile__cover">
+    <div class="profile__cover-content">
       @if (!isEditingName) {
         <div class="profile__name-row">
-          <h1 class="profile__name">{{ user()?.username }}</h1>
-          <button
-            type="button"
-            class="profile__edit-btn"
-            (click)="startEditName()"
-            aria-label="Edit name">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-            </svg>
-          </button>
+          <h1 class="profile__name">{{ displayName() }}</h1>
+          @if (isOwnProfile()) {
+            <button
+              type="button"
+              class="profile__edit-btn"
+              (click)="startEditName()"
+              aria-label="Edit name">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </button>
+          }
         </div>
       } @else {
         <div class="profile__name-edit">
@@ -40,34 +36,68 @@
           </button>
         </div>
       }
+    </div>
+  </div>
 
-      <p class="profile__email">{{ user()?.email }}</p>
+  <div class="profile__header-body">
+    <div class="profile__avatar">
+      {{ displayName().charAt(0) }}
+    </div>
+
+    <div class="profile__identity">
+      @if (isOwnProfile()) {
+        <p class="profile__email">{{ loggedUser()?.email }}</p>
+      }
 
       <div class="profile__stats">
         <span class="profile__stat">
-          You have published <strong>{{ totalRecipes() }}</strong> recipes. Keep going and share more!
+          <strong>{{ totalRecipes() }}</strong> recipes
         </span>
       </div>
+
+      <p class="profile__motivation">
+        @if (isOwnProfile()) {
+          @if (totalRecipes() === 0) {
+            You haven't published any recipes yet. Share your first one!
+          } @else if (totalRecipes() === 1) {
+            You have published 1 recipe. Keep going and share more!
+          } @else {
+            You have published {{ totalRecipes() }} recipes. Keep going and share more!
+          }
+        } @else {
+          @if (totalRecipes() === 0) {
+            {{ displayName() }} hasn't shared any recipes yet.
+          } @else if (totalRecipes() === 1) {
+            {{ displayName() }} has shared 1 recipe.
+          } @else {
+            {{ displayName() }} has shared {{ totalRecipes() }} recipes.
+          }
+        }
+      </p>
     </div>
   </div>
 </div>
 
 <div class="profile__recipes-section">
   <div class="profile__section-header">
-    <h2 class="profile__section-title">My Recipes</h2>
-    <button type="button" class="btn-primary" [routerLink]="['/recipe-form']">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="12" y1="5" x2="12" y2="19"/>
-        <line x1="5" y1="12" x2="19" y2="12"/>
-      </svg>
-      Add Recipe
-    </button>
+    <h2 class="profile__section-title">
+      @if (isOwnProfile()) { My Recipes } @else { {{ displayName() }}'s Recipes }
+    </h2>
+    @if (isOwnProfile()) {
+      <button type="button" class="btn-primary" [routerLink]="['/recipe-form']">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add Recipe
+      </button>
+    }
   </div>
 
   @if (loading()) {
-    <p class="profile__empty">Loading your recipes...</p>
+    <p class="profile__empty">Loading recipes...</p>
   } @else if (recipes().length === 0) {
-    <p class="profile__empty">You haven't shared any recipes yet.</p>
+    <p class="profile__empty">No recipes shared yet.</p>
   }
 
   <div class="profile__grid">
@@ -81,7 +111,8 @@
           prepTime: +recipe.prepTime,
           cookTime: +recipe.cookTime,
           servings: +recipe.servings,
-          imageUrl: recipe.photoUrl
+          imageUrl: recipe.photoUrl,
+          user: recipe.user
         }"></app-recipe-card>
       </a>
     }
@@ -92,6 +123,6 @@
     [pageSize]="pageSize()"
     [pageSizeOptions]="pageSizeOptions"
     (page)="onPageChange($event)"
-    aria-label="Select page of my recipes">
+    aria-label="Select page of recipes">
   </mat-paginator>
 </div>
