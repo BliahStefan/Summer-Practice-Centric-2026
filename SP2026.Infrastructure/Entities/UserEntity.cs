@@ -15,5 +15,7 @@ namespace SP2026.Infrastructure.Entities
         public ICollection<RecipeEntity> Recipes { get; set; } = new List<RecipeEntity>();
 
         public ICollection<RefreshTokenEntity> RefreshTokens { get; set; } = new List<RefreshTokenEntity>();
+
+        public ResetPasswordTokenEntity ResetPasswordToken { get; set; } = new ResetPasswordTokenEntity();
     }
 }

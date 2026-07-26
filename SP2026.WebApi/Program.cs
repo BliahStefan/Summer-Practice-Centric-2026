@@ -49,6 +49,7 @@ public class Program
         builder.Services.AddScoped(typeof(IIngredientRepository), typeof(IngredientRepository));
         builder.Services.AddScoped(typeof(IRefreshTokenRepository), typeof(RefreshTokenRepository));
         builder.Services.AddScoped(typeof(IIngredientRepository), typeof(IngredientRepository));
+        builder.Services.AddScoped(typeof(IResetPasswordTokenRepository), typeof(ResetPasswordTokenRepository));
 
         builder.Services.AddScoped<IRecipeService, RecipeService>();
         builder.Services.AddScoped<IIngredientService, IngredientService>();
@@ -56,6 +57,7 @@ public class Program
         builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
         builder.Services.AddScoped<IUserService, UserService>();
         builder.Services.AddScoped<IUserInfoService, UserService>();
+        builder.Services.AddScoped<IEmailService, EmailService>();
         builder.Services.AddScoped<IValidator<CreateRecipeRequest>, CreateRecipeValidator>();
         builder.Services.AddScoped<IValidator<EditRecipeRequest>, EditRecipeValidator>();
         builder.Services.AddScoped<IValidator<RegisterRequest>, RegisterValidator>();
@@ -63,6 +65,8 @@ public class Program
         builder.Services.AddScoped<IValidator<UpdateUserRequest>, UpdateUserValidator>();
         builder.Services.AddScoped<IValidator<EditRecipeRequest>, EditRecipeValidator>();
         builder.Services.AddScoped<IValidator<PhotoUploadRequest>, PhotoUploadValidator>();
+        builder.Services.AddScoped<IValidator<ResetPasswordRequest>, ResetPasswordValidator>();
+        builder.Services.AddScoped<IValidator<ForgotPasswordRequest>, ForgotPasswordValidator>();
 
 
         builder.Services.AddDbContext<MyDbContext>(options =>
