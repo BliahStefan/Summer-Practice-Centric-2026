@@ -27,6 +27,8 @@ export class CommentPart {
   }
 
   startEditing(){
+        console.log(JSON.stringify(this.comment));
+
     this.isEditing = true;
     this.editText = this.comment?.content;
   }
@@ -55,6 +57,13 @@ export class CommentPart {
         this.refreshComments.emit();
       }
     )
+  }
+
+  fixDate(iso:string){
+    if(!iso.endsWith('Z')){
+      return iso + 'Z';
+    }
+    return iso;
   }
 
 }
