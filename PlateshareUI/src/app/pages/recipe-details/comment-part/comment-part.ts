@@ -1,8 +1,8 @@
-import { Component, Input, output } from '@angular/core';
+import { Component, Input, output, ViewChild } from '@angular/core';
 import { RecipeComment } from '../../../models/recipe.comment.interface';
 import { AuthService } from '../../../services/auth.service';
 import { CommentService } from '../../../services/comment.service';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgModel } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { TimeagoPipe } from 'ngx-timeago'
 
@@ -35,7 +35,12 @@ export class CommentPart {
     this.isEditing = false;
   }
 
-  saveEditedComment(){
+  saveEditedComment(editTextModel:NgModel){
+    if(editTextModel.invalid){
+      editTextModel.control.markAsTouched();
+      return;
+    }
+
     this.commentService.editComment(this.comment.id,this.editText).subscribe(
       (received) => {
         this.isEditing = false;

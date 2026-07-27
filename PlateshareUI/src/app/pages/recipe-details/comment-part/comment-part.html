@@ -6,13 +6,33 @@
         </div>
         <span class="username">{{ username }}</span>
         <div class="comment-dates">
-            <span>Posted  {{ comment.createdAt | timeago }}</span>
+            <span>Posted {{ comment.createdAt | timeago }}</span>
             <span>Updated {{ comment.updatedAt | timeago }}</span>
         </div>
     </div>
     <div class="comment-body">
         @if(isEditing){
-        <textarea class="comment-content" [(ngModel)]="editText"></textarea>
+        <div class="comment-input">
+            <textarea name="commentText" class="comment-content" [(ngModel)]="editText" required minlength="5"
+                maxlength="300" #editTextModel="ngModel"></textarea>
+            @if(editTextModel.invalid && editTextModel.dirty){
+            <span class="error-message" style="flex-basis: 100%;">
+                Comment must be between 5 and 300 characters
+            </span>
+            }
+            <br>
+            <div class="action-buttons">
+                <button (click)="saveEditedComment(editTextModel)" class="save-btn">
+                    <mat-icon>comment_bank</mat-icon>
+                    Save
+                </button>
+                <button (click)="cancelEditing()" class="cancel-btn">
+                    <mat-icon>cancel</mat-icon>
+                    Cancel
+                </button>
+            </div>
+        </div>
+
         }@else{
         <div class="comment-content">
             <p> {{ comment?.content }}</p>
@@ -33,18 +53,5 @@
         </button>
     </div>
 
-    }
-    @if(isEditing){
-    <div class="action-buttons">
-        <button (click)="saveEditedComment()" class="save-btn">
-            <mat-icon>comment_bank</mat-icon>
-            Save
-        </button>
-        <button (click)="cancelEditing()" class="cancel-btn">
-            <mat-icon>cancel</mat-icon>
-            Cancel
-        </button>
-
-    </div>
     }
 </div>

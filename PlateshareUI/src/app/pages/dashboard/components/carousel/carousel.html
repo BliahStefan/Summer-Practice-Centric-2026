@@ -12,22 +12,19 @@
 
 
       <mat-card-content>
-        <span class="recipe-title">{{ recipe.recipeName }}</span>
-
-        @let username = recipe?.user?.username;
-        @if(username !== undefined){
-        <div class="user-area">
-          <div class="user-pfp">
-            {{ username?.charAt(0) }}
-          </div>
-          {{ username }}
-        </div>
-
-        }
-
-
+        <p class="recipe-title">{{ recipe.recipeName }}</p>
 
         <div class="recipe-data">
+          @let username = recipe?.user?.username;
+          @if(username !== undefined){
+          <div class="user-area">
+            <div class="user-pfp">
+              {{ username?.charAt(0) }}
+            </div>
+            {{ username }}
+          </div>
+
+          }
           @if(recipe.cookTime && recipe.prepTime){
           <span class="recipe-meta-item">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
