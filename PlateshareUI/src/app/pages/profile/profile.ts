@@ -23,15 +23,12 @@ export class Profile implements OnInit {
 
   protected readonly loggedUser = this.authService.user;
 
-  // username din URL (dacă e profil public) sau null (profilul meu)
   protected readonly profileUsername = signal<string | null>(null);
 
-  // numele afișat: din URL dacă e profil străin, altfel al meu
   protected displayName(): string {
     return this.profileUsername() ?? this.loggedUser()?.username ?? '';
   }
 
-  // e profilul meu? (dacă nu există username în URL, sau coincide cu al meu)
   protected isOwnProfile(): boolean {
     const urlName = this.profileUsername();
     return !urlName || urlName === this.loggedUser()?.username;
