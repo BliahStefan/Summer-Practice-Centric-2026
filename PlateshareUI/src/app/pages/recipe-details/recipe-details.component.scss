@@ -201,9 +201,11 @@
 }
 
 .recipe-detail__author {
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  
 }
 
 .recipe-detail__author-avatar {
