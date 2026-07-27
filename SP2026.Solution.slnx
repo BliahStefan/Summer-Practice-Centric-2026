@@ -10,10 +10,9 @@
     <Project Path="SP2026.Infrastructure/SP2026.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/05.UnitTests/">
-    <Project Path="SP2026.IntegrationTests/SP2026.IntegrationTests.csproj" />
+    <Project Path="SP2026.IntegrationTests/SP2026.IntegrationTests.csproj">
+      <Build Solution="Debug|*" Project="false" />
+    </Project>
     <Project Path="SP2026.UnitTests/SP2026.UnitTests.csproj" />
-  </Folder>
-  <Folder Name="/Solution Items/">
-    <File Path="CodeCoverage.runsettings" />
   </Folder>
 </Solution>
