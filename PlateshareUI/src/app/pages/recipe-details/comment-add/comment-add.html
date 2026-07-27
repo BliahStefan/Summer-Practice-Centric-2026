@@ -8,11 +8,21 @@
         </div>
         <span class="add-comment__username">{{ username }}</span>
     </div>
-    <div class="add-comment-input">
+    <div class="add-comment-area">
+        <div class="add-comment-input">
+
         <textarea [formControl]="commentControl" placeholder="Enter your comment here"></textarea>
+            
+        
         <button class="add-comment-input__btn" (click)="postComment()">
             <mat-icon>add_comment</mat-icon>
             Post
         </button>
+        </div>
+        @if(commentControl?.invalid && commentControl?.dirty){
+            <span class="error-message" style="flex-basis: 100%;">
+                Comment must be between 5 and 300 characters
+            </span>
+        }
     </div>
 </div>

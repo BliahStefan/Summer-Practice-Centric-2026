@@ -166,6 +166,9 @@
         <app-comment-add [recipeId]="recipe.id" (refreshComments)="reloadComments()"></app-comment-add>
       </div>
       <div class="comment-section">
+        <h2 class="gallery-title-compact">Comment section</h2>
+        <span class="gallery-subtitle-compact">See what others think of this recipe</span>
+        <br>
         @if(comments$ | async; as comments){
         @for (comment of comments; track comment.id) {
         <app-comment-part [comment]="comment" (refreshComments)="reloadComments()"></app-comment-part>

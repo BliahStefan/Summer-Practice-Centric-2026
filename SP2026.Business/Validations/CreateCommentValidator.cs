@@ -11,12 +11,12 @@ namespace SP2026.Business.Validations
         public CreateCommentValidator() {
             RuleFor(x => x.Content)
                 .NotEmpty()
-                .MinimumLength(5)
+                .MinimumLength(2)
                 .MaximumLength(300)
                 .WithMessage("Comments must be between 5 and 300 characters");
 
             RuleFor(x => x.RecipeId)
-                .NotEmpty();
+                .NotEmpty(); 
         }
     }
 }

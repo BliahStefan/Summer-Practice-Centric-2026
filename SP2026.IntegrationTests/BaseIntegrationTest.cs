@@ -23,12 +23,13 @@ public abstract class BaseIntegrationTest : IAsyncLifetime
 
     public async Task InitializeAsync()
     {
-        await DbContext.Database.EnsureCreatedAsync();
+        await Factory.ResetDatabaseAsync();
     }
 
     public async Task DisposeAsync()
     {
-        await Factory.ResetDatabaseAsync();
         Scope.Dispose();
+        await Task.CompletedTask;
+       
     }
 }
