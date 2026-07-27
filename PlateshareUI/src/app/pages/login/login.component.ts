@@ -3,6 +3,7 @@ import { Component, OnInit, OnDestroy, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { PasswordValidation } from '../../shared/validators/validators';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +15,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   // Reactive form with email and password fields, both required.
   protected readonly loginForm = new FormGroup({
     email: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    password: new FormControl('', { nonNullable: true, validators: [Validators.required] })
+    password: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10), PasswordValidation] })
   });
 
   carouselImages: string[] = [

@@ -3,6 +3,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { PasswordValidation } from '../../shared/validators/validators';
 
 @Component({
   selector: 'app-reset-password',
@@ -12,7 +13,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class ResetPassword implements OnInit{
   protected readonly resetPasswordForm = new FormGroup({
-    newPassword: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10)] }),
+    newPassword: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10), PasswordValidation] }),
     confirmPassword: new FormControl('', { nonNullable: true, validators: [Validators.required] })
   });
 
