@@ -59,4 +59,11 @@ export class CommentPart {
     )
   }
 
+  fixDate(iso:string){
+    if(!iso.endsWith('Z')){
+      return iso + 'Z';
+    }
+    return iso;
+  }
+
 }
