@@ -46,6 +46,21 @@
         @if (password.errors?.['required'] && password.touched) {
           <p class="error">Password is required.</p>
         }
+         @if (password.errors?.['minlength'] && password.touched) {
+          <p class="error">Password must be at least 10 characters.</p>
+        }
+        @if (password.errors?.['missingUppercase'] && password.touched) {
+          <p class="error">Password must contain at least one uppercase letter.</p>
+        }
+        @if (password.errors?.['missingLowercase'] && password.touched) {
+          <p class="error">Password must contain at least one lowercase letter.</p>
+        }
+        @if (password.errors?.['missingNumber'] && password.touched) {
+          <p class="error">Password must contain at least one number.</p>
+        }
+        @if (password.errors?.['missingSpecialChar'] && password.touched) {
+          <p class="error">Password must contain at least one special character.</p>
+        }
         <a routerLink="/forgot-password" class="forgot-password-link">Forgot password?</a>
       </div>
 

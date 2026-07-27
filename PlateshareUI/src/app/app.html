@@ -1,7 +1,7 @@
 @if (router.url !== '/login' && router.url !== '/register') {
   <nav class="navbar">
     <!-- Left section: welcome message when logged in -->
-    <div class="navbar-left" (click)="goToDashboard()">
+    <div class="navbar-left" (click)="goToDashboardOrLogin()">
       <div class="logo_icon_bg">
         <svg
             xmlns="http://www.w3.org/2000/svg"

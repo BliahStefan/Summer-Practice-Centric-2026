@@ -45,8 +45,11 @@ export class App implements OnInit {
       });
   }
 
-  goToDashboard() {
-    this.router.navigate(['/dashboard']);
+  goToDashboardOrLogin() {
+    if(this.authService.isLoggedIn())
+      this.router.navigate(['/dashboard']);
+    else
+      this.router.navigate(['/login']);
   }
 
   toggleDropdown() {
