@@ -6,8 +6,9 @@
         </div>
         <span class="username">{{ username }}</span>
         <div class="comment-dates">
-            <span>Posted {{ comment.createdAt | timeago }}</span>
-            <span>Updated {{ comment.updatedAt | timeago }}</span>
+        <!--If Utc time doesnt have Z it's not treated as local time  -->
+            <span>Posted {{ fixDate(comment.createdAt) | timeago }}</span>
+            <span>Updated {{ fixDate(comment.updatedAt) | timeago }}</span>
         </div>
     </div>
     <div class="comment-body">
