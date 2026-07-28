@@ -87,14 +87,17 @@ namespace SP2026.UnitTest.Services
         }
 
         [Fact]
-        public async Task When_ValidateIngredientIdsAsync_AndInvalidIdExists_Then_ThrowsElementNotFoundException()
+        public async Task When_ValidateIngredientIdsAsync_WithInvalidId_Then_ThrowsElementNotFoundException()
         {
             var invalidId = Guid.NewGuid();
             var ids = new List<Guid> { invalidId };
 
-            _ingredientRepositoryMock.Setup(r => r.GetByIdAsync(invalidId)).ReturnsAsync((IngredientEntity?)null);
+            _ingredientRepositoryMock
+                .Setup(r => r.GetByIdsAsync(It.IsAny<List<Guid>>()))
+                .ReturnsAsync(new List<IngredientEntity>());
 
-            await Should.ThrowAsync<ElementNotFoundException>(async () => await _sut.ValidateIngredientIdsAsync(ids));
+            await Should.ThrowAsync<ElementNotFoundException>(async () =>
+                await _sut.ValidateIngredientIdsAsync(ids));
         }
 
         [Fact]
@@ -104,11 +107,14 @@ namespace SP2026.UnitTest.Services
             var ids = new List<Guid> { validId };
             var existingEntity = new IngredientEntity { Id = validId, Name = "Salt" };
 
-            _ingredientRepositoryMock.Setup(r => r.GetByIdAsync(validId)).ReturnsAsync(existingEntity);
+            _ingredientRepositoryMock
+                .Setup(r => r.GetByIdsAsync(It.IsAny<List<Guid>>()))
+                .ReturnsAsync(new List<IngredientEntity> { existingEntity });
 
+            
             await _sut.ValidateIngredientIdsAsync(ids);
 
-            _ingredientRepositoryMock.Verify(r => r.GetByIdAsync(validId), Times.Once);
+            _ingredientRepositoryMock.Verify(r => r.GetByIdsAsync(It.IsAny<List<Guid>>()), Times.Once);
         }
     }
 }

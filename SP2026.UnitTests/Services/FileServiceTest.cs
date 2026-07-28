@@ -104,6 +104,8 @@ namespace SP2026.UnitTest.Services
             _photoValidatorMock.Setup(v => v.Validate(It.IsAny<IValidationContext>())).Returns(new ValidationResult());
             _userInfoServiceMock.Setup(s => s.GetCurrentUserId()).Returns(userId);
             _recipeRepositoryMock.Setup(r => r.GetByIdAsync(recipeId)).ReturnsAsync(existingRecipe);
+            _photoRepositoryMock.Setup(p => p.AddAsync(It.IsAny<RecipePhotoEntity>()))
+                .ReturnsAsync((RecipePhotoEntity p) => p);
 
             _recipeRepositoryMock.Setup(r => r.UpdateAsync(It.IsAny<RecipeEntity>()))
                 .ReturnsAsync((RecipeEntity r) => r);
@@ -113,7 +115,7 @@ namespace SP2026.UnitTest.Services
             result.ShouldNotBeNull();
             result.RecipeId.ShouldBe(recipeId);
             result.ImgPath.ShouldEndWith(".png");
-            _recipeRepositoryMock.Verify(r => r.UpdateAsync(It.IsAny<RecipeEntity>()), Times.Once);
+            _photoRepositoryMock.Verify(p => p.AddAsync(It.IsAny<RecipePhotoEntity>()), Times.Once);
         }
 
         [Fact]
@@ -144,7 +146,7 @@ namespace SP2026.UnitTest.Services
         }
 
         [Fact]
-        public async Task When_DeletePhotoAsync_AndUserNotOwnerOrAdmin_Then_ThrowsDBUpdateException()
+        public async Task When_DeletePhotoAsync_AndUserNotOwnerOrAdmin_Then_ThrowsUnauthorizedException()
         {
             var photoId = Guid.NewGuid();
             var photoEntity = new RecipePhotoEntity { Id = photoId, UserId = Guid.NewGuid(), ImgPath = "test.jpg" };
@@ -153,7 +155,7 @@ namespace SP2026.UnitTest.Services
             _userInfoServiceMock.Setup(u => u.GetCurrentUserId()).Returns(Guid.NewGuid());
             _userInfoServiceMock.Setup(u => u.IsAdmin()).Returns(false);
 
-            await Should.ThrowAsync<DBUpdateException>(async () => await _sut.DeletePhotoAsync(photoId));
+            await Should.ThrowAsync<UnauthorizedException>(async () => await _sut.DeletePhotoAsync(photoId));
         }
 
         [Fact]

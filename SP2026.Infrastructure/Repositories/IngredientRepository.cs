@@ -14,5 +14,16 @@ namespace SP2026.Infrastructure.Repositories
         {
             return await _context.Ingredients.FirstOrDefaultAsync(i => i.Name == name);
         }
+
+        public async Task<List<IngredientEntity>> GetByIdsAsync(List<Guid> ids)
+        {
+            if (ids == null || !ids.Any()) return new List<IngredientEntity>();
+
+            return await _context.Ingredients
+                .AsNoTracking()
+                .Where(x => ids.Contains(x.Id))
+                .ToListAsync();
+        }
+
     }
 }

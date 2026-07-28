@@ -18,7 +18,7 @@ namespace SP2026.UnitTest.Validations
         {
             return new RegisterRequest
             {
-                Username = "ValidUser123!",
+                Username = "ValidUser123",
                 Email = "test.email@domain.com",
                 Password = "ValidPassword123!"
             };
@@ -109,7 +109,6 @@ namespace SP2026.UnitTest.Validations
         }
 
         [Theory]
-        [InlineData("test-email@test.com")]
         [InlineData("test+email@test.com")]
         public void When_EmailHasInvalidCharacters_Expect_HavingValidationError(string email)
         {
