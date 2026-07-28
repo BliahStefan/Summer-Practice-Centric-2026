@@ -251,9 +251,11 @@ namespace SP2026.IntegrationTests
             // Assert
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
+            DbContext.ChangeTracker.Clear();
+
             var updatedComment = DbContext.RecipeComments.FirstOrDefault(c => c.Id == commentId);
             updatedComment.Should().NotBeNull();
-            updatedComment!.Content.Should().Be("Updated comment");
+            updatedComment!.Content.Should().Be(editCommentRequest.Content);
             updatedComment.UpdatedAt.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(5));
         }
 
