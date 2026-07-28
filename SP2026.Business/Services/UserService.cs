@@ -48,13 +48,16 @@ namespace SP2026.Business.Services
             var currentUserId = GetCurrentUserId();
             if (!(userEntity.Id == currentUserId || IsAdmin())) throw new UnauthorizedException("You can not change this user");
 
+            var existingUser = await _userRepository.GetByUsernameAsync(updateUser.Username);
+            if (existingUser != null && existingUser.Id != updateUser.UserId)
+                throw new ConflictException("Username already exists");
+
             userEntity.Username = updateUser.Username;
             var updatedUser = await _userRepository.UpdateAsync(userEntity);
 
             if (updatedUser is null) throw new DBUpdateException("Could not update user");
             return updatedUser.Adapt<User>();
         }
-
         public IQueryable<User> GetUsersQueryable()
         {
             return _userRepository.GetAllQueryable().ProjectToType<User>();

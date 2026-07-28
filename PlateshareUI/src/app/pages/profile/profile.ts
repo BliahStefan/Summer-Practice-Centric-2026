@@ -96,8 +96,11 @@ export class Profile implements OnInit {
           error: () => this.isEditingName = false
         });
       },
-      error: () => {
-        this.isEditingName = false;
+      error: (err) => {
+        if (err.status === 409) {
+          this.nameControl.setErrors({ taken: true });
+          this.nameControl.markAsTouched();
+        }
       }
     });
   }
