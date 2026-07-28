@@ -1,8 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, ViewChild,signal } from '@angular/core';
+import { Component, ViewChild, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ImageCropperComponent, ImageCroppedEvent, LoadedImage } from 'ngx-image-cropper';
 import { Recipe } from '../../models/recipe.interface';
 import { RecipeService } from '../../services/recipe.service';
 import { PhotoService } from '../../services/photo.service';
@@ -33,7 +32,7 @@ export class RecipeFormComponent {
     isNaN(Number(key)),
   );
 
-  protected readonly errorMessage = signal<string[] | null>(null);  
+  protected readonly errorMessage = signal<string[] | null>(null);
 
   protected selectedIngredients: RecipeIngredient[] = [];
 
@@ -59,7 +58,7 @@ export class RecipeFormComponent {
     }),
     servings: new FormControl(0, {
       nonNullable: true,
-      validators: [Validators.required, minServings(1,'Servings')],
+      validators: [Validators.required, minServings(1, 'Servings')],
     }),
     cookTime: new FormControl(0, {
       nonNullable: true,
@@ -130,7 +129,6 @@ export class RecipeFormComponent {
     const currentPreview = this.imageEditor.imagePreview();
     if (!currentPreview) return null;
 
-    console.log('The current image is:', currentPreview);
     return currentPreview;
   }
 
@@ -139,13 +137,19 @@ export class RecipeFormComponent {
   }
 
   protected onSubmit(): void {
-    if (this.recipeForm.invalid || this.selectedIngredients.length === 0) {
-      this.recipeForm.markAllAsTouched();
+    this.recipeForm.markAllAsTouched();
+
+    if (!this.imageEditor.hasImage()) {
+      this.imageEditor.flagNoImage();
+      return;
+    }
+
+    if (this.imageEditor.hasImage() && !this.imageEditor.isImageLoaded()) {
+      this.imageEditor.flagNotConfirmed();
       return;
     }
 
     if (this.recipeForm.invalid || this.selectedIngredients.length === 0) {
-      this.recipeForm.markAllAsTouched();
       return;
     }
 

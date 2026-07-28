@@ -7,10 +7,10 @@
             'add-edit__image-zone--has-image': imagePreview
         };
 
-        <div class="add-edit__image-zone" [ngClass]="zoneClasses" 
-             (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" 
+        <div class="add-edit__image-zone" [ngClass]="zoneClasses"
+             (dragover)="onDragOver($event)" (dragleave)="onDragLeave()"
              (drop)="onDrop($event)" (click)="imgInput.click()">
-             
+
             @if (!imagePreview()) {
                 <div class="add-edit__image-zone-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -89,5 +89,11 @@
                 </button>
             </div>
         </div>
+    }
+
+    @if (confirmError()) {
+        <span class="add-edit__error add-edit__error--large">
+            {{ confirmError() }}
+        </span>
     }
 </div>

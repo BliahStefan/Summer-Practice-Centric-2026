@@ -154,6 +154,7 @@
     <mat-paginator
       [length]="totalRecipes()"
       [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
       [pageSizeOptions]="pageSizeOptions"
       (page)="onPageChange($event)"
       aria-label="Select page of recipes">

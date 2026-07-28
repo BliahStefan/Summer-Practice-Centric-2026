@@ -269,7 +269,23 @@
   svg { width: 18px; height: 18px; }
 }
 
-.add-edit__error{
-  color: red;
+.add-edit__error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--destructive);
   font-weight: 500;
+  font-size: 12px;
+
+  svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  &--large {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
 }
