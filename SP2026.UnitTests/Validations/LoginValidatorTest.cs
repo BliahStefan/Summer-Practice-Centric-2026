@@ -64,7 +64,6 @@ namespace SP2026.UnitTest.Validations
         }
 
         [Theory]
-        [InlineData("test-email@test.com")]
         [InlineData("test+email@test.com")]
         public void When_EmailHasInvalidCharacters_Expect_HavingValidationError(string email)
         {

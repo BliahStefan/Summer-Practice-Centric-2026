@@ -7,6 +7,7 @@ using Shouldly;
 using SP2026.Business.Exceptions;
 using SP2026.Business.Models.Auth;
 using SP2026.Business.Services;
+using SP2026.Business.Services.Interfaces;
 using SP2026.Infrastructure.Entities;
 using SP2026.Infrastructure.Repositories.Interfaces;
 using System;
@@ -23,8 +24,12 @@ namespace SP2026.UnitTest.Services
         private readonly Mock<IUserRepository> _userRepositoryMock = new();
         private readonly Mock<IRefreshTokenRepository> _refreshTokenRepositoryMock = new();
         private readonly Mock<IHttpContextAccessor> _httpContextAccessorMock = new();
+        private readonly Mock<IResetPasswordTokenRepository> _resetPasswordTokenRepositoryMock = new(); // Renamed slightly for clarity
+        private readonly Mock<IEmailService> _emailServiceMock = new();
         private readonly Mock<IValidator<RegisterRequest>> _registerValidatorMock = new();
         private readonly Mock<IValidator<LoginRequest>> _loginValidatorMock = new();
+        private readonly Mock<IValidator<ResetPasswordRequest>> _resetPasswordValidatorMock = new();
+        private readonly Mock<IValidator<ForgotPasswordRequest>> _forgotPasswordValidatorMock = new(); // Added this missing mock
 
         private readonly Mock<HttpContext> _httpContextMock = new();
         private readonly Mock<HttpResponse> _httpResponseMock = new();
@@ -53,8 +58,13 @@ namespace SP2026.UnitTest.Services
                 _userRepositoryMock.Object,
                 _refreshTokenRepositoryMock.Object,
                 _httpContextAccessorMock.Object,
+                _resetPasswordTokenRepositoryMock.Object,
+                _emailServiceMock.Object,
                 _registerValidatorMock.Object,
-                _loginValidatorMock.Object);
+                _loginValidatorMock.Object,
+                _resetPasswordValidatorMock.Object,
+                _forgotPasswordValidatorMock.Object
+            );
         }
 
         private static string GenerateTestHash(string input)

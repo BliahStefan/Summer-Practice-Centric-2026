@@ -19,7 +19,8 @@ namespace SP2026.UnitTest.Validations
         private Mock<IFormFile> GetValidFileMock()
         {
             var fileMock = new Mock<IFormFile>();
-            fileMock.Setup(f => f.FileName).Returns("test_image.jpg");
+            fileMock.Setup(f => f.FileName).Returns("test_image.png");
+            fileMock.Setup(f => f.ContentType).Returns("image/png");
             fileMock.Setup(f => f.Length).Returns(1024);
             return fileMock;
         }
