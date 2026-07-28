@@ -26,7 +26,7 @@ public class IntegrationTestFactory : WebApplicationFactory<Program>, IAsyncLife
     private Respawner _respawner = null!;
     
 
-    public string ConnectionString { get; set; } = "Server=(localdb)\\MSSQLLocalDB;Database=SP2026_Test;Trusted_Connection=True;TrustServerCertificate=True";
+    public string ConnectionString { get; set; } = "Server=.;Database=SP2026_Test;Trusted_Connection=True;TrustServerCertificate=True";
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -67,13 +67,23 @@ public class IntegrationTestFactory : WebApplicationFactory<Program>, IAsyncLife
 
     public async Task InitializeAsync()
     {
+        SqlConnection.ClearAllPools(); 
+
+        using (var scope = Services.CreateScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<MyDbContext>();
+            await dbContext.Database.MigrateAsync();
+        }
+
         _dbConnection = new SqlConnection(ConnectionString);
         await _dbConnection.OpenAsync();
 
         _respawner = await Respawner.CreateAsync(_dbConnection, new RespawnerOptions
         {
             DbAdapter = DbAdapter.SqlServer,
-            SchemasToInclude = ["dbo"]
+            SchemasToInclude = ["dbo"],
+            TablesToIgnore = [new Respawn.Graph.Table("dbo", "__EFMigrationsHistory")]
+
         });
     }
 
@@ -84,7 +94,13 @@ public class IntegrationTestFactory : WebApplicationFactory<Program>, IAsyncLife
 
     public new async Task DisposeAsync()
     {
-        await _dbConnection.CloseAsync();
+        if (_dbConnection is not null)
+        {
+            await _dbConnection.CloseAsync();
+            await _dbConnection.DisposeAsync();
+        }
+
+        SqlConnection.ClearAllPools();
     }
 }
 
