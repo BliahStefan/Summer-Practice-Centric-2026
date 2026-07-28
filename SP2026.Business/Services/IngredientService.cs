@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using Microsoft.EntityFrameworkCore;
 using SP2026.Business.Exceptions;
 using SP2026.Business.Models.Recipe;
 using SP2026.Business.Services.Interfaces;
@@ -41,10 +42,15 @@ namespace SP2026.Business.Services
 
         public async Task ValidateIngredientIdsAsync(List<Guid> ingredientIds)
         {
-            foreach(var id in ingredientIds)
+            if (ingredientIds == null || !ingredientIds.Any()) return;
+
+            var distinctIds = ingredientIds.Distinct().ToList();
+
+            var existingIngredients = await _ingredientRepository.GetByIdsAsync(distinctIds);
+
+            if (existingIngredients.Count != distinctIds.Count)
             {
-                var exists = await _ingredientRepository.GetByIdAsync(id);
-                if (exists == null) throw new ElementNotFoundException("Invalid ingredient id");
+                throw new ElementNotFoundException("One or more ingredient IDs are invalid.");
             }
         }
     }
