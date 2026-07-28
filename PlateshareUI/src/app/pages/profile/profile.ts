@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { RecipeCard } from '../../shared/recipe-card/recipe-card';
 import { RecipeService } from '../../services/recipe.service';
@@ -11,7 +12,7 @@ import { RecipeListItem } from '../../models/recipe.list.item.interface';
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, RouterLink, RecipeCard, MatPaginatorModule],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, RecipeCard, MatPaginatorModule],
   templateUrl: './profile.html',
   styleUrl: './profile.scss'
 })
@@ -35,7 +36,16 @@ export class Profile implements OnInit {
   }
 
   protected isEditingName = false;
-  protected editedName = '';
+
+  protected readonly nameControl = new FormControl('', {
+    nonNullable: true,
+    validators: [
+      Validators.required,
+      Validators.minLength(3),
+      Validators.maxLength(20),
+      Validators.pattern(/^[a-zA-Z0-9_-]+$/),
+    ],
+  });
 
   protected readonly recipes = signal<RecipeListItem[]>([]);
   protected readonly totalRecipes = signal(0);
@@ -55,16 +65,18 @@ export class Profile implements OnInit {
   }
 
   startEditName(): void {
-    this.editedName = this.displayName();
+    this.nameControl.setValue(this.displayName());
+    this.nameControl.markAsUntouched();
     this.isEditingName = true;
   }
 
-  onNameInput(event: Event): void {
-    this.editedName = (event.target as HTMLInputElement).value;
-  }
-
   saveName(): void {
-    const newName = this.editedName.trim();
+    if (this.nameControl.invalid) {
+      this.nameControl.markAsTouched();
+      return;
+    }
+
+    const newName = this.nameControl.value.trim();
     const current = this.loggedUser();
     if (newName === '' || !current) {
       return;
@@ -73,7 +85,14 @@ export class Profile implements OnInit {
     this.userService.updateUser(current.id, newName).subscribe({
       next: () => {
         this.authService.refreshToken().subscribe({
-          next: () => this.isEditingName = false,
+          next: () => {
+            this.isEditingName = false;
+            this.recipes.update((list) =>
+              list.map((recipe) =>
+                recipe.user ? { ...recipe, user: { ...recipe.user, username: newName } } : recipe
+              )
+            );
+          },
           error: () => this.isEditingName = false
         });
       },
@@ -85,7 +104,7 @@ export class Profile implements OnInit {
 
   cancelEditName(): void {
     this.isEditingName = false;
-    this.editedName = '';
+    this.nameControl.reset('');
   }
 
   private loadRecipes(): void {
