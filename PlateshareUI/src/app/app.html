@@ -47,7 +47,7 @@
 
           <mat-icon> keyboard_arrow_down </mat-icon>
         </button>
-
+        <div class="dropdown-container">
         @if (isOpen) {
           <div class="dropdown-panel">
             <div class="user-header">
@@ -72,6 +72,7 @@
             </button>
           </div>
         }
+        </div>
       } @else {
         <a routerLink="/login" class="btn-auth">Login</a>
         <a routerLink="/register" class="btn-auth btn-register">Register</a>

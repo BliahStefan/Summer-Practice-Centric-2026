@@ -7,27 +7,7 @@
           <mat-icon>arrow_back</mat-icon>
           <span>Back to Recipes</span>
         </button>
-      </div>
-
-      <div class="recipe-detail__hero">
-        @if(photos$ | async; as photos){
-        <img class="recipe-detail__hero-img" [src]="
-              photos?.length
-                ? 'https://localhost:7294/' + photos[0].imgPath
-                : 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80'
-            " [alt]="recipe.recipeName" />
-        }
-        <div class="recipe-detail__hero-overlay">
-          <div class="recipe-detail__hero-content">
-            <div class="recipe-detail__hero-badges">
-              <span class="recipe-detail__badge">{{ recipe.category | uppercase }}</span>
-              <span class="recipe-detail__badge">{{ recipe.difficulty | uppercase }}</span>
-            </div>
-
-            <h2 class="recipe-detail__hero-title">{{ recipe.recipeName | uppercase }}</h2>
-          </div>
-
-          <div class="recipe-detail__hero-actions">
+        <div class="recipe-detail__hero-actions">
 
             @if (recipe.user.id === this.currentUserId() || isAdmin()) {
             <button class="recipe-detail__action-btn recipe-detail__action-btn--edit" type="button"
@@ -49,6 +29,27 @@
             </button>
             }
           </div>
+      </div>
+
+      <div class="recipe-detail__hero">
+        @if(photos$ | async; as photos){
+        <img class="recipe-detail__hero-img" [src]="
+              photos?.length
+                ? 'https://localhost:7294/' + photos[0].imgPath
+                : 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80'
+            " [alt]="recipe.recipeName" />
+        }
+        <div class="recipe-detail__hero-overlay">
+          <div class="recipe-detail__hero-content">
+            <div class="recipe-detail__hero-badges">
+              <span class="recipe-detail__badge">{{ recipe.category }}</span>
+              <span class="recipe-detail__badge">{{ recipe.difficulty}}</span>
+            </div>
+
+            <h2 class="recipe-detail__hero-title">{{ recipe.recipeName | uppercase }}</h2>
+          </div>
+
+          
         </div>
       </div>
 
@@ -71,6 +72,7 @@
           <div class="recipe-detail__meta-pills">
             <div class="recipe-detail__meta-pill">
               <mat-icon>calendar_today</mat-icon>
+              <span class="recipe-detail__meta-pill-label">Date:</span>
               <span class="recipe-detail__meta-pill-value">{{ recipe?.createdAt | date:'d MMMM y'}}</span>
             </div>
             <div class="recipe-detail__meta-pill">
@@ -138,17 +140,18 @@
             @if(photos$ | async; as photos){
             @for (photo of photos; track photo.id) {
             <div class="gallery-item">
-              @if(isAdmin() || photo.user.id === currentUserId()){
-              <button class="photo-delete-btn" (click)="onDeletePhoto(photo.id)">
-                <mat-icon>
-                  delete
-                </mat-icon>
-              </button>
-              }
+              
               <img [src]="'https://localhost:7294/' + photo.imgPath" alt="User creation" class="gallery-img" />
               <div class="gallery-user-info">
                 <mat-icon>account_circle</mat-icon>
                 <span>Made by {{ photo.user?.username || 'Anonymous Chef' }}</span>
+                @if(isAdmin() || photo.user.id === currentUserId()){
+                <button class="photo-delete-btn" (click)="onDeletePhoto(photo.id)">
+                  <mat-icon>
+                    delete
+                  </mat-icon>
+                </button>
+              }
               </div>
             </div>
             }

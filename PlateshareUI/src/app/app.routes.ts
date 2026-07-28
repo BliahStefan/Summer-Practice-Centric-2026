@@ -59,15 +59,18 @@ export const routes: Routes = [
   {
     path: 'recipes',
     component: RecipesComponent,
+    canActivate:[authGuard]
   },
   {
     path: 'recipes/:id',
-    component: RecipeDetailsComponent
+    component: RecipeDetailsComponent,
+    canActivate:[authGuard]
   },
 
   {
     path:'edit-recipe/:id',
-    component:EditRecipe
+    component:EditRecipe,
+    canActivate:[authGuard]
   },
   {
     path: 'profile',
