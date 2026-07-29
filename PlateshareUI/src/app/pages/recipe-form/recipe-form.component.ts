@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ViewChild, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, MaxLengthValidator, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Recipe } from '../../models/recipe.interface';
 import { RecipeService } from '../../services/recipe.service';
@@ -15,6 +15,7 @@ import {
   minServings,
   minLengthValidator,
   mustSelectOption,
+  maxLengthValidator,
 } from '../../shared/validators/validators';
 import { RecipeIngredient } from '../../models/recipe.ingredient.interface';
 import { ImageEditor } from '../../shared/image-editor/image-editor';
@@ -42,7 +43,7 @@ export class RecipeFormComponent {
   protected readonly recipeForm = new FormGroup({
     recipeName: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, minLengthValidator(3, 'Recipe title')],
+      validators: [Validators.required, minLengthValidator(3, 'Recipe title'), maxLengthValidator(30, 'Recipe title')],
     }),
     category: new FormControl('', {
       nonNullable: true,
@@ -62,11 +63,11 @@ export class RecipeFormComponent {
     }),
     cookTime: new FormControl(0, {
       nonNullable: true,
-      validators: [Validators.required, minMinutes(10, 'Cook time')],
+      validators: [Validators.required, minMinutes(1, 'Cook time')],
     }),
     prepTime: new FormControl(0, {
       nonNullable: true,
-      validators: [Validators.required, minMinutes(10, 'Prep time')],
+      validators: [Validators.required, minMinutes(1, 'Prep time')],
     }),
   });
 
@@ -138,21 +139,31 @@ export class RecipeFormComponent {
 
   protected onSubmit(): void {
     this.recipeForm.markAllAsTouched();
+    const localErrors: string[] = []; 
 
     if (!this.imageEditor.hasImage()) {
       this.imageEditor.flagNoImage();
-      return;
-    }
-
-    if (this.imageEditor.hasImage() && !this.imageEditor.isImageLoaded()) {
+      localErrors.push("A recipe photo is required");
+    } else if (!this.imageEditor.isImageLoaded()) {
       this.imageEditor.flagNotConfirmed();
+      localErrors.push("Please confirm the uploaded photo");
+    }
+
+    if (this.selectedIngredients.length === 0) {
+      localErrors.push("Please search and add at least one ingredient");
+    }
+
+    if (this.recipeForm.invalid) {
+      localErrors.push("Please fill in all required basic information fields correctly");
+    }
+
+    if (localErrors.length > 0) {
+      this.errorMessage.set(localErrors);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
-    if (this.recipeForm.invalid || this.selectedIngredients.length === 0) {
-      return;
-    }
-
+    this.errorMessage.set(null);
     this.isSubmitting = true;
     const raw = this.recipeForm.getRawValue();
 
@@ -180,8 +191,25 @@ export class RecipeFormComponent {
           return upload$ ? upload$.pipe(switchMap(() => of(created))) : of(created);
         }),
       )
-      .subscribe((created) => {
-        this.router.navigate(['/recipes', created.id]);
+      .subscribe({
+        next: (created) => {
+          this.router.navigate(['/recipes', created.id]);
+        },
+        error: (err) => {
+          this.isSubmitting = false;
+          
+          const message = err?.error?.error || "There was an error. Try again later";
+
+
+          const messages = message
+            .split('.')
+            .map((m: string) => m.trim())
+            .filter((m: string) => m.length > 0);
+
+          this.errorMessage.set(messages);
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       });
   }
 
