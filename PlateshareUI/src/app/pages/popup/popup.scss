@@ -17,6 +17,8 @@ h2[mat-dialog-title] {
 
 /* --- Conținutul (Aliniat perfect pe verticală cu titlul) --- */
 mat-dialog-content {
+  display: flex;
+  flex-direction: column;
   padding: 0 32px 20px 32px !important; /* Stânga/Dreapta setat la 32px fix ca titlul */
   margin: 0;
   color: #4f2e20;
@@ -55,13 +57,14 @@ mat-dialog-content {
   font-size: 1rem;
   color: #4f2e20;
   font-weight: 500;
+  margin-bottom: 20px;
 }
 
 /* --- Zona de Acțiuni (Aliniată simetric în marginea dreaptă) --- */
 .dialog-actions-custom {
   padding: 16px 32px 32px 32px; /* Marginea din dreapta și de jos uniformizată la 32px */
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 0.75rem;
 }
 
