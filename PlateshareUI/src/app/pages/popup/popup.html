@@ -5,25 +5,24 @@
     <ul class="ingredient-list">
         @for(item of data.recipe.recipeIngredients; track item.ingredientId)
         {
-            @if (item.measurementUnit.toString() !== "Count") {
-                <li>{{ item.quantity }} {{ item.measurementUnit }} — {{ item.name }}</li>
-            }
-            @else
-            {
-                <li>{{ item.quantity }} — {{ item.name }}</li>
-            }
+        @if (item.measurementUnit.toString() !== "Count") {
+        <li>{{ item.quantity }} {{ item.measurementUnit }} — {{ item.name }}</li>
+        }
+        @else
+        {
+        <li>{{ item.quantity }} — {{ item.name }}</li>
+        }
         }
     </ul>
 
     <h3>Instructions</h3>
     <p class="instructions">{{ data.recipe.instructions }}</p>
-</mat-dialog-content>
-
-<div class="dialog-actions-custom">
     <!-- Folosim butoane native cu clase custom pentru control total -->
-    <button class="btn-custom-cancel" type="button" (click)="onCancel()">Cancel</button>
-    <button class="btn-custom-download" type="button" (click)="onDownloadPdf()">
-        <mat-icon>download</mat-icon>
-        <span>Download PDF</span>
-    </button>
-</div>
+    <div class="dialog-actions-custom">
+        <button class="btn-custom-cancel" type="button" (click)="onCancel()">Cancel</button>
+        <button class="btn-custom-download" type="button" (click)="onDownloadPdf()">
+            <mat-icon>download</mat-icon>
+            <span>Download PDF</span>
+        </button>
+    </div>
+</mat-dialog-content>
