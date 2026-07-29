@@ -9,26 +9,26 @@
         </button>
         <div class="recipe-detail__hero-actions">
 
-            @if (recipe.user.id === this.currentUserId() || isAdmin()) {
-            <button class="recipe-detail__action-btn recipe-detail__action-btn--edit" type="button"
-              (click)="goToEditRecipe(recipe.id)">
-              <mat-icon>edit</mat-icon>
-              <span>Edit</span>
-            </button>
-            }
-            <button class="recipe-detail__action-btn recipe-detail__action-btn--download" type="button"
-              (click)="openIngredientsPopup(recipe)">
-              <mat-icon>list</mat-icon>
-              <span>View Ingredients & Download PDF</span>
-            </button>
-            @if (recipe.user.id === this.currentUserId() || isAdmin()) {
-            <button class="recipe-detail__action-btn recipe-detail__action-btn--delete" type="button"
-              (click)="onDeleteRecipe(recipe.id)">
-              <mat-icon>delete</mat-icon>
-              <span>Delete</span>
-            </button>
-            }
-          </div>
+          @if (recipe.user.id === this.currentUserId() || isAdmin()) {
+          <button class="recipe-detail__action-btn recipe-detail__action-btn--edit" type="button"
+            (click)="goToEditRecipe(recipe.id)">
+            <mat-icon>edit</mat-icon>
+            <span>Edit</span>
+          </button>
+          }
+          <button class="recipe-detail__action-btn recipe-detail__action-btn--download" type="button"
+            (click)="openIngredientsPopup(recipe)">
+            <mat-icon>list</mat-icon>
+            <span>View Ingredients & Download PDF</span>
+          </button>
+          @if (recipe.user.id === this.currentUserId() || isAdmin()) {
+          <button class="recipe-detail__action-btn recipe-detail__action-btn--delete" type="button"
+            (click)="onDeleteRecipe(recipe.id)">
+            <mat-icon>delete</mat-icon>
+            <span>Delete</span>
+          </button>
+          }
+        </div>
       </div>
 
       <div class="recipe-detail__hero">
@@ -42,14 +42,24 @@
         <div class="recipe-detail__hero-overlay">
           <div class="recipe-detail__hero-content">
             <div class="recipe-detail__hero-badges">
-              <span class="recipe-detail__badge">{{ recipe.category }}</span>
-              <span class="recipe-detail__badge">{{ recipe.difficulty}}</span>
+              <span class="recipe-card__badge recipe-card__badge--category" *ngIf="recipe?.category">{{ recipe?.category}}</span>
+              <span class="recipe-card__badge recipe-card__badge--difficulty"
+                [class.recipe-card__badge--easy]="recipe?.difficulty === 'Easy'"
+                [class.recipe-card__badge--medium]="recipe?.difficulty === 'Medium'"
+                [class.recipe-card__badge--hard]="recipe?.difficulty === 'Hard'" *ngIf="recipe?.difficulty">
+                <span class="recipe-card__bars">
+                  <span class="recipe-card__bar"></span>
+                  <span class="recipe-card__bar"></span>
+                  <span class="recipe-card__bar"></span>
+                </span>
+                {{ recipe?.difficulty }}
+              </span>
             </div>
 
             <h2 class="recipe-detail__hero-title">{{ recipe.recipeName | uppercase }}</h2>
           </div>
 
-          
+
         </div>
       </div>
 
@@ -140,7 +150,7 @@
             @if(photos$ | async; as photos){
             @for (photo of photos; track photo.id) {
             <div class="gallery-item">
-              
+
               <img [src]="'https://localhost:7294/' + photo.imgPath" alt="User creation" class="gallery-img" />
               <div class="gallery-user-info">
                 <mat-icon>account_circle</mat-icon>
@@ -151,7 +161,7 @@
                     delete
                   </mat-icon>
                 </button>
-              }
+                }
               </div>
             </div>
             }
