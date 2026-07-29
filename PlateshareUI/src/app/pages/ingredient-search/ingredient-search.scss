@@ -10,7 +10,6 @@
     align-items: center;
   }
 
-  /* Rounded "pill" search input with icon */
   &__input-wrap {
     position: relative;
     flex: 1;
@@ -41,8 +40,8 @@
 
     &:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(192, 82, 42, 0.15);
+      border-color: var(--muted-foreground);
+      box-shadow: 0 0 0 3px rgba(122, 112, 96, 0.25);
     }
 
     &::placeholder { color: var(--muted-foreground); }
@@ -62,14 +61,27 @@
 
     &:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(192, 82, 42, 0.15);
+      border-color: var(--muted-foreground);
+      box-shadow: 0 0 0 3px rgba(122, 112, 96, 0.25);
     }
 
     &::placeholder { color: var(--muted-foreground); }
+
+    &--error {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px rgba(166, 28, 60, 0.25);
+
+      &:focus {
+        border-color: var(--destructive);
+        box-shadow: 0 0 0 3px rgba(166, 28, 60, 0.35);
+      }
+    }
   }
 
-  /* Results dropdown */
+  select.ing-search__qty {
+    width: 210px;
+  }
+
   &__results {
     display: flex;
     flex-direction: column;

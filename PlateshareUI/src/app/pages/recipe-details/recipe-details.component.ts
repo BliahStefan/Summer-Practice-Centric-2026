@@ -20,6 +20,7 @@ import { CommentPart } from './comment-part/comment-part';
 import { RecipeComment } from '../../models/recipe.comment.interface';
 import { CommentService } from '../../services/comment.service';
 import { RouterLink } from '@angular/router';
+import { environment } from '../../../environments/environment.development';
 
 @Component({
   selector: 'app-recipe-details',
@@ -28,6 +29,8 @@ import { RouterLink } from '@angular/router';
   styleUrl: './recipe-details.component.scss',
 })
 export class RecipeDetailsComponent implements OnInit {
+  protected readonly apiUrl = environment.apiUrl;
+
   protected recipe$;
 
   protected photos$?:Observable<RecipePhoto[]>;

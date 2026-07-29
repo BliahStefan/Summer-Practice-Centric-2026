@@ -1,6 +1,4 @@
-
 @if(recipe$ | async; as recipe) {
-
   <div class="add-edit__body">
     <div class="add-edit__body-inner">
       <div class="add-edit__form">
@@ -14,7 +12,6 @@
         }
 
         <form [formGroup]="editRecipeForm" class="add-edit__main">
-
           <div class="add-edit__section">
             <h2 class="add-edit__section-title heading">Basic Information</h2>
 
@@ -22,24 +19,25 @@
               <label class="add-edit__label" for="recipeTitle">
                 Recipe Title * <span class="add-edit__optional">(maximum 30 characters long)</span>
               </label>
-              <input id="recipeTitle" formControlName="recipeName" class="add-edit__input" type="text" placeholder="e.g. Creamy Tuscan Salmon"/>
-              @if (recipeName.errors?.['required'] && recipeName.touched) {
-                <p class="error">Recipe name is required.</p>
-              }
-              @if (recipeName.errors?.['minLength'] && recipeName.touched) {
-                <p class="error">{{ recipeName.errors?.['minLength'].message }}</p>
-              }
-              @if (recipeName.errors?.['maxLength'] && recipeName.touched) {
-                <p class="error">{{ recipeName.errors?.['maxLength'].message }}</p>
+              <input id="recipeTitle" formControlName="recipeName" class="add-edit__input" 
+                      [class.add-edit__input--error]="recipeName.invalid && recipeName.touched" 
+                      type="text" placeholder="e.g. Creamy Tuscan Salmon"/>
+              
+              @if (recipeName.invalid && recipeName.touched) {
+                <span class="add-edit__error">
+                  @if (recipeName.errors?.['required']) { Recipe name is required. }
+                  @if (recipeName.errors?.['minLength']) { {{ recipeName.errors?.['minLength'].message }} }
+                  @if (recipeName.errors?.['maxLength']) { {{ recipeName.errors?.['maxLength'].message }} }
+                </span>
               }
             </div>
-
 
             <div class="add-edit__row">
               <div class="add-edit__field">
                 <label class="add-edit__label" for="category">Category *</label>
                 <div class="add-edit__select-wrap">
-                  <select id="category" formControlName="category" class="add-edit__select">
+                  <select id="category" formControlName="category" class="add-edit__select"
+                          [class.add-edit__select--error]="category.invalid && category.touched">
                     <option value="" disabled>Select a category</option>
                     @for (c of categories; track c) {
                       <option [value]="c">{{ c }}</option>
@@ -51,15 +49,16 @@
                     </svg>
                   </span>
                 </div>
-                @if (category.errors?.['mustSelectOption'] && category.touched) {
-                  <p class="error">{{ category.errors?.['mustSelectOption'].message }}</p>
+                @if (category.invalid && category.touched) {
+                  <span class="add-edit__error">{{ category.errors?.['mustSelectOption']?.message }}</span>
                 }
               </div>
 
               <div class="add-edit__field">
                 <label class="add-edit__label" for="difficulty">Difficulty *</label>
                 <div class="add-edit__select-wrap">
-                  <select id="difficulty" formControlName="difficulty" class="add-edit__select">
+                  <select id="difficulty" formControlName="difficulty" class="add-edit__select"
+                          [class.add-edit__select--error]="difficulty.invalid && difficulty.touched">
                     <option value="" disabled>Select difficulty</option>
                     @for (d of difficulties; track d) {
                       <option [value]="d">{{ d }}</option>
@@ -71,8 +70,8 @@
                     </svg>
                   </span>
                 </div>
-                @if (difficulty.errors?.['mustSelectOption'] && difficulty.touched) {
-                  <p class="error">{{ difficulty.errors?.['mustSelectOption'].message }}</p>
+                @if (difficulty.invalid && difficulty.touched) {
+                  <span class="add-edit__error">{{ difficulty.errors?.['mustSelectOption']?.message }}</span>
                 }
               </div>
             </div>
@@ -82,32 +81,37 @@
                 <label class="add-edit__label" for="prepTime">
                   Prep Time (min) * <span class="add-edit__optional">( >= 1 min)</span>
                 </label>
-                <input id="prepTime" formControlName="prepTime" class="add-edit__input" type="number" />
-                @if (prepTime.errors?.['required'] && prepTime.touched) {
-                  <p class="error">Prep time is required.</p>
-                }
-                @if (prepTime.errors?.['minMinutes'] && prepTime.touched) {
-                  <p class="error">{{ prepTime.errors?.['minMinutes'].message }}</p>
+                <input id="prepTime" formControlName="prepTime" class="add-edit__input" 
+                        [class.add-edit__input--error]="prepTime.invalid && prepTime.touched" type="number" />
+                @if (prepTime.invalid && prepTime.touched) {
+                  <span class="add-edit__error">
+                    @if (prepTime.errors?.['required']) { Prep time is required. }
+                    @if (prepTime.errors?.['minMinutes']) { {{ prepTime.errors?.['minMinutes'].message }} }
+                  </span>
                 }
               </div>
+              
               <div class="add-edit__field">
                 <label class="add-edit__label" for="cookTime">Cook Time (min) *</label>
-                <input id="cookTime" formControlName="cookTime" class="add-edit__input" type="number"/>      
-                @if (cookTime.errors?.['required'] && cookTime.touched) {
-                  <p class="error">Cook time is required.</p>
-                }
-                @if (cookTime.errors?.['minMinutes'] && cookTime.touched) {
-                  <p class="error">{{ cookTime.errors?.['minMinutes'].message }}</p>
+                <input id="cookTime" formControlName="cookTime" class="add-edit__input" 
+                        [class.add-edit__input--error]="cookTime.invalid && cookTime.touched" type="number"/>      
+                @if (cookTime.invalid && cookTime.touched) {
+                  <span class="add-edit__error">
+                    @if (cookTime.errors?.['required']) { Cook time is required. }
+                    @if (cookTime.errors?.['minMinutes']) { {{ cookTime.errors?.['minMinutes'].message }} }
+                  </span>
                 }
               </div>
+              
               <div class="add-edit__field">
                 <label class="add-edit__label" for="servings">Servings *</label>
-                <input id="servings" formControlName="servings" class="add-edit__input" type="number" />     
-                @if (servings.errors?.['required'] && servings.touched) {
-                  <p class="error">Servings are required.</p>
-                }
-                @if (servings.errors?.['minServings'] && servings.touched) {
-                  <p class="error">{{ servings.errors?.['minServings'].message }}</p>
+                <input id="servings" formControlName="servings" class="add-edit__input" 
+                        [class.add-edit__input--error]="servings.invalid && servings.touched" type="number" />     
+                @if (servings.invalid && servings.touched) {
+                  <span class="add-edit__error">
+                    @if (servings.errors?.['required']) { Servings are required. }
+                    @if (servings.errors?.['minServings']) { {{ servings.errors?.['minServings'].message }} }
+                  </span>
                 }
               </div>
             </div>
@@ -116,12 +120,14 @@
               <label class="add-edit__label" for="instructions">
                 Instructions * <span class="add-edit__optional">(must be at least 100 characters long)</span>
               </label>
-              <textarea id="instructions" formControlName="instructions" class="add-edit__textarea" rows="5" placeholder="Describe the steps to make your recipe..."></textarea>    
-              @if (instructions.errors?.['required'] && instructions.touched) {
-                <p class="error">Instructions are required.</p>
-              }
-              @if (instructions.errors?.['minLength'] && instructions.touched) {
-                <p class="error">{{ instructions.errors?.['minLength'].message }}</p>
+              <textarea id="instructions" formControlName="instructions" class="add-edit__textarea" 
+                        [class.add-edit__textarea--error]="instructions.invalid && instructions.touched" 
+                        rows="5" placeholder="Describe the steps to make your recipe..."></textarea>    
+              @if (instructions.invalid && instructions.touched) {
+                <span class="add-edit__error">
+                  @if (instructions.errors?.['required']) { Instructions are required. }
+                  @if (instructions.errors?.['minLength']) { {{ instructions.errors?.['minLength'].message }} }
+                </span>
               }
             </div>
           </div>
@@ -171,9 +177,7 @@
       </div>
     </div>
   </div>
-  }
-  @else {
-    <p class="empty-state">Loading recipe details...</p>
-  }
-
-  
+}
+@else {
+  <p class="empty-state">Loading recipe details...</p>
+}

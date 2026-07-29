@@ -91,36 +91,57 @@
   }
 
   &__input {
-    padding: 14px 16px;
-    border: 1px solid var(--border, #e5e7eb);
-    border-radius: 16px;
-    background: #fcfcfc;
-    font-size: 15px;
-    color: var(--foreground, #111827);
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--background);
+    font-size: 14px;
+    color: var(--foreground);
+    font-family: var(--font-sans);
     transition: box-shadow 0.2s, border-color 0.2s;
     width: 100%;
     box-sizing: border-box;
 
     &:focus {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
-      border-color: var(--primary, #ea580c);
+      box-shadow: 0 0 0 3px rgba(122, 112, 96, 0.25);
+      border-color: var(--muted-foreground);
     }
 
     &::placeholder {
-      color: #9ca3af;
+      color: var(--muted-foreground);
+      opacity: 1;
+    }
+
+    &[type="number"] {
+      color: var(--muted-foreground);
+    }
+
+    &[type="number"]:focus {
+      color: var(--foreground);
+    }
+
+    &--error {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px rgba(166, 28, 60, 0.25);
+
+      &:focus {
+        border-color: var(--destructive);
+        box-shadow: 0 0 0 3px rgba(166, 28, 60, 0.35);
+      }
     }
 
     &--flex { flex: 1; }
   }
 
   &__textarea {
-    padding: 14px 16px;
-    border: 1px solid var(--border, #e5e7eb);
-    border-radius: 16px;
-    background: #fcfcfc;
-    font-size: 15px;
-    color: var(--foreground, #111827);
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--background);
+    font-size: 14px;
+    color: var(--foreground);
+    font-family: var(--font-sans);
     resize: vertical;
     transition: box-shadow 0.2s, border-color 0.2s;
     width: 100%;
@@ -129,48 +150,85 @@
 
     &:focus {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
-      border-color: var(--primary, #ea580c);
+      box-shadow: 0 0 0 3px rgba(122, 112, 96, 0.25);
+      border-color: var(--muted-foreground);
     }
 
     &::placeholder {
-      color: #9ca3af;
+      color: var(--muted-foreground);
+      opacity: 1;
+    }
+
+    &--error {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px rgba(166, 28, 60, 0.25);
+
+      &:focus {
+        border-color: var(--destructive);
+        box-shadow: 0 0 0 3px rgba(166, 28, 60, 0.35);
+      }
     }
   }
 
-  &__select-wrap {
-    position: relative;
-    width: 100%;
-  }
+  &__select-wrap { position: relative; }
 
   &__select {
     appearance: none;
     width: 100%;
-    padding: 14px 40px 14px 16px;
-    border: 1px solid var(--border, #e5e7eb);
-    border-radius: 16px;
-    background: #fcfcfc;
-    font-size: 15px;
-    color: var(--foreground, #111827);
+    padding: 11px 36px 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--background);
+    font-size: 14px;
+    color: var(--foreground);
+    font-family: var(--font-sans);
     cursor: pointer;
     box-sizing: border-box;
+    transition: box-shadow 0.2s, border-color 0.2s;
+
+    &:has(option[value=""]:checked) {
+      color: var(--muted-foreground);
+    }
 
     &:focus {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
-      border-color: var(--primary, #ea580c);
+      box-shadow: 0 0 0 3px rgba(122, 112, 96, 0.25);
+      border-color: var(--muted-foreground);
+    }
+
+    option { color: var(--foreground); }
+    option[value=""] { color: var(--muted-foreground); }
+
+    &--error {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px rgba(166, 28, 60, 0.25);
+
+      &:focus {
+        border-color: var(--destructive);
+        box-shadow: 0 0 0 3px rgba(166, 28, 60, 0.35);
+      }
     }
   }
 
   &__select-icon {
     position: absolute;
-    right: 14px;
+    right: 10px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--muted-foreground, #6b7280);
+    color: var(--muted-foreground);
     pointer-events: none;
 
-    svg { width: 16px; height: 16px; }
+    svg { width: 14px; height: 14px; }
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--destructive);
+
+    svg { width: 13px; height: 13px; flex-shrink: 0; }
   }
 
   &__row {

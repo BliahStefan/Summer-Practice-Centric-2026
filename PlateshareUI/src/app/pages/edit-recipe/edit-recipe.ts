@@ -119,15 +119,25 @@ export class EditRecipe {
   }
 
   onSubmit(): void {
+    this.editRecipeForm.markAllAsTouched();
+    const localErrors: string[] = []; 
 
-    if(this.editRecipeForm.invalid)
-    {
-      this.editRecipeForm.markAllAsTouched();
+    if (this.selectedIngredients.length === 0) {
+      localErrors.push("Please search and add at least one ingredient");
+    }
+
+    if (this.editRecipeForm.invalid) {
+      localErrors.push("Please fill in all required basic information fields correctly");
+    }
+
+    if (localErrors.length > 0) {
+      this.errorMessage.set(localErrors);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
+    this.errorMessage.set(null);
     this.isSubmitting = true;
-  
     const formValues = this.editRecipeForm.getRawValue();
 
     const currentIds = this.selectedIngredients.map(i => i.ingredientId);

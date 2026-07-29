@@ -1,6 +1,6 @@
 .example-card {
   max-width: 1200px;
-  margin: 1rem auto 2rem auto;
+  margin: 32px auto 0 auto;
   border-radius: 16px;
   box-shadow: 0 4px 24px rgba(190, 77, 37, 0.05);
   background: #ffffff;
@@ -10,6 +10,11 @@
   mat-card-content {
     padding-top: 0;
   }
+}
+
+:host {
+  display: block;
+  padding-bottom: 32px; 
 }
 
 .recipe-detail {
@@ -142,6 +147,8 @@
   font-size: 1.8rem;
   font-weight: 800;
   line-height: 1.2;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .recipe-detail__hero-actions {
@@ -712,5 +719,11 @@
       background: #c62828;
     }
   }
+}
+
+.recipe-detail__step-text {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap; // păstrează și liniile noi introduse de utilizator
 }
 
