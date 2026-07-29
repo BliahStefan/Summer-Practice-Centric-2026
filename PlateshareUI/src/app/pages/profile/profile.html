@@ -53,6 +53,8 @@
                   Username must be at most 20 characters
                 } @else if (nameControl.errors?.['pattern']) {
                   Only letters, numbers, _ and - are allowed
+                } @else if (nameControl.errors?.['taken']) {
+                  This username is already taken
                 }
               </span>
             }
