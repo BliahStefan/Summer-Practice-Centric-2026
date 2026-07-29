@@ -21,11 +21,9 @@
       </div>
       <div class="about__team-grid">
         <div class="about__team-card" *ngFor="let member of team">
-          <div class="about__team-avatar" [ngStyle]="{ background: member.color }">
-            {{ member.initials }}
-          </div>
+          <img class="about__team-avatar" [src]="'/' + member.image">
+        
           <h3 class="about__team-name heading">{{ member.name }}</h3>
-          <p class="about__team-role">{{ member.role }}</p>
           <p class="about__team-bio">{{ member.bio }}</p>
         </div>
       </div>

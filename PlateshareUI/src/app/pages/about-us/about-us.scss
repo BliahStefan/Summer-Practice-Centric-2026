@@ -154,6 +154,7 @@
     font-size: 16px;
     font-weight: 700;
     color: var(--foreground);
+    margin-bottom: 5px !important;
   }
 
   &__team-role {
@@ -168,7 +169,7 @@
     font-size: 13px;
     color: var(--muted-foreground);
     line-height: 1.5;
-    margin-top: 4px;
+    margin-top: 0px !important;
   }
 
   /* Tech stack */

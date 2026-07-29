@@ -11,38 +11,28 @@ export class AboutUs {
   team = [
     {
       name: 'Călin-Ștefan Fodor',
-      initials: 'CF',
-      role: 'Full-Stack Developer',
-      bio: 'Calin is a passionate full stack developer with expertise in Angular and .NET. He enjoys building scalable web applications and exploring new technologies.',
-      color: '#C0522A'
+      image: 'Calin.jpeg',
+      bio: 'Working on this project was a great opportunity to learn about the development of web apps and acquire skills in .NET and Angular. On the backend side I worked on the services that implemented the business logic of the app and on the frontend I made the dashboard for both the normal users and the admin and contributed to the recipe details page'
     },
     {
       name: 'Valentin Mînzu',
-      initials: 'VM',
-      role: 'Full-Stack Developer',
-      bio: 'Valentin is a skilled full stack developer with experience in Angular and .NET. He is dedicated to creating efficient and user-friendly applications.',
-      color: '#F0A060'
+      image: 'Valentin.jpg',
+      bio: 'For me, it was a great experience. I was able to learn new technologies used in a day-to-day employee’s work, such as .NET, Angular, and many other tools. I was paired with a wonderful team, which I am very thankful for, and together we built this web application called PlateShare. In this project, I implemented the backend controllers, the About Us and Recipe Details pages on the frontend, and the integration tests to make sure everything worked as expected.'
     },
     {
       name: 'Ștefan-Matei Bliah',
-      initials: 'SB',
-      role: 'Full-Stack Developer',
-      bio: 'Stefan is a talented full stack developer with a strong background in Angular and .NET. He is passionate about delivering high-quality software solutions.',
-      color: '#6B8F71'
+      image: 'Stefan.jpg',
+      bio: 'Overall, this was a challenging and rewarding experience, in which I worked in a great environment alongside wonderful colleagues and gained valuable knowledge of .NET and Angular technologies. On the frontend, I developed the ddd new recipe form including the ingredient search feature, recipe searching with filtering and recipe cards, the user profile page, and the image editing functionality and embedded a Google Forms feedback form into the application. On the backend, I implemented the repository layer and defined the database entities and their relationships.'
     },
     {
       name: 'Theodor-Alexandru Talmaciu',
-      initials: 'TT',
-      role: 'Full-Stack Developer',
-      bio: 'Theodor is a dedicated full stack developer with expertise in Angular and .NET. He enjoys working on challenging projects and continuously improving his skills.',
-      color: '#7C6D9E'
+      image: 'Theodor.jpg',
+      bio: 'It was a great experience building this application with my hardworking team. I improved my teamwork skills, gained some useful tips from our trainers and created new friendships (hopefully). My key contributions included authentication (including password reset flow), landing page, register page, donloading recipe information as PDF and local deployment of the project.'
     },
     {
       name: 'Bogdan Mihăeș',
-      initials: 'BM',
-      role: 'Full-Stack Developer',
-      bio: 'Bogdan is a skilled full stack developer with experience in Angular and .NET. He is committed to delivering innovative solutions and contributing to the success of the team.',
-      color: '#7C6D9E'
+      image: 'Bogdan.jpg',
+      bio: 'I really enjoyed contributing on this project and I think I became a better developer at the end of this experience. I worked on the about us and edit recipe pages on the FE and implemented validations, middleware and unit tests on the backend side.'
     }
   ];
 
